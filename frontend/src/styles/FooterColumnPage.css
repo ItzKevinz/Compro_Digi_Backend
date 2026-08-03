@@ -1,0 +1,219 @@
+.footer-column-page{
+
+    width:100%;
+    padding:25px;
+    box-sizing:border-box;
+
+}
+
+/* ========================= */
+/* PAGE TITLE */
+/* ========================= */
+
+.footer-column-page .page-title{
+
+    background:#fff;
+    padding:28px;
+    border-radius:8px;
+    margin-bottom:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.footer-column-page .page-title h2{
+
+    margin:0;
+    color:#555;
+    font-size:18px;
+    font-weight:600;
+
+}
+
+/* ========================= */
+/* CARD */
+/* ========================= */
+
+.footer-column-page .users-card{
+
+    width:100%;
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+    padding-bottom:22px;
+
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+.footer-column-page .users-header{
+
+    padding:22px;
+    border-bottom:1px solid #ddd;
+
+}
+
+.footer-column-page .users-header h3{
+
+    margin:0;
+    color:#555;
+    font-size:16px;
+    font-weight:600;
+
+}
+
+/* ========================= */
+/* TOP ACTION */
+/* ========================= */
+
+.users-top{
+
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:18px;
+
+    margin-top:20px;
+
+}
+
+/* ========================= */
+/* BUTTON */
+/* ========================= */
+
+.btn-add{
+
+    width:240px;
+    height:48px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:none;
+    border-radius:8px;
+
+    background:#5B9BD5;
+    color:#fff;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    box-shadow:0 3px 8px rgba(0,0,0,.15);
+
+    transition:.25s;
+
+    margin:0; /* penting */
+
+}
+
+.btn-add:hover{
+
+    background:#4A8AC7;
+
+}
+
+/* ========================= */
+/* SEARCH */
+/* ========================= */
+
+.search-wrapper{
+
+    position:relative;
+
+    width:320px;
+
+    flex:none;
+
+}
+
+.search-box{
+
+    width:100%;
+    height:48px;
+
+    padding-left:18px;
+    padding-right:45px;
+
+    border:1px solid #d9d9d9;
+    border-radius:8px;
+
+    outline:none;
+
+    background:white;
+
+    font-size:15px;
+
+    transition:.25s;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+}
+
+.search-box:focus{
+
+    border-color:#5B9BD5;
+
+    box-shadow:0 0 0 4px rgba(91,155,213,.15);
+
+}
+
+.search-icon{
+
+    position:absolute;
+
+    right:15px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#999;
+
+    font-size:18px;
+
+    pointer-events:none;
+
+}
+
+/* ========================= */
+/* ACTION BUTTON */
+/* ========================= */
+
+.btn-edit{
+
+    width:60px;
+    height:30px;
+
+    border:none;
+    border-radius:4px;
+
+    background:#FFC107;
+    color:white;
+
+    font-size:12px;
+    font-weight:600;
+
+    cursor:pointer;
+
+}
+
+.btn-delete{
+
+    width:60px;
+    height:30px;
+
+    border:none;
+    border-radius:4px;
+
+    background:#DC3545;
+    color:white;
+
+    font-size:12px;
+    font-weight:600;
+
+    cursor:pointer;
+
+}

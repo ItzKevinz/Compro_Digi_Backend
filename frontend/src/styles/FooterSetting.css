@@ -1,0 +1,234 @@
+.footer-page{
+
+    padding:30px;
+
+}
+
+.footer-card{
+
+    margin-top:25px;
+
+    background:#FFF;
+
+    border-radius:8px;
+
+    padding:30px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.footer-page{
+
+    padding:30px;
+
+}
+
+.footer-card{
+
+    margin-top:25px;
+
+    background:#FFF;
+
+    border-radius:8px;
+
+    padding:30px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.footer-page{
+
+    padding:30px;
+
+}
+
+.footer-card{
+
+    width:100%;
+
+    background:#FFF;
+
+    border-radius:8px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+    margin-top:25px;
+
+    overflow:hidden;
+
+}
+
+.setting-form{
+
+    padding:30px 40px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    width:100%;
+
+    box-sizing:border-box;
+
+}
+
+.setting-form input,
+.setting-form textarea{
+
+    width:100%;
+
+    box-sizing:border-box;
+
+}   
+.setting-form input[type=file]{
+
+    width:100%;
+
+}
+
+.delete-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.35);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+.delete-modal{
+
+    width:470px;
+
+    background:#fff;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 30px rgba(0,0,0,.2);
+
+}
+
+.delete-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:22px 28px;
+
+    border-bottom:1px solid #e5e5e5;
+
+}
+
+.delete-header h2{
+
+    margin:0;
+
+    font-size:34px;
+
+    font-weight:600;
+
+}
+
+.close-delete{
+
+    border:none;
+
+    background:none;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+}
+
+.delete-body{
+
+    padding:35px 40px;
+
+}
+
+.delete-body h3{
+
+    margin:0 0 12px;
+
+    font-size:23px;
+
+    color:#4b5563;
+
+}
+
+.delete-body p{
+
+    color:#6b7280;
+
+}
+
+.delete-footer{
+
+    display:flex;
+
+    gap:14px;
+
+    padding:0 40px 35px;
+
+}
+
+.btn-delete-confirm{
+
+    background:#d62828;
+
+    color:white;
+
+    border:none;
+
+    border-radius:6px;
+
+    padding:10px 28px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+}
+
+.btn-cancel-delete{
+
+    background:#F4A261;
+
+    color:white;
+
+    border:none;
+
+    border-radius:6px;
+
+    padding:10px 28px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.btn-cancel-delete:hover{
+
+    background:#E7903D;
+
+}
+

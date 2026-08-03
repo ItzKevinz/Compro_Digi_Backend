@@ -1,0 +1,129 @@
+/* ============================
+   PAGE
+============================ */
+
+.buat-setting-page{
+    width:100%;
+    padding:25px;
+    box-sizing:border-box;
+}
+
+/* ============================
+   HEADER
+============================ */
+
+.buat-setting-page .page-header{
+    background:#fff;
+    border-radius:8px;
+    padding:28px;
+    margin-bottom:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+
+.buat-setting-page .page-header h2{
+    margin:0;
+    font-size:18px;
+    color:#555;
+    font-weight:600;
+}
+
+/* ============================
+   CARD
+============================ */
+
+.buat-setting-page .setting-form-card{
+    width:100%;
+    background:#fff;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+
+.buat-setting-page .card-title{
+    padding:18px 25px;
+    border-bottom:1px solid #e5e5e5;
+}
+
+.buat-setting-page .card-title h3{
+    margin:0;
+    font-size:17px;
+    color:#555;
+}
+
+.buat-setting-page .card-body{
+    padding:30px;
+}
+
+/* ============================
+   FORM
+============================ */
+
+.buat-setting-page .form-group{
+    margin-bottom:28px;
+}
+
+.buat-setting-page .form-group label{
+    display:block;
+    margin-bottom:10px;
+    font-size:15px;
+    font-weight:600;
+    color:#444;
+}
+
+.buat-setting-page input[type="text"]{
+    width:100%;
+    height:48px;
+    padding:0 15px;
+    border:1px solid #dcdcdc;
+    border-radius:4px;
+    font-size:14px;
+    box-sizing:border-box;
+}
+
+.buat-setting-page input[type="file"]{
+    width:100%;
+    padding:12px;
+    border:1px solid #dcdcdc;
+    border-radius:4px;
+    background:#fff;
+    box-sizing:border-box;
+}
+
+/* ============================
+   PREVIEW
+============================ */
+
+.buat-setting-page .preview-image{
+    margin-bottom:30px;
+}
+
+.buat-setting-page .preview-image img{
+    width:120px;
+    border:1px solid #ddd;
+    border-radius:6px;
+}
+
+/* ============================
+   BUTTON
+============================ */
+
+.buat-setting-page .button-area{
+    margin-top:35px;
+}
+
+.buat-setting-page .btn-save{
+    width:120px;
+    height:44px;
+    border:none;
+    border-radius:5px;
+    background:#6EA0C9;
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.buat-setting-page .btn-save:hover{
+    background:#5B90BC;
+}

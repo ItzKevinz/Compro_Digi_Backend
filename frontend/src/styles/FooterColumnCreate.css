@@ -1,0 +1,179 @@
+.footer-create-page{
+
+    width:100%;
+    padding:25px;
+    box-sizing:border-box;
+
+}
+
+/* ========================= */
+/* PAGE TITLE */
+/* ========================= */
+
+.page-title{
+
+    background:#fff;
+    padding:28px;
+    border-radius:8px;
+    margin-bottom:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.page-title h2{
+
+    margin:0;
+    color:#555;
+    font-size:18px;
+    font-weight:600;
+
+}
+
+/* ========================= */
+/* CARD */
+/* ========================= */
+
+.create-card{
+
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+    overflow:hidden;
+
+}
+
+.create-header{
+
+    padding:20px 25px;
+    border-bottom:1px solid #e5e5e5;
+
+}
+
+.create-header h3{
+
+    margin:0;
+    color:#555;
+    font-size:16px;
+    font-weight:600;
+
+}
+
+.create-body{
+
+    padding:30px;
+
+}
+
+/* ========================= */
+/* FORM */
+/* ========================= */
+
+.form-group{
+
+    margin-bottom:25px;
+
+}
+
+.form-group label{
+
+    display:block;
+    margin-bottom:8px;
+
+    color:#555;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.form-group input,
+.form-group select{
+
+    width:100%;
+    height:45px;
+
+    padding:0 15px;
+
+    border:1px solid #dcdcdc;
+    border-radius:5px;
+
+    outline:none;
+
+    font-size:14px;
+
+    box-sizing:border-box;
+
+}
+
+.form-group input:focus,
+.form-group select:focus{
+
+    border-color:#5B9BD5;
+
+}
+
+/* ========================= */
+/* BUTTON */
+/* ========================= */
+
+.form-button{
+
+    display:flex;
+    gap:12px;
+
+    margin-top:35px;
+
+}
+
+.btn-save{
+
+    width:110px;
+    height:42px;
+
+    border:none;
+    border-radius:5px;
+
+    background:#3CB371;
+    color:#fff;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.btn-save:hover{
+
+    background:#319760;
+
+}
+
+.btn-back-form{
+
+    width:110px;
+    height:42px;
+
+    border:none;
+    border-radius:5px;
+
+    background:#F0A35E;
+    color:#fff;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.btn-back-form:hover{
+
+    background:#E38D43;
+
+}

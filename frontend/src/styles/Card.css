@@ -1,0 +1,83 @@
+/* ===========================
+   PAGE
+=========================== */
+
+.cms-page{
+
+    padding:30px;
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.cms-header{
+
+    background:#FFF;
+
+    border-radius:8px;
+
+    padding:28px 34px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+    margin-bottom:25px;
+
+}
+
+.cms-header h1{
+
+    margin:0;
+
+    font-size:22px;
+
+    color:#555;
+
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.cms-card{
+
+    width:100%;
+
+    background:#FFF;
+
+    border-radius:8px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+    overflow:hidden;
+
+}
+
+/* ===========================
+   CARD TITLE
+=========================== */
+
+.cms-card-title{
+
+    padding:20px 30px;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    color:#555;
+
+    border-bottom:1px solid #ECECEC;
+
+}
+
+/* ===========================
+   CARD BODY
+=========================== */
+
+.cms-card-body{
+
+    padding:30px;
+
+}

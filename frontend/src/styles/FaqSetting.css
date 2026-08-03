@@ -1,0 +1,370 @@
+.faq-page{
+
+    width:100%;
+
+}
+
+.faq-card{
+
+    background:#FFFFFF;
+
+    border-radius:8px;
+
+    padding:28px;
+
+    box-shadow:0 2px 6px rgba(0,0,0,.12);
+
+}
+
+.btn-add{
+
+    width:110px;
+
+    height:38px;
+
+    background:#7FA6C6;
+
+    color:white;
+
+    border:none;
+
+    border-radius:4px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    margin-bottom:28px;
+
+    transition:.2s;
+
+}
+
+.btn-add:hover{
+
+    background:#6B93B5;
+
+}
+
+.faq-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.faq-table th{
+
+    background:#EAF3FB;
+
+    padding:12px;
+
+    font-size:14px;
+
+    color:#555;
+
+    text-align:center;
+
+}
+
+.faq-table td{
+
+    border-bottom:1px solid #ECECEC;
+
+    padding:12px;
+
+    font-size:13px;
+
+    text-align:center;
+
+}
+
+.btn-detail{
+
+    background:#51C878;
+
+    color:white;
+
+    border:none;
+
+    padding:6px 12px;
+
+    border-radius:4px;
+
+    margin-right:6px;
+
+    cursor:pointer;
+
+}
+
+.btn-edit{
+
+    background:#FFC107;
+
+    border:none;
+
+    padding:6px 12px;
+
+    border-radius:4px;
+
+    margin-right:6px;
+
+    cursor:pointer;
+
+}
+
+.btn-delete{
+
+    background:#F44336;
+
+    color:white;
+
+    border:none;
+
+    padding:6px 12px;
+
+    border-radius:4px;
+
+    cursor:pointer;
+
+}
+
+.card-title{
+
+    padding:18px 24px;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    border-bottom:1px solid #ECECEC;
+
+    color:#555;
+
+}
+
+.setting-form{
+
+    padding:28px 40px;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.setting-form label{
+
+    font-weight:600;
+
+    margin-bottom:10px;
+
+    margin-top:24px;
+
+    color:#555;
+
+}
+
+.setting-form label:first-child{
+
+    margin-top:0;
+
+}
+
+.setting-form textarea{
+
+    resize:none;
+
+    border:1px solid #D9D9D9;
+
+    border-radius:4px;
+
+    padding:14px;
+
+    font-size:14px;
+
+    outline:none;
+
+    box-shadow:0 2px 5px rgba(0,0,0,.08);
+
+}
+
+.detail-content{
+
+    padding:40px 50px;
+
+}
+
+.detail-row{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    margin-bottom:22px;
+
+}
+
+.detail-label{
+
+    width:140px;
+
+    font-weight:600;
+
+    color:#555;
+
+}
+
+.detail-separator{
+
+    width:20px;
+
+    font-weight:bold;
+
+}
+
+.detail-value{
+
+    flex:1;
+
+    color:#666;
+
+    line-height:1.6;
+
+}
+
+.faq-table{
+
+    width:100%;
+    table-layout:fixed;
+
+}
+
+/* ===========================
+   DELETE MODAL
+=========================== */
+
+.modal-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.35);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+.delete-modal{
+
+    width:520px;
+
+    background:#FFF;
+
+    border-radius:8px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+    overflow:hidden;
+
+}
+
+.delete-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 30px;
+
+    border-bottom:1px solid #ECECEC;
+
+}
+
+.delete-header h2{
+
+    margin:0;
+
+    font-size:28px;
+
+    color:#444;
+
+}
+
+.close-btn{
+
+    border:none;
+
+    background:none;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+}
+
+.delete-body{
+
+    padding:30px;
+
+}
+
+.delete-body h3{
+
+    margin-bottom:15px;
+
+    color:#444;
+
+}
+
+.delete-body p{
+
+    color:#666;
+
+    margin-bottom:35px;
+
+}
+
+.delete-buttons{
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+.btn-cancel{
+
+    width:90px;
+    height:38px;
+
+    border:none;
+    border-radius:4px;
+
+    background:#F0AD4E;
+    color:#FFF;
+
+    font-weight:600;
+    cursor:pointer;
+
+    transition:.2s;
+
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+
+}
+
+.btn-cancel:hover{
+
+    background:#EC971F;
+
+}

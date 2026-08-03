@@ -1,0 +1,143 @@
+.setting-page{
+
+    width:100%;
+    padding:25px;
+
+}
+
+.setting-title{
+
+    background:#fff;
+    padding:28px;
+    border-radius:8px;
+    margin-bottom:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.setting-title h2{
+
+    margin:0;
+    color:#555;
+
+}
+
+.setting-card{
+
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.setting-body{
+
+    padding:30px;
+
+}
+
+.btn-create{
+
+    background:#5B9BD5;
+    color:#fff;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:4px;
+
+    cursor:pointer;
+
+    margin-bottom:25px;
+
+    font-weight:600;
+
+}
+
+.setting-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.setting-table th{
+
+    background:#D8EAFB;
+
+    padding:14px;
+
+    border:1px solid #ddd;
+
+}
+
+.setting-table td{
+
+    padding:15px;
+
+    border:1px solid #e5e5e5;
+
+    text-align:center;
+
+}
+
+.setting-logo{
+
+    width:45px;
+
+    border:1px solid #ddd;
+
+    border-radius:4px;
+
+}
+
+.btn-detail{
+
+    background:#6EC6F5;
+
+    color:white;
+
+    border:none;
+
+    padding:6px 12px;
+
+    border-radius:4px;
+
+    margin-right:5px;
+
+    cursor:pointer;
+
+}
+
+.btn-edit{
+
+    background:#F4B400;
+
+    color:white;
+
+    border:none;
+
+    padding:6px 12px;
+
+    border-radius:4px;
+
+    cursor:pointer;
+
+}
+
+.action-buttons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+}
+
+.action-buttons .btn-detail,
+.action-buttons .btn-edit{
+    margin:0;
+    width:auto;
+    display:inline-block;
+    white-space:nowrap;
+}

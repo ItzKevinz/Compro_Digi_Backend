@@ -1,0 +1,241 @@
+import { useEffect, useState } from "react";
+import "../../styles/MenuCreate.css";
+import { getLayananProduk } from "../../services/layananService";
+import { createProdukLayanan } from "../../services/produkLayananService";
+
+function ProdukLayananCreate({ setCurrentPage }) {
+  const [namaProduk, setNamaProduk] = useState("");
+  const [deskripsi, setDeskripsi] = useState("");
+  const [layanan, setLayanan] = useState("");
+  const [listLayanan, setListLayanan] = useState([]);
+  const [tools, setTools] = useState([]);
+
+  const handleSubmit = async () => {
+  try {
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    const formData = new FormData();
+
+    formData.append("nama_produk", namaProduk);
+    formData.append(
+      "slug",
+      namaProduk.toLowerCase().replace(/\s+/g, "-")
+    );
+    formData.append("deskripsi", deskripsi);
+    formData.append("layanan_id", layanan);
+    formData.append("dibuat_oleh", user.nama);
+
+    // Kirim data tools TANPA gambar
+    formData.append(
+      "tools",
+      JSON.stringify(
+        tools.map((item) => ({
+          nama: item.nama,
+          lokasi: item.lokasi,
+        }))
+      )
+    );
+
+    // Kirim semua gambar
+    tools.forEach((tool, toolIndex) => {
+      tool.gambar.forEach((file) => {
+        formData.append(`gambar_${toolIndex}`, file);
+      });
+    });
+
+    await createProdukLayanan(formData);
+
+    alert("Produk layanan berhasil ditambahkan.");
+
+    setCurrentPage("produkLayananPage");
+
+  } catch (err) {
+    console.log(err);
+    alert("Gagal menyimpan data.");
+  }
+};
+
+  const tambahTools = () => {
+    setTools([
+      ...tools,
+      {
+        nama: "",
+        lokasi: "",
+        gambar: [],
+        preview: [],
+      },
+    ]);
+  };
+
+  const ubahTools = (index, field, value) => {
+    const data = [...tools];
+
+    data[index][field] = value;
+
+    if (field === "gambar") {
+      data[index].preview = value.map((file) => URL.createObjectURL(file));
+    }
+
+    setTools(data);
+  };
+
+  const loadLayanan = async () => {
+    try {
+      const data = await getLayananProduk();
+
+      setListLayanan(data);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  useEffect(() => {
+    loadLayanan();
+  }, []);
+
+  const hapusTools = (index) => {
+    setTools(tools.filter((_, i) => i !== index));
+  };
+
+  return (
+    <div className="footer-create-page">
+      <div className="page-title">
+        <h2>Tambah List Produk Layanan</h2>
+      </div>
+
+      <div className="create-card">
+        <div className="create-header">
+          <h3>Tambah</h3>
+        </div>
+
+        <div className="create-body">
+          <div className="form-group">
+            <label>Nama Produk Layanan</label>
+
+            <input
+              type="text"
+              placeholder="Masukkan Nama Produk Layanan"
+              value={namaProduk}
+              onChange={(e) => setNamaProduk(e.target.value)}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Deskripsi Produk</label>
+
+            <textarea
+              rows="6"
+              placeholder="Masukkan Deskripsi Produk"
+              value={deskripsi}
+              onChange={(e) => setDeskripsi(e.target.value)}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Layanan</label>
+
+            <select
+              value={layanan}
+              onChange={(e) => setLayanan(e.target.value)}
+            >
+              <option value="">Pilih Layanan</option>
+
+              {listLayanan.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.judul}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <button
+            className="btn-primary"
+            type="button"
+            onClick={tambahTools}
+            style={{ marginBottom: "20px" }}
+          >
+            Tambah Tools / Kegiatan
+          </button>
+
+          {tools.map((item, index) => (
+            <div className="tools-card">
+              <div className="tools-header">
+                <h4>Tools / Kegiatan {index + 1}</h4>
+
+                <button
+                  type="button"
+                  className="btn-remove-tools"
+                  onClick={() => hapusTools(index)}
+                >
+                  Hapus
+                </button>
+              </div>
+
+              <div className="form-group">
+                <label>Nama Tools / Kegiatan</label>
+
+                <input
+                  type="text"
+                  placeholder="Masukkan Nama Tools / Kegiatan"
+                  value={item.nama}
+                  onChange={(e) => ubahTools(index, "nama", e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Lokasi</label>
+
+                <input
+                  type="text"
+                  placeholder="Masukkan Lokasi"
+                  value={item.lokasi}
+                  onChange={(e) => ubahTools(index, "lokasi", e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Gambar Produk</label>
+
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={(e) => {
+                    const files = Array.from(e.target.files);
+
+                    ubahTools(index, "gambar", files);
+                  }}
+                />
+
+                {Array.isArray(item.preview) && item.preview.length > 0 && (
+                  <div className="preview-gallery">
+                    {item.preview.map((img, i) => (
+                      <div key={i} className="preview-item">
+                        <img src={img} alt="" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+
+          <div className="form-button">
+            <button className="btn-save" onClick={handleSubmit}>
+              Simpan
+            </button>
+
+            <button
+              className="btn-back-form"
+              onClick={() => setCurrentPage("produkLayananPage")}
+            >
+              Kembali
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default ProdukLayananCreate;

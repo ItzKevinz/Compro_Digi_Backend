@@ -1,0 +1,130 @@
+.detail-setting{
+
+    width:100%;
+
+    padding:25px;
+
+    box-sizing:border-box;
+
+}
+
+.page-title{
+
+    background:#fff;
+
+    padding:28px;
+
+    border-radius:8px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.page-title h2{
+
+    margin:0;
+
+}
+
+.detail-card{
+
+    width:100%;
+
+    background:#fff;
+
+    border-radius:8px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.detail-header{
+
+    padding:18px 22px;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+.detail-body{
+
+    padding:35px 50px;
+
+    min-height:500px;   /* <-- ini yang bikin panjang ke bawah */
+}
+
+.detail-row{
+
+    display:flex;
+
+    margin-bottom:30px;
+
+    align-items:flex-start;
+
+}
+
+.detail-label{
+
+    width:220px;
+
+    font-weight:600;
+
+    color:#444;
+
+}
+
+.detail-colon{
+
+    width:30px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+}
+
+.detail-value{
+
+    flex:1;
+
+}
+
+.detail-image{
+    width:110px !important;
+    height:auto !important;
+    max-width:110px !important;
+    display:block;
+    object-fit:contain;
+    border:1px solid #ddd;
+    border-radius:5px;
+    padding:3px;
+}
+.btn-back{
+
+    margin-top:25px;
+
+    background:#F0A35B;
+
+    color:#fff;
+
+    border:none;
+
+    padding:12px 28px;
+
+    border-radius:4px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    box-shadow:0 2px 5px rgba(0,0,0,.15);
+
+}
+
+.btn-back:hover{
+
+    background:#e28d3c;
+
+}

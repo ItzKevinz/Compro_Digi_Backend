@@ -1,0 +1,137 @@
+.profile-edit-page{
+    padding:30px;
+}
+
+.profile-edit-card{
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+    overflow:hidden;
+}
+
+.profile-edit-header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:20px 30px;
+    border-bottom:1px solid #e5e5e5;
+}
+
+.profile-edit-header h2{
+    margin:0;
+    font-size:24px;
+    color:#333;
+}
+
+.back-btn{
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:8px;
+    background:#f3f6fb;
+    cursor:pointer;
+    transition:.3s;
+    font-size:18px;
+}
+
+.back-btn:hover{
+    background:#dfefff;
+}
+
+.profile-edit-form{
+    padding:35px;
+    display:flex;
+    flex-direction:column;
+}
+
+.profile-edit-form label{
+    font-weight:600;
+    color:#444;
+    margin-top:18px;
+    margin-bottom:8px;
+}
+
+.photo-section{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    margin-bottom:15px;
+    padding:20px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    background:#fafafa;
+}
+
+.profile-photo{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #e8eef6;
+}
+
+.default-avatar{
+    font-size:110px;
+    color:#bcbcbc;
+}
+
+.photo-section input[type=file]{
+    font-size:14px;
+}
+
+.profile-edit-form input[type=text],
+.profile-edit-form input[type=email],
+.password-group input{
+    width:100%;
+    height:48px;
+    border:1px solid #d7d7d7;
+    border-radius:8px;
+    padding:0 15px;
+    font-size:15px;
+    outline:none;
+    transition:.3s;
+    box-sizing:border-box;
+}
+
+.profile-edit-form input:focus{
+    border-color:#3f8efc;
+}
+
+.password-group{
+    display:flex;
+    align-items:center;
+}
+
+.password-group input{
+    border-radius:8px 0 0 8px;
+    border-right:none;
+}
+
+.password-group button{
+    width:55px;
+    height:48px;
+    border:1px solid #d7d7d7;
+    border-left:none;
+    border-radius:0 8px 8px 0;
+    background:white;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.save-btn{
+    margin-top:30px;
+    width:170px;
+    height:48px;
+    border:none;
+    border-radius:8px;
+    background:#4d8df7;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.save-btn:hover{
+    background:#2e73ea;
+}

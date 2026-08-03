@@ -1,0 +1,121 @@
+.product-edit{
+
+    width:100%;
+    padding:25px;
+    box-sizing:border-box;
+
+}
+
+/* HEADER */
+
+.page-title{
+
+    background:#fff;
+    border-radius:8px;
+    padding:28px;
+    margin-bottom:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.page-title h2{
+
+    margin:0;
+    color:#555;
+    font-size:22px;
+
+}
+
+/* CARD */
+
+.edit-card{
+
+    width:100%;
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.edit-header{
+
+    padding:18px 22px;
+    border-bottom:1px solid #e5e5e5;
+
+}
+
+.edit-header h3{
+
+    margin:0;
+    color:#555;
+
+}
+
+.edit-body{
+
+    padding:30px 60px;
+    min-height:560px;
+
+}
+
+/* FORM */
+
+.form-group{
+
+    width:85%;
+    margin-bottom:25px;
+
+}
+
+.form-group label{
+
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+    color:#555;
+
+}
+
+.form-group input,
+.form-group select{
+
+    width:100%;
+    height:42px;
+    padding:0 14px;
+    border:1px solid #ddd;
+    border-radius:4px;
+    box-sizing:border-box;
+    outline:none;
+    font-size:14px;
+    box-shadow:0 2px 4px rgba(0,0,0,.08);
+
+}
+
+.form-group input:focus,
+.form-group select:focus{
+
+    border-color:#6ca9d8;
+
+}
+
+/* BUTTON */
+
+.btn-save{
+
+    background:#6EA8D8;
+    color:#fff;
+    border:none;
+    padding:10px 24px;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+    transition:.2s;
+
+}
+
+.btn-save:hover{
+
+    background:#5a96ca;
+
+}

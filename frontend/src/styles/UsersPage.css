@@ -1,0 +1,367 @@
+.users-page{
+
+    width:100%;
+    padding:25px;
+    box-sizing:border-box;
+
+}
+.users-card{
+
+    width:100%;
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+    padding-bottom:22px;
+
+}
+
+.page-title{
+
+    background:#fff;
+    padding:28px;
+    border-radius:8px;
+    margin-bottom:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.page-title h2{
+
+    margin:0;
+
+}
+
+.users-card{
+
+    width:100%;
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.users-header{
+
+    padding:22px;
+    border-bottom:1px solid #ddd;
+
+}
+
+.users-top{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
+
+}
+
+.btn-add{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#5B9BD5;
+    color:#fff;
+
+    border:none;
+    border-radius:4px;
+
+    padding:12px 24px;
+    min-width:180px;
+    height:44px;
+
+    font-size:14px;
+    font-weight:600;
+    line-height:normal;
+
+    cursor:pointer;
+
+    white-space:nowrap;
+
+    transition:.2s;
+}
+
+.btn-add:hover{
+    background:#4a8ac7;
+}
+
+.search-box{
+
+    width:240px;
+    padding:10px 15px;
+    border:1px solid #ddd;
+    border-radius:4px;
+
+}
+
+.users-table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+.users-table th{
+
+    background:#EAF4FC;
+    padding:14px;
+    border:1px solid #ddd;
+
+}
+
+.users-table td{
+
+    padding:14px;
+    border:1px solid #eee;
+    text-align:center;
+
+}
+
+.user-photo{
+
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    object-fit:cover;
+
+}
+
+.badge-admin{
+
+    background:#3CB371;
+    color:white;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+
+}
+
+.badge-user{
+
+    background:#4DA3FF;
+    color:white;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+
+}
+
+.btn-detail{
+
+    background:#66CC66;
+    color:#fff;
+    border:none;
+    padding:6px 10px;
+    margin-right:4px;
+    border-radius:4px;
+    cursor:pointer;
+
+}
+
+.btn-edit{
+
+    background:#FFC107;
+    color:#fff;
+    border:none;
+    padding:6px 10px;
+    margin-right:4px;
+    border-radius:4px;
+    cursor:pointer;
+
+}
+
+.btn-delete{
+
+    background:#DC3545;
+    color:#fff;
+    border:none;
+    padding:6px 10px;
+    border-radius:4px;
+    cursor:pointer;
+
+}
+
+/* ===========================
+   DELETE MODAL
+=========================== */
+
+.delete-modal-overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,.35);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+.delete-modal{
+
+    width:470px;
+
+    background:#fff;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.2);
+
+    animation:modalShow .25s ease;
+
+}
+
+.delete-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 30px;
+
+    border-bottom:1px solid #e5e5e5;
+
+}
+
+.delete-header h3{
+
+    margin:0;
+
+    font-size:20px;
+
+    font-weight:600;
+
+}
+
+.close-btn{
+
+    width:35px;
+    height:35px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:none;
+    background:none;
+
+    cursor:pointer;
+
+    font-size:24px;
+
+}
+
+.delete-body{
+
+    padding:30px;
+
+}
+
+.delete-body h4{
+
+    margin:0 0 12px;
+
+    font-size:18px;
+
+    color:#4b5563;
+
+}
+
+.delete-body p{
+
+    margin:0;
+
+    color:#6b7280;
+
+    line-height:22px;
+
+}
+
+.delete-footer{
+
+    display:flex;
+
+    gap:12px;
+
+    padding:0 30px 30px;
+
+}
+
+.btn-back,
+.btn-delete-confirm{
+
+    width:110px;
+
+    height:40px;
+
+    border:none;
+
+    border-radius:10px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:0 20px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#fff;
+
+    cursor:pointer;
+
+}
+
+.btn-back{
+
+    background:#F0A35E;
+
+}
+
+.btn-back:hover{
+
+    background:#e79248;
+
+}
+
+.btn-delete-confirm{
+
+    background:#D63031;
+
+}
+
+.btn-delete-confirm:hover{
+
+    background:#b91d1d;
+
+}
+
+@keyframes modalShow{
+
+    from{
+
+        opacity:0;
+        transform:translateY(-15px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}

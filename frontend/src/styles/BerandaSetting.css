@@ -1,0 +1,196 @@
+.beranda-page{
+
+    width:100%;
+
+}
+
+.page-header{
+
+    width:100%;
+
+    background:#FFFFFF;
+
+    border-radius:8px;
+
+    padding:22px 28px;
+
+    box-shadow:0 2px 6px rgba(0,0,0,.12);
+
+    margin-bottom:28px;
+
+}
+
+.page-header h1{
+
+    margin:0;
+
+    font-size:24px;
+
+    color:#505050;
+
+    font-weight:700;
+
+}
+
+.setting-card{
+
+    width:100%;
+
+    background:#FFFFFF;
+
+    border-radius:8px;
+
+    box-shadow:0 2px 6px rgba(0,0,0,.12);
+
+    overflow:hidden;
+
+}
+
+.card-title{
+
+    padding:18px 24px;
+
+    border-bottom:1px solid #E8E8E8;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#5A5A5A;
+
+}
+
+.setting-form{
+
+    padding:28px 40px 34px;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.setting-form label{
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:#5A5A5A;
+
+    margin-bottom:10px;
+
+    margin-top:22px;
+
+}
+
+.setting-form label:first-child{
+
+    margin-top:0;
+
+}
+
+.setting-form input{
+
+    height:48px;
+
+    border:1px solid #D8D8D8;
+
+    border-radius:4px;
+
+    padding:0 16px;
+
+    font-size:14px;
+
+    outline:none;
+
+    transition:.25s;
+
+    box-shadow:0 2px 5px rgba(0,0,0,.08);
+
+}
+
+.setting-form textarea{
+
+    resize:none;
+
+    border:1px solid #D8D8D8;
+
+    border-radius:4px;
+
+    padding:14px 16px;
+
+    font-size:14px;
+
+    outline:none;
+
+    transition:.25s;
+
+    box-shadow:0 2px 5px rgba(0,0,0,.08);
+
+}
+
+.setting-form input:focus,
+.setting-form textarea:focus{
+
+    border-color:#8DB3D8;
+
+}
+
+.save-btn{
+
+    width:90px;
+
+    height:40px;
+
+    margin-top:28px;
+
+    background:#7FA6C6;
+
+    color:#FFFFFF;
+
+    border:none;
+
+    border-radius:4px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.2s;
+
+}
+
+.save-btn:hover{
+
+    background:#688EAF;
+
+}
+
+.btn-back{
+
+    width:90px;
+
+    height:40px;
+
+    background:#F44336;
+
+    color:#FFFFFF;
+
+    border:none;
+
+    border-radius:4px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.2s;
+
+}
+
+.btn-back:hover{
+
+    background:#D9362B;
+
+}

@@ -1,0 +1,21 @@
+.footer{
+
+    height:50px;
+
+    background:#edf4fb;
+
+    border-top:1px solid #d9e2ec;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 20px;
+
+    font-size:13px;
+
+    color:#888;
+
+}

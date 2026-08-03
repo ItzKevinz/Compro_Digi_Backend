@@ -1,0 +1,184 @@
+.user-detail-page{
+
+    width:100%;
+    padding:25px;
+    box-sizing:border-box;
+
+}
+
+/* ========================= */
+/* TITLE */
+/* ========================= */
+
+.detail-title{
+
+    background:#fff;
+    padding:28px;
+    border-radius:8px;
+    margin-bottom:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.detail-title h2{
+
+    margin:0;
+    color:#4b4b4b;
+    font-size:18px;
+    font-weight:600;
+
+}
+
+/* ========================= */
+/* CARD */
+/* ========================= */
+
+.detail-card{
+
+    width:100%;
+    background:#fff;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+}
+
+.detail-header{
+
+    padding:18px 22px;
+    border-bottom:1px solid #e5e5e5;
+
+}
+
+.detail-header h3{
+
+    margin:0;
+    color:#555;
+    font-size:16px;
+    font-weight:600;
+
+}
+
+/* ========================= */
+/* CONTENT */
+/* ========================= */
+
+.detail-content{
+
+    padding:35px 50px 50px;
+
+}
+
+/* FOTO */
+
+.detail-photo{
+
+    width:110px;
+    height:110px;
+
+    border-radius:50%;
+    object-fit:cover;
+
+    display:block;
+    margin:0 auto 35px;
+
+    border:4px solid #f3f3f3;
+
+}
+
+/* ========================= */
+/* INFO */
+/* ========================= */
+
+.detail-info{
+
+    width:100%;
+    max-width:500px;
+
+}
+
+.detail-row{
+
+    display:grid;
+    grid-template-columns:140px 20px 1fr;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+.detail-row span{
+
+    font-weight:600;
+    color:#555;
+
+}
+
+.detail-row b{
+
+    text-align:center;
+    color:#666;
+
+}
+
+.detail-row p{
+
+    margin:0;
+    color:#666;
+
+}
+
+/* ========================= */
+/* BUTTON */
+/* ========================= */
+
+.btn-back-detail{
+
+    margin-top:35px;
+
+    width:90px;
+    height:40px;
+
+    border:none;
+    border-radius:4px;
+
+    background:#F0A35E;
+    color:#fff;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.btn-back-detail:hover{
+
+    background:#e38f42;
+
+}
+
+.detail-row{
+    display:flex;
+    align-items:center;
+    margin-bottom:22px;
+}
+
+.detail-label{
+    width:170px;
+    font-weight:600;
+    color:#444;
+}
+
+.detail-colon{
+    width:25px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.detail-value{
+    flex:1;
+    color:#555;
+}
