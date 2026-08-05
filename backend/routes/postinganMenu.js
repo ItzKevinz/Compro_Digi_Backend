@@ -3,7 +3,7 @@ import db from "../config/db.js";
 
 const router = express.Router();
 
-// GET Semua Menu Postingan
+
 router.get("/", async (req, res) => {
   try {
 

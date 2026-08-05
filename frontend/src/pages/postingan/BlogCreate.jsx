@@ -66,7 +66,7 @@ await createPostingan({
         </div>
 
         <div className="create-body">
-          {/* Judul */}
+          {}
 
           <div className="form-group">
             <label>Judul</label>
@@ -79,7 +79,7 @@ await createPostingan({
             />
           </div>
 
-          {/* Konten */}
+          {}
 
           <div className="form-group">
             <label>Konten</label>
@@ -92,7 +92,7 @@ await createPostingan({
             />
           </div>
 
-          {/* Konten Pendek */}
+          {}
 
           <div className="form-group">
             <label>Konten Pendek</label>
@@ -105,7 +105,7 @@ await createPostingan({
             />
           </div>
 
-          {/* Upload */}
+          {}
 
           <div className="form-group">
             <label>Gambar</label>
@@ -117,7 +117,7 @@ await createPostingan({
             />
           </div>
 
-          {/* SEO */}
+          {}
 
           <div className="form-section-title">
             <h3>Setting SEO</h3>

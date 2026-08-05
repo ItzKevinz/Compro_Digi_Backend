@@ -27,8 +27,8 @@ function HomeProdukSetting() {
 
         console.log(homeData);
 
-        // Nanti kita sambungkan ke API
-        // PUT /api/home-produk
+
+
 
     };
 

@@ -4,9 +4,9 @@ import db from "../config/db.js";
 const router = express.Router();
 
 
-// ===========================
-// GET ALL FAQ
-// ===========================
+
+
+
 
 router.get("/", async (req, res) => {
 
@@ -29,9 +29,9 @@ router.get("/", async (req, res) => {
 });
 
 
-// ===========================
-// GET DETAIL FAQ
-// ===========================
+
+
+
 
 router.get("/:id", async (req, res) => {
 
@@ -56,9 +56,9 @@ router.get("/:id", async (req, res) => {
 });
 
 
-// ===========================
-// TAMBAH FAQ
-// ===========================
+
+
+
 
 router.post("/", async (req, res) => {
 
@@ -103,9 +103,9 @@ router.post("/", async (req, res) => {
 });
 
 
-// ===========================
-// EDIT FAQ
-// ===========================
+
+
+
 
 router.put("/:id", async (req, res) => {
 
@@ -154,9 +154,9 @@ router.put("/:id", async (req, res) => {
 });
 
 
-// ===========================
-// DELETE FAQ
-// ===========================
+
+
+
 
 router.delete("/:id", async (req, res) => {
 

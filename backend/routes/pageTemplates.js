@@ -3,7 +3,7 @@ import db from "../config/db.js";
 
 const router = express.Router();
 
-// GET ALL PAGE TEMPLATES
+
 router.get("/", async (req, res) => {
   try {
     const { menu } = req.query;

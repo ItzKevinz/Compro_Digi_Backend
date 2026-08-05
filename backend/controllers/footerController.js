@@ -1,8 +1,6 @@
 import db from "../config/db.js";
 
-// ============================
-// GET ALL
-// ============================
+
 export const getFooter = async (req, res) => {
 
     try {
@@ -23,9 +21,7 @@ export const getFooter = async (req, res) => {
 
 };
 
-// ============================
-// CREATE
-// ============================
+
 export const createFooter = async (req, res) => {
 
     try {
@@ -68,9 +64,9 @@ export const createFooter = async (req, res) => {
 
 };
 
-// ============================
-// UPDATE
-// ============================
+
+
+
 export const updateFooter = async (req, res) => {
 
     try {
@@ -148,9 +144,9 @@ export const updateFooter = async (req, res) => {
 
 };
 
-// ============================
-// DELETE
-// ============================
+
+
+
 export const deleteFooter = async (req, res) => {
 
     try {

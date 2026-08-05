@@ -25,7 +25,7 @@ function ProdukLayananCreate({ setCurrentPage }) {
     formData.append("layanan_id", layanan);
     formData.append("dibuat_oleh", user.nama);
 
-    // Kirim data tools TANPA gambar
+
     formData.append(
       "tools",
       JSON.stringify(
@@ -36,7 +36,7 @@ function ProdukLayananCreate({ setCurrentPage }) {
       )
     );
 
-    // Kirim semua gambar
+
     tools.forEach((tool, toolIndex) => {
       tool.gambar.forEach((file) => {
         formData.append(`gambar_${toolIndex}`, file);

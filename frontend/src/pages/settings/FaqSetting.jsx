@@ -100,13 +100,13 @@ function FaqSetting() {
     <>
       {mode === "list" && (
         <div className="faq-page">
-          {/* HEADER */}
+          {}
 
           <div className="page-header">
             <h1>FAQ</h1>
           </div>
 
-          {/* CARD */}
+          {}
 
           <div className="faq-card">
             <div className="users-header">

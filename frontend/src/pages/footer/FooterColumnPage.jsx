@@ -52,13 +52,13 @@ function FooterColumnPage({
 
   return (
     <div className="footer-column-page">
-      {/* TITLE */}
+      {}
 
       <div className="page-title">
         <h2>List Footer Column</h2>
       </div>
 
-      {/* CARD */}
+      {}
 
       <div className="users-card">
         <div className="users-header">
@@ -141,7 +141,7 @@ function FooterColumnPage({
     </tr>
   ))}
 
-  {/* Jika tidak ada data */}
+  {}
   {filteredFooterColumns.length === 0 && (
     <tr>
       <td

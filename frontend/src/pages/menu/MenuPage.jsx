@@ -61,13 +61,13 @@ function MenuPage({ setCurrentPage, setSelectedMenu }) {
 
   return (
     <div className="menu-page">
-      {/* PAGE TITLE */}
+      {}
 
       <div className="page-title">
         <h2>Pengaturan Menu</h2>
       </div>
 
-      {/* CARD */}
+      {}
 
       <div className="users-card">
         <div className="users-header">

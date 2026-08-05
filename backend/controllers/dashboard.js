@@ -6,9 +6,6 @@ const router = express.Router();
 router.get("/api/dashboard", async (req, res) => {
   try {
 
-    // ==========================
-    // STAT CARD
-    // ==========================
 
     const [produk] = await db.query(`
       SELECT COUNT(*) AS total
@@ -32,9 +29,7 @@ router.get("/api/dashboard", async (req, res) => {
       AND DATE(created_at) = CURDATE()
     `);
 
-    // ==========================
-    // GRAFIK MINGGUAN
-    // ==========================
+
 
     const [weekly] = await db.query(`
       SELECT
@@ -70,9 +65,7 @@ router.get("/api/dashboard", async (req, res) => {
 
     });
 
-    // ==========================
-    // HALAMAN TERPOPULER
-    // ==========================
+
 
     const [pages] = await db.query(`
       SELECT
@@ -95,9 +88,6 @@ const popularPages = pages.map(item => ({
   percent: Math.round((item.total / maxViews) * 100),
 }));
 
-    // ==========================
-// PLATFORM POPULER
-// ==========================
 
 const [platforms] = await db.query(`
   SELECT
@@ -122,9 +112,6 @@ const popularBrowser = platforms.map(item => ({
   percent: Math.round((item.total / maxPlatform) * 100),
 }));
 
-    // ==========================
-    // RESPONSE
-    // ==========================
 
     res.json({
 

@@ -26,7 +26,7 @@ function ProdukLayananEdit({ id, setCurrentPage }) {
       formData.append("layanan_id", layanan);
       formData.append("dibuat_oleh", user.nama);
 
-      // Kirim data tools TANPA gambar
+
       formData.append(
         "tools",
         JSON.stringify(
@@ -37,7 +37,7 @@ function ProdukLayananEdit({ id, setCurrentPage }) {
         ),
       );
 
-      // Kirim semua gambar
+
       tools.forEach((tool, toolIndex) => {
         tool.gambar.forEach((file) => {
           formData.append(`gambar_${toolIndex}`, file);
@@ -103,13 +103,13 @@ function ProdukLayananEdit({ id, setCurrentPage }) {
           nama: tool.nama_tools,
           lokasi: tool.lokasi,
 
-          // file baru
+
           gambar: [],
 
-          // preview gambar baru
+
           preview: [],
 
-          // gambar lama dari database
+
           gambarLama: tool.gambar || [],
         })),
       );

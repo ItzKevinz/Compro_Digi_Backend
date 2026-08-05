@@ -25,9 +25,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage });
 
-/* ===========================================
-   GET SEMUA PRODUK LAYANAN
-=========================================== */
+
 
 router.get("/", async (req, res) => {
   try {
@@ -68,15 +66,13 @@ for (const item of rows) {
   }
 });
 
-/* ===========================================
-   GET DETAIL PRODUK LAYANAN
-=========================================== */
+
 
 router.get("/:id", async (req, res) => {
   try {
     const { id } = req.params;
 
-    // Detail produk
+    
     const [rows] = await db.query(
       `
       SELECT
@@ -98,7 +94,7 @@ router.get("/:id", async (req, res) => {
 
     const produk = rows[0];
 
-    // Ambil semua tools
+    
     const [tools] = await db.query(
       `
       SELECT
@@ -112,7 +108,7 @@ router.get("/:id", async (req, res) => {
       [id]
     );
 
-    // Ambil gambar tiap tools
+    
     for (const tool of tools) {
 
       const [gambar] = await db.query(
@@ -145,9 +141,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-/* ===========================================
-   CREATE PRODUK LAYANAN
-=========================================== */
+
 
 router.post("/", upload.any(), async (req, res) => {
   try {
@@ -161,10 +155,10 @@ const {
   namaUser,
 } = req.body;
 
-    // Parse tools dari FormData
+    
     const tools = JSON.parse(req.body.tools || "[]");
 
-    // Simpan produk layanan
+    
     const [result] = await db.query(
       `
       INSERT INTO produk_layanan
@@ -188,7 +182,7 @@ const {
 
     const produkId = result.insertId;
 
-    // Simpan tools + gambar
+    
     for (let i = 0; i < tools.length; i++) {
 
       const tool = tools[i];
@@ -212,12 +206,12 @@ const {
 
       const toolsId = toolResult.insertId;
 
-      // Cari semua file milik tools ini
+      
       const gambarTools = req.files.filter(
         (file) => file.fieldname === `gambar_${i}`
       );
 
-      // Simpan nama file
+      
       for (const gambar of gambarTools) {
 
         await db.query(
@@ -265,9 +259,7 @@ const {
   }
 });
 
-/* ===========================================
-   UPDATE PRODUK LAYANAN
-=========================================== */
+
 
 router.put("/:id", upload.any(), async (req, res) => {
   try {
@@ -285,9 +277,7 @@ const {
 
     const tools = JSON.parse(req.body.tools || "[]");
 
-    /* ===========================
-       UPDATE PRODUK
-    =========================== */
+   
 
     await db.query(
       `
@@ -308,9 +298,7 @@ const {
       ]
     );
 
-    /* ===========================
-       AMBIL FILE LAMA
-    =========================== */
+   
 
     const [gambarRows] = await db.query(
       `
@@ -323,9 +311,7 @@ const {
       [id]
     );
 
-    /* ===========================
-       HAPUS FILE LAMA
-    =========================== */
+   
 
     for (const item of gambarRows) {
 
@@ -342,9 +328,7 @@ const {
 
     }
 
-    /* ===========================
-       HAPUS TOOLS LAMA
-    =========================== */
+   
 
     await db.query(
       `
@@ -354,9 +338,7 @@ const {
       [id]
     );
 
-    /* ===========================
-       INSERT ULANG TOOLS
-    =========================== */
+   
 
     for (let i = 0; i < tools.length; i++) {
 
@@ -431,16 +413,14 @@ const {
   }
 });
 
-/* ===========================================
-   DELETE PRODUK LAYANAN
-=========================================== */
+
 
 router.delete("/:id", async (req, res) => {
   try {
     const { id } = req.params;
     const { userId, namaUser } = req.body;
 
-    // Ambil semua file gambar yang terkait produk
+    
     const [gambarRows] = await db.query(
       `
       SELECT plg.gambar
@@ -452,7 +432,7 @@ router.delete("/:id", async (req, res) => {
       [id]
     );
 
-    // Hapus file fisik
+    
     for (const item of gambarRows) {
       const filePath = path.join(
         process.cwd(),
@@ -475,8 +455,8 @@ router.delete("/:id", async (req, res) => {
   [id]
 );
 
-    // Hapus produk
-    // Tools & gambar akan ikut terhapus karena ON DELETE CASCADE
+    
+    
     await db.query(
       `
       DELETE FROM produk_layanan

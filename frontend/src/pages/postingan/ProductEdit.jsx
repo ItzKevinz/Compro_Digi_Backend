@@ -62,14 +62,14 @@ const handleSubmit = async () => {
 
     const data = new FormData();
 
-    // Ambil user yang login
+
     const user = JSON.parse(localStorage.getItem("user"));
 
-    // Kirim ke backend
+
     data.append("userId", user.id);
     data.append("namaUser", user.nama);
 
-    // Data produk
+
     data.append("nama_produk", form.nama_produk);
     data.append("deskripsi", form.deskripsi);
     data.append("kelebihan", form.kelebihan);

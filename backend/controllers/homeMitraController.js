@@ -2,9 +2,9 @@ import db from "../config/db.js";
 import fs from "fs";
 import path from "path";
 
-// =========================
-// GET
-// =========================
+
+
+
 
 export const getMitra = async (req, res) => {
 
@@ -28,9 +28,9 @@ export const getMitra = async (req, res) => {
 
 };
 
-// =========================
-// CREATE
-// =========================
+
+
+
 
 export const createMitra = async (req, res) => {
 
@@ -81,9 +81,9 @@ export const createMitra = async (req, res) => {
 
 };
 
-// =========================
-// UPDATE
-// =========================
+
+
+
 
 export const updateMitra = async(req,res)=>{
 
@@ -173,9 +173,9 @@ export const updateMitra = async(req,res)=>{
 
 };
 
-// =========================
-// DELETE
-// =========================
+
+
+
 
 export const deleteMitra=async(req,res)=>{
 

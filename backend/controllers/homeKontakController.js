@@ -1,8 +1,8 @@
 import db from "../config/db.js";
 
-// ==========================
-// GET
-// ==========================
+
+
+
 
 export const getHomeKontak = async (req, res) => {
 
@@ -32,9 +32,9 @@ export const getHomeKontak = async (req, res) => {
 
 };
 
-// ==========================
-// CREATE
-// ==========================
+
+
+
 
 export const createHomeKontak = async (req, res) => {
 
@@ -88,9 +88,9 @@ export const createHomeKontak = async (req, res) => {
 
 };
 
-// ==========================
-// UPDATE
-// ==========================
+
+
+
 
 export const updateHomeKontak = async (req, res) => {
 
@@ -148,9 +148,9 @@ export const updateHomeKontak = async (req, res) => {
 
 };
 
-// ==========================
-// DELETE
-// ==========================
+
+
+
 
 export const deleteHomeKontak = async (req, res) => {
 

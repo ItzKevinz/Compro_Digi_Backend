@@ -17,13 +17,13 @@ function UserDetail({ selectedUser, setCurrentPage }) {
 
   return (
     <div className="user-detail-page">
-      {/* TITLE */}
+      {}
 
       <div className="detail-title">
         <h2>Detail Pengguna</h2>
       </div>
 
-      {/* CARD */}
+      {}
 
       <div className="detail-card">
         <div className="detail-header">

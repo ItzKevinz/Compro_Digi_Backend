@@ -19,7 +19,7 @@ export const login = async (req, res) => {
 
     const user = rows[0];
 
-    // sementara plain text
+
     if (user.password !== password) {
       return res.status(401).json({
         success: false,

@@ -20,7 +20,7 @@ function App() {
 
         <Route path="/profile" element={<Profile />} />
 
-        {/* TEST */}
+        {}
         <Route path="/test" element={<TestRegistry />} />
 
       </Routes>

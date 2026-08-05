@@ -1,8 +1,6 @@
 import db from "../config/db.js";
 
-/* ===========================
-   GET ALL SOCIAL MEDIA
-=========================== */
+
 
 export const getSocialMedia = async (req, res) => {
 
@@ -32,9 +30,7 @@ export const getSocialMedia = async (req, res) => {
 
 };
 
-/* ===========================
-   GET SOCIAL MEDIA BY ID
-=========================== */
+
 
 export const getSocialMediaById = async (req, res) => {
 
@@ -82,9 +78,7 @@ export const getSocialMediaById = async (req, res) => {
 
 };
 
-/* ===========================
-   CREATE SOCIAL MEDIA
-=========================== */
+
 
 export const createSocialMedia = async (req, res) => {
 
@@ -164,9 +158,7 @@ export const createSocialMedia = async (req, res) => {
 
 };
 
-/* ===========================
-   UPDATE SOCIAL MEDIA
-=========================== */
+
 
 export const updateSocialMedia = async (req, res) => {
 
@@ -222,9 +214,7 @@ export const updateSocialMedia = async (req, res) => {
 
 };
 
-/* ===========================
-   DELETE SOCIAL MEDIA
-=========================== */
+
 
 export const deleteSocialMedia = async (req, res) => {
 

@@ -12,9 +12,7 @@ import {
 
 const router = express.Router();
 
-/* ===========================
-   MULTER CONFIG
-=========================== */
+
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -53,9 +51,7 @@ const upload = multer({
   },
 });
 
-/* ===========================
-   ROUTES
-=========================== */
+
 
 router.get("/", getKegiatan);
 

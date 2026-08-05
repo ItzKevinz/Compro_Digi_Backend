@@ -53,7 +53,7 @@ const menus = [
         </div>
 
         <div className="create-body">
-          {/* Tipe */}
+          {}
 
           <div className="form-group">
             <label>Tipe</label>
@@ -66,7 +66,7 @@ const menus = [
             />
           </div>
 
-          {/* Menu */}
+          {}
 
           <div className="form-group">
             <label>Menu</label>

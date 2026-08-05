@@ -301,9 +301,9 @@
 
 }
 
-/* ========================= */
-/* SUB MENU */
-/* ========================= */
+
+
+
 
 .submenu-box{
 
@@ -1070,7 +1070,7 @@ display:block;
 
 }
 
-/* biar search sejajar */
+
 
 .confirm-toolbar .search-wrapper{
 
@@ -1084,7 +1084,7 @@ display:block;
 
 }
 
-/* sedikit rapihin table */
+
 
 .cms-table td{
 
@@ -1092,7 +1092,7 @@ display:block;
 
 }
 
-/* ============================= */
+
 
 .confirm-actions{
     display:grid;

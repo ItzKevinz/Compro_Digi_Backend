@@ -76,7 +76,7 @@ const handleSubmit = async () => {
 
         <div className="create-body">
 
-          {/* Judul */}
+          {}
 
           <div className="form-group">
             <label>Judul</label>
@@ -89,7 +89,7 @@ const handleSubmit = async () => {
             />
           </div>
 
-          {/* Konten */}
+          {}
 
           <div className="form-group">
             <label>Konten</label>
@@ -102,7 +102,7 @@ const handleSubmit = async () => {
             />
           </div>
 
-          {/* Konten Pendek */}
+          {}
 
           <div className="form-group">
             <label>Konten Pendek</label>
@@ -115,7 +115,7 @@ const handleSubmit = async () => {
             />
           </div>
 
-          {/* Upload */}
+          {}
 
           <div className="form-group">
             <label>Gambar</label>
@@ -127,7 +127,7 @@ const handleSubmit = async () => {
             />
           </div>
 
-          {/* SEO */}
+          {}
 
           <div className="form-section-title">
             <h3>Setting SEO</h3>

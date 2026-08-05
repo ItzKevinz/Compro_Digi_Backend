@@ -38,13 +38,13 @@ function FooterColumnEdit({ setCurrentPage, selectedFooterColumn }) {
 
   return (
     <div className="footer-edit-page">
-      {/* PAGE TITLE */}
+      {}
 
       <div className="page-title-box">
         <h2>Edit Footer Column</h2>
       </div>
 
-      {/* CARD */}
+      {}
 
       <div className="edit-card">
         <div className="card-header">

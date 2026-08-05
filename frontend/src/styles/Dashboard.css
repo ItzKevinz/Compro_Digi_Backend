@@ -180,17 +180,17 @@ body{
    HIDE SCROLLBAR
 =========================== */
 
-/* Chrome, Edge, Safari */
+
 .content::-webkit-scrollbar{
     display: none;
 }
 
-/* Firefox */
+
 .content{
     scrollbar-width: none;
 }
 
-/* Internet Explorer & Edge lama */
+
 .content{
     -ms-overflow-style: none;
 }

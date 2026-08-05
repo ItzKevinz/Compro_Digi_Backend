@@ -77,13 +77,13 @@ await axios.post(
 
   return (
     <div className="footer-create-page">
-      {/* TITLE */}
+      {}
 
       <div className="page-title">
         <h2>Tambah Menu</h2>
       </div>
 
-      {/* CARD */}
+      {}
 
       <div className="create-card">
         <div className="create-header">
@@ -91,7 +91,7 @@ await axios.post(
         </div>
 
         <div className="create-body">
-          {/* Nama */}
+          {}
 
           <div className="form-group">
             <label>Nama Menu</label>
@@ -104,7 +104,7 @@ await axios.post(
             />
           </div>
 
-          {/* URL */}
+          {}
 
           <div className="form-group">
             <label>
@@ -120,7 +120,7 @@ await axios.post(
             />
           </div>
 
-          {/* STATUS */}
+          {}
 
           <div className="form-group">
             <label>Status Menu</label>
@@ -134,7 +134,7 @@ await axios.post(
             </select>
           </div>
 
-          {/* SUBMENU */}
+          {}
 
           <div className="form-group">
             <label>Sub Menu</label>
@@ -143,7 +143,7 @@ await axios.post(
 
             {submenus.map((item, index) => (
               <div key={index} className="submenu-box">
-                {/* Nama */}
+                {}
 
                 <div className="form-group">
                   <label>Nama Menu</label>
@@ -164,7 +164,7 @@ await axios.post(
                   />
                 </div>
 
-                {/* URL */}
+                {}
 
                 <div className="form-group">
                   <label>
@@ -190,7 +190,7 @@ await axios.post(
                   />
                 </div>
 
-                {/* STATUS */}
+                {}
 
                 <div className="form-group">
                   <label>Status Menu</label>
@@ -234,7 +234,7 @@ await axios.post(
             </button>
           </div>
 
-          {/* BUTTON */}
+          {}
 
           <div className="form-button">
             <button className="btn-save" onClick={handleSubmit}>

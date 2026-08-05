@@ -127,13 +127,13 @@ function FooterSetting() {
     <>
       {mode === "list" && (
         <div className="footer-column-page">
-          {/* TITLE */}
+          {}
 
           <div className="page-title">
             <h2>Footer</h2>
           </div>
 
-          {/* CARD */}
+          {}
 
           <div className="users-card">
             <div className="users-header">
@@ -146,7 +146,7 @@ function FooterSetting() {
               </div>
             </div>
 
-            {/* TABLE */}
+            {}
 
             <div className="table-wrapper">
               <table className="cms-table">
@@ -227,10 +227,6 @@ function FooterSetting() {
           </div>
         </div>
       )}
-
-      {/* =======================
-                ADD
-        ======================== */}
 
       {mode === "add" && (
         <div className="footer-create-page">

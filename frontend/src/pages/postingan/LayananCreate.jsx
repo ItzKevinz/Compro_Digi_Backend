@@ -66,7 +66,7 @@ formData.append(
 
         <div className="create-body">
 
-          {/* Judul */}
+          {}
 
           <div className="form-group">
             <label>Judul Layanan</label>
@@ -79,7 +79,7 @@ formData.append(
             />
           </div>
 
-          {/* Deskripsi */}
+          {}
 
           <div className="form-group">
             <label>Deskripsi Layanan</label>
@@ -92,7 +92,7 @@ formData.append(
             />
           </div>
 
-          {/* Upload */}
+          {}
 
           <div className="form-group">
             <label>Upload Gambar</label>
@@ -127,7 +127,7 @@ formData.append(
 )}
           </div>
 
-          {/* Dropdown */}
+          {}
 
           <div className="form-group">
             <label>Tipe Layanan</label>

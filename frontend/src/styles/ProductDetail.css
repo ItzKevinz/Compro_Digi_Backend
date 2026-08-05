@@ -1,83 +1,140 @@
+/* ===================================
+   PAGE
+=================================== */
+
 .product-detail{
-
+    width:100%;
     padding:30px;
-
+    box-sizing:border-box;
 }
 
+.product-detail h2{
+    margin:0 0 30px;
+    background:#fff;
+    padding:24px 30px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+
+    font-size:40px;
+    font-weight:700;
+    color:#444;
+}
+
+/* ===================================
+   CARD
+=================================== */
+
 .detail-card{
-
-    background:white;
-
-    padding:30px;
-
-    border-radius:12px;
-
-    margin-top:20px;
-
-    box-shadow:0 2px 10px rgba(0,0,0,.08);
-
+    width:100%;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+    overflow:hidden;
 }
 
 .detail-card h3{
+    margin:0;
+    padding:20px 30px;
+    font-size:30px;
+    font-weight:600;
+    color:#444;
+    border-bottom:1px solid #ECECEC;
+}
 
-    margin-bottom:25px;
+/* ===================================
+   DETAIL CONTENT
+=================================== */
 
+.detail-content{
+    padding:35px;
 }
 
 .detail-row{
-
-    display:grid;
-
-    grid-template-columns:220px 20px 1fr;
-
+    display:flex;
     align-items:flex-start;
-
-    margin-bottom:18px;
-
+    margin-bottom:24px;
 }
 
-.detail-row span{
+.detail-label{
+    width:220px;
+    flex-shrink:0;
 
-    font-size:15px;
+    font-size:16px;
+    font-weight:600;
+    color:#555;
+}
 
+.detail-separator{
+    width:25px;
+    flex-shrink:0;
+
+    text-align:center;
+
+    font-size:16px;
+    font-weight:700;
+    color:#555;
+}
+
+.detail-value{
+    flex:1;
+
+    font-size:16px;
+    color:#555;
+
+    line-height:1.7;
+    word-break:break-word;
+}
+
+/* ===================================
+   IMAGE
+=================================== */
+
+.detail-image-box{
+    width:220px;
+    height:130px;
+
+    border:1px solid #ddd;
+    border-radius:8px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+    background:#fff;
 }
 
 .detail-image{
-
-    width:220px;
-
-    border-radius:8px;
-
-    border:1px solid #ddd;
-
+    width:100%;
+    height:100%;
+    object-fit:contain;
 }
 
+/* ===================================
+   BUTTON
+=================================== */
+
 .pd-back{
+    margin-top:35px;
 
-    margin-top:25px;
-
-    padding:10px 30px;
+    width:170px;
+    height:48px;
 
     border:none;
-
     border-radius:8px;
 
-    background:#fd7e14;
+    background:#F4A44D;
+    color:#fff;
 
-    color:white;
+    font-family:"Nunito Sans",sans-serif;
+    font-size:15px;
+    font-weight:700;
 
     cursor:pointer;
 
-    transition:.25s ease;
-
+    transition:.2s;
 }
 
 .pd-back:hover{
-
-    background:#e96b00;
-
-    transform:translateY(-2px);
-
-    box-shadow:0 6px 15px rgba(253,126,20,.35);
-
+    background:#E89137;
 }

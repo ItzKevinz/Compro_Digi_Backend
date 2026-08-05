@@ -40,17 +40,17 @@ function UsersPage({ setCurrentPage, setSelectedUser, refreshKey }) {
 
   return (
     <div className="users-page">
-      {/* ========================= */}
-      {/* PAGE TITLE */}
-      {/* ========================= */}
+      {}
+      {}
+      {}
 
       <div className="page-title">
         <h2>Pengaturan Pengguna</h2>
       </div>
 
-      {/* ========================= */}
-      {/* USERS CARD */}
-      {/* ========================= */}
+      {}
+      {}
+      {}
 
       <div className="users-card">
         <div className="users-header">
@@ -157,9 +157,9 @@ function UsersPage({ setCurrentPage, setSelectedUser, refreshKey }) {
 </div>
         </div>
 
-      {/* ========================= */}
-      {/* DELETE MODAL */}
-      {/* ========================= */}
+      {}
+      {}
+      {}
 
       {showDeleteModal && (
         <div className="delete-modal-overlay">

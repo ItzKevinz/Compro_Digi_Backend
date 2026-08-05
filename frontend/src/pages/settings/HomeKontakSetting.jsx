@@ -27,9 +27,9 @@ function HomeKontakSetting() {
 
   const [deleteId, setDeleteId] = useState(null);
 
-  // ===========================
-  // LOAD DATA
-  // ===========================
+
+
+
 
   const loadKontak = async () => {
     try {
@@ -45,9 +45,9 @@ function HomeKontakSetting() {
     loadKontak();
   }, []);
 
-  // ===========================
-  // CREATE
-  // ===========================
+
+
+
 
   const createKontak = async () => {
     try {
@@ -73,9 +73,9 @@ function HomeKontakSetting() {
     }
   };
 
-  // ===========================
-  // UPDATE
-  // ===========================
+
+
+
 
   const updateKontak = async () => {
     try {
@@ -95,9 +95,9 @@ function HomeKontakSetting() {
     }
   };
 
-  // ===========================
-  // DELETE
-  // ===========================
+
+
+
 
   const deleteKontak = async () => {
     try {
@@ -119,13 +119,13 @@ function HomeKontakSetting() {
     <>
       {mode === "list" && (
         <div className="footer-page">
-          {/* HEADER */}
+          {}
 
           <div className="page-header">
             <h1>Kontak</h1>
           </div>
 
-          {/* CARD */}
+          {}
 
           <div className="footer-card">
             <div className="users-header">

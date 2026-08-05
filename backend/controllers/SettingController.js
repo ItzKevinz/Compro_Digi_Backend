@@ -119,9 +119,9 @@ export const updateSetting = async (req, res) => {
 
     let isi_setting = rows[0].isi_setting;
 
-    // Jika upload gambar baru
+
     if (req.file) {
-      // hapus gambar lama
+
       const oldPath = path.join(
         "uploads/settings",
         rows[0].isi_setting

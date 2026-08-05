@@ -10,9 +10,7 @@ import {
 
 const router = express.Router();
 
-/* ===========================
-   MENU
-=========================== */
+
 
 router.get("/", getMenus);
 

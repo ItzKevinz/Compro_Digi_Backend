@@ -20,7 +20,7 @@
     animation:fadeIn .25s ease;
 }
 
-/* Box */
+
 
 .modal-box{
 
@@ -39,7 +39,7 @@
 
 }
 
-/* Header */
+
 
 .modal-header{
 
@@ -59,7 +59,7 @@
 
 }
 
-/* Body */
+
 
 .modal-body{
 
@@ -77,7 +77,7 @@
 
 }
 
-/* Logo */
+
 
 .modal-logo{
 
@@ -113,7 +113,7 @@
 
 }
 
-/* Footer */
+
 
 .modal-footer{
 
@@ -129,7 +129,7 @@
 
 }
 
-/* Button */
+
 
 .btn-danger{
 
@@ -157,7 +157,7 @@
 
 }
 
-/* Delete */
+
 
 .delete-box .modal-body{
 

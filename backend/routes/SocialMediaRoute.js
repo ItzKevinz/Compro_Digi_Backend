@@ -11,15 +11,11 @@ import {
 
 const router = express.Router();
 
-/* ===========================
-   GET ALL
-=========================== */
+
 
 router.get("/", getSocialMedia);
 
-/* ===========================
-   GET BY ID
-=========================== */
+
 
 router.get("/:id", getSocialMediaById);
 

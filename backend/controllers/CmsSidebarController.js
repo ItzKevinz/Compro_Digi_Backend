@@ -1,9 +1,5 @@
 import db from "../config/db.js";
 
-/* ===========================
-   GET ALL SIDEBAR
-=========================== */
-
 export const getSidebarMenus = async (req, res) => {
   try {
 
@@ -26,9 +22,6 @@ export const getSidebarMenus = async (req, res) => {
   }
 };
 
-/* ===========================
-   GET SIDEBAR BY ID
-=========================== */
 
 export const getSidebarMenuById = async (req, res) => {
 
@@ -65,9 +58,7 @@ export const getSidebarMenuById = async (req, res) => {
 
 };
 
-/* ===========================
-   CREATE
-=========================== */
+
 
 export const createSidebarMenu = async(req,res)=>{
 
@@ -118,9 +109,7 @@ export const createSidebarMenu = async(req,res)=>{
 
 };
 
-/* ===========================
-   UPDATE
-=========================== */
+
 
 export const updateSidebarMenu=async(req,res)=>{
 
@@ -173,9 +162,7 @@ export const updateSidebarMenu=async(req,res)=>{
 
 };
 
-/* ===========================
-   DELETE
-=========================== */
+
 
 export const deleteSidebarMenu=async(req,res)=>{
 

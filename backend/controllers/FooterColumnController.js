@@ -1,10 +1,6 @@
 import db from "../config/db.js";
 
-/*
-==========================================
-GET ALL
-==========================================
-*/
+
 
 export const getFooterColumns = async (req, res) => {
 
@@ -30,11 +26,6 @@ export const getFooterColumns = async (req, res) => {
 
 };
 
-/*
-==========================================
-GET BY ID
-==========================================
-*/
 
 export const getFooterColumnById = async (req, res) => {
 
@@ -80,11 +71,7 @@ export const getFooterColumnById = async (req, res) => {
 
 };
 
-/*
-==========================================
-CREATE
-==========================================
-*/
+
 
 export const createFooterColumn = async (req,res)=>{
 
@@ -134,11 +121,7 @@ export const createFooterColumn = async (req,res)=>{
 
 };
 
-/*
-==========================================
-UPDATE
-==========================================
-*/
+
 
 export const updateFooterColumn = async(req,res)=>{
 
@@ -197,11 +180,7 @@ export const updateFooterColumn = async(req,res)=>{
 
 };
 
-/*
-==========================================
-DELETE
-==========================================
-*/
+
 
 export const deleteFooterColumn = async(req,res)=>{
 

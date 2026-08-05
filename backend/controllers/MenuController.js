@@ -1,8 +1,6 @@
 import db from "../config/db.js";
 
-/* ===========================
-   GET ALL MENU
-=========================== */
+
 
 export const getMenus = async (req, res) => {
 
@@ -48,9 +46,7 @@ ORDER BY m.id ASC
 
 };
 
-/* ===========================
-   GET MENU BY ID
-=========================== */
+
 
 export const getMenuById = async (req, res) => {
 
@@ -102,9 +98,7 @@ WHERE m.id = ?
 
 };
 
-/* ===========================
-   CREATE MENU
-=========================== */
+
 
 export const createMenu = async (req, res) => {
 
@@ -122,9 +116,9 @@ const {
     created_by
 } = req.body;
 
-        // =====================
-        // INSERT MENU
-        // =====================
+        
+        
+        
 
         const [menuResult] = await connection.query(
 
@@ -153,9 +147,9 @@ VALUES
 
         const menuId = menuResult.insertId;
 
-        // =====================
-        // INSERT SUB MENU
-        // =====================
+        
+        
+        
 
         for (const item of submenu) {
 
@@ -272,9 +266,7 @@ export const deleteMenu = async (req, res) => {
 
 };
 
-/* ===========================
-   UPDATE MENU
-=========================== */
+
 
 export const updateMenu = async (req, res) => {
 
@@ -294,9 +286,9 @@ const {
     submenu = [],
 } = req.body;
 
-        // =====================
-        // UPDATE MENU
-        // =====================
+        
+        
+        
 
         await connection.query(
 
@@ -318,9 +310,9 @@ const {
 
         );
 
-        // =====================
-        // HAPUS SUBMENU LAMA
-        // =====================
+        
+        
+        
 
         await connection.query(
 
@@ -333,9 +325,9 @@ const {
 
         );
 
-        // =====================
-        // INSERT SUBMENU BARU
-        // =====================
+        
+        
+        
 
         for (const item of submenu) {
 

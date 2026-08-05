@@ -31,13 +31,13 @@ function VisitorChart({ data }) {
 
     const maxValue = Math.max(...data.map(item => item.total), 0);
 
-// Membulatkan ke kelipatan 5 di atasnya
+
 const maxY =
   maxValue <= 5
     ? 5
     : Math.ceil(maxValue / 5) * 5;
 
-// Step otomatis
+
 const stepSize =
   maxY <= 10
     ? 1

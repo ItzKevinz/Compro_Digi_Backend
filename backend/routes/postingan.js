@@ -4,9 +4,7 @@ import { logActivity } from "../utils/activityHelper.js";
 
 const router = express.Router();
 
-/* ===========================================
-   GET POSTINGAN BERDASARKAN KATEGORI
-=========================================== */
+
 
 router.get("/", async (req, res) => {
   try {
@@ -73,9 +71,7 @@ router.get("/publish", async (req, res) => {
   }
 });
 
-/* ===========================================
-   CREATE POSTINGAN
-=========================================== */
+
 
 router.post("/", async (req, res) => {
   try {
@@ -151,9 +147,7 @@ const {
   }
 });
 
-/* ===========================================
-   GET POSTINGAN BY ID
-=========================================== */
+
 
 router.get("/:id", async (req, res) => {
   try {
@@ -187,9 +181,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-/* ===========================================
-   UPDATE POSTINGAN
-=========================================== */
+
 
 router.put("/:id", async (req, res) => {
   try {
@@ -258,9 +250,7 @@ const {
   }
 });
 
-/* ===========================================
-   DELETE POSTINGAN
-=========================================== */
+
 
 router.delete("/:id", async (req, res) => {
   try {
@@ -307,9 +297,7 @@ const judul = rows.length ? rows[0].judul : "Postingan";
   }
 });
 
-/* ===========================================
-   UPDATE STATUS POSTINGAN
-=========================================== */
+
 
 router.put("/status/:id", async (req, res) => {
 

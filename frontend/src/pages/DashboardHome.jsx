@@ -42,7 +42,7 @@ function DashboardHome({ setCurrentPage }) {
     <div className="dashboard-wrapper">
       <h2 className="page-title">Dashboard</h2>
 
-      {/* CARD */}
+      {}
 
       <div className="card-section">
         <div className="card-row">
@@ -79,7 +79,7 @@ function DashboardHome({ setCurrentPage }) {
         </div>
       </div>
 
-      {/* CHART */}
+      {}
 
       <div className="chart-box">
         <h3>Statistik Kunjungan per Minggu</h3>
@@ -87,7 +87,7 @@ function DashboardHome({ setCurrentPage }) {
         <VisitorChart data={dashboard.weeklyVisitor} />
       </div>
 
-      {/* BOTTOM */}
+      {}
 
       <div className="bottom-grid">
         <TopList

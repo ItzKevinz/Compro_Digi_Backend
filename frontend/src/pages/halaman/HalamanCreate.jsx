@@ -90,7 +90,7 @@ function HalamanCreate({ setCurrentPage }) {
         </div>
 
         <div className="create-body">
-          {/* Judul */}
+          {}
 
           <div className="form-group">
             <label>Judul Halaman</label>
@@ -109,7 +109,7 @@ function HalamanCreate({ setCurrentPage }) {
             />
           </div>
 
-          {/* Menu */}
+          {}
 
           <div className="form-group">
             <label>Menu</label>
@@ -129,7 +129,7 @@ function HalamanCreate({ setCurrentPage }) {
             </select>
           </div>
 
-          {/* Slug */}
+          {}
 
           <div className="form-group">
             <label>Slug</label>
@@ -142,7 +142,7 @@ function HalamanCreate({ setCurrentPage }) {
             />
           </div>
 
-          {/* Urutan */}
+          {}
 
           <div className="form-group">
             <label>Urutan</label>
@@ -156,7 +156,7 @@ function HalamanCreate({ setCurrentPage }) {
             />
           </div>
 
-          {/* tampilkan */}
+          {}
 
           <div className="form-group">
             <label>Tampilkan Halaman?</label>
@@ -173,7 +173,7 @@ function HalamanCreate({ setCurrentPage }) {
             </select>
           </div>
 
-          {/* Template */}
+          {}
 
           <div className="form-group">
             <label>Template</label>

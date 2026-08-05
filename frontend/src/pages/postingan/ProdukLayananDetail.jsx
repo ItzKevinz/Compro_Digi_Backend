@@ -66,10 +66,6 @@ function ProdukLayananDetail({ id, setCurrentPage }) {
 
           <hr className="detail-divider" />
 
-          {/* =========================
-            LOOP TOOLS
-        ========================== */}
-
           {detail.tools?.map((tool, index) => (
             <div className="tools-detail-card" key={tool.id}>
               <div className="detail-row">

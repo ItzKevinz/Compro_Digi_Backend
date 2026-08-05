@@ -22,9 +22,7 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 
-/* ===========================================
-   GET SEMUA LAYANAN
-=========================================== */
+
 
 router.get("/", async (req, res) => {
   try {
@@ -89,9 +87,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-/* ===========================================
-   CREATE LAYANAN
-=========================================== */
+
 
 router.post("/", upload.single("gambar"), async (req, res) => {
   try {
@@ -156,9 +152,7 @@ await logActivity({
   }
 });
 
-/* ===========================================
-   UPDATE LAYANAN
-=========================================== */
+
 
 router.put("/:id", upload.single("gambar"), async (req, res) => {
   try {
@@ -238,9 +232,7 @@ const {
   }
 });
 
-/* ===========================================
-   DELETE LAYANAN
-=========================================== */
+
 
 router.delete("/:id", async (req, res) => {
   try {

@@ -4,39 +4,39 @@ import axios from "axios";
 import "../../styles/HomeMitra.css";
 
 function HomeMitraSetting() {
-  // ============================
-  // PAGE MODE
-  // ============================
+
+
+
 
   const [mode, setMode] = useState("list");
 
-  // list | add | edit
 
-  // ============================
-  // DATA
-  // ============================
+
+
+
+
 
   const [mitraData, setMitraData] = useState([]);
 
   const [selectedMitra, setSelectedMitra] = useState(null);
 
-  // ============================
-  // MODAL
-  // ============================
+
+
+
 
   const [showDetail, setShowDetail] = useState(false);
 
   const [showDelete, setShowDelete] = useState(false);
 
-  // ============================
-  // PREVIEW
-  // ============================
+
+
+
 
   const [previewLogo, setPreviewLogo] = useState("");
 
-  // ============================
-  // ADD
-  // ============================
+
+
+
 
   const [formData, setFormData] = useState({
     nama_mitra: "",
@@ -44,9 +44,9 @@ function HomeMitraSetting() {
     logo: null,
   });
 
-  // ============================
-  // EDIT
-  // ============================
+
+
+
 
   const [editData, setEditData] = useState({
     id: "",
@@ -56,9 +56,9 @@ function HomeMitraSetting() {
     logo: null,
   });
 
-  // ============================
-  // LOAD DATA
-  // ============================
+
+
+
 
   const loadMitra = async () => {
     try {
@@ -74,9 +74,9 @@ function HomeMitraSetting() {
     loadMitra();
   }, []);
 
-  // ============================
-  // HANDLE FILE
-  // ============================
+
+
+
 
   const handleChooseLogo = (e, isEdit = false) => {
     const file = e.target.files[0];
@@ -100,9 +100,9 @@ function HomeMitraSetting() {
     }
   };
 
-  // ============================
-  // OPEN EDIT
-  // ============================
+
+
+
 
   const openEdit = (item) => {
     setMode("edit");
@@ -118,18 +118,18 @@ function HomeMitraSetting() {
     setPreviewLogo(`http://localhost:5000/uploads/mitra/${item.logo}`);
   };
 
-  // ============================
-  // OPEN DETAIL
-  // ============================
+
+
+
   const openDetail = (item) => {
     setSelectedMitra(item);
 
     setMode("detail");
   };
 
-  // ============================
-  // OPEN DELETE
-  // ============================
+
+
+
 
   const openDelete = (item) => {
     setSelectedMitra(item);
@@ -137,9 +137,9 @@ function HomeMitraSetting() {
     setShowDelete(true);
   };
 
-  // ============================
-  // CREATE
-  // ============================
+
+
+
 
   const createMitra = async () => {
     if (!formData.nama_mitra.trim()) {
@@ -184,9 +184,9 @@ function HomeMitraSetting() {
     }
   };
 
-  // ============================
-  // UPDATE
-  // ============================
+
+
+
 
   const updateMitra = async () => {
     if (!editData.nama_mitra.trim()) {
@@ -228,9 +228,9 @@ function HomeMitraSetting() {
     }
   };
 
-  // ============================
-  // DELETE
-  // ============================
+
+
+
 
   const deleteMitra = async () => {
     try {
@@ -250,9 +250,9 @@ function HomeMitraSetting() {
     }
   };
 
-  // ============================
-  // RETURN
-  // ============================
+
+
+
 
   return (
     <>
