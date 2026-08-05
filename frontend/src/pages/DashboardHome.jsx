@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-import StatCard from "../components/StatCard";
+import Statcard from "../components/Statcard";
 import VisitorChart from "../components/VisitorChart";
 import TopList from "../components/TopList";
 
@@ -9,7 +9,8 @@ import "../styles/Dashboard.css";
 
 import { FaUser, FaBook, FaClipboard, FaSearch } from "react-icons/fa";
 
-function DashboardHome() {
+function DashboardHome({ setCurrentPage }) {
+  console.log(setCurrentPage);
   const [dashboard, setDashboard] = useState({
     totalUsers: 0,
     visitorHariIni: 0,
@@ -45,28 +46,31 @@ function DashboardHome() {
 
       <div className="card-section">
         <div className="card-row">
-          <StatCard
-            icon={<FaUser />}
-            title="Total Produk"
-            value={dashboard.totalProduk}
-            color="#B6D8F5"
-          />
+<Statcard
+  icon={<FaUser />}
+  title="Total Produk"
+  value={dashboard.totalProduk}
+  color="#B6D8F5"
+  onClick={() => setCurrentPage("productsSetting")}
+/>
 
-          <StatCard
-            icon={<FaBook />}
-            title="Total Layanan"
-            value={dashboard.totalLayanan}
-            color="#D9ECFA"
-          />
+          <Statcard
+  icon={<FaBook />}
+  title="Total Layanan"
+  value={dashboard.totalLayanan}
+  color="#D9ECFA"
+  onClick={() => setCurrentPage("layananPage")}
+/>
 
-          <StatCard
-            icon={<FaClipboard />}
-            title="Total Mitra"
-            value={dashboard.totalMitra}
-            color="#F58D8D"
-          />
+          <Statcard
+  icon={<FaClipboard />}
+  title="Total Mitra"
+  value={dashboard.totalMitra}
+  color="#F58D8D"
+  onClick={() => setCurrentPage("homeMitraSetting")}
+/>
 
-          <StatCard
+          <Statcard
             icon={<FaSearch />}
             title="Kunjungan Hari Ini"
             value={dashboard.visitorHariIni}

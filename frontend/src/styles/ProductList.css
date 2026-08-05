@@ -54,25 +54,26 @@
     font-size:14px;
 }
 
-.btn-primary{
-    display:inline-flex;
-    align-items:center;
+.btn-primary,
+.btn-secondary{
+
+    width:170px;
+    height:48px;
+
+    display:flex;
     justify-content:center;
+    align-items:center;
 
-    min-width:170px;
-
-    padding:12px 20px;
-
-    background:#4F8CC9;
-    color:#fff;
+    padding:0;
 
     border:none;
     border-radius:8px;
 
-    font-weight:600;
-    cursor:pointer;
+    font-family:"Nunito Sans",sans-serif;
+    font-size:15px;
+    font-weight:700;
 
-    white-space:nowrap;
+    cursor:pointer;
 }
 
 .btn-primary:hover{
@@ -176,14 +177,13 @@
 .btn-detail,
 .btn-edit,
 .btn-delete{
-
     min-width:72px;
     height:34px;
 
     border:none;
     border-radius:6px;
 
-    color:#fff;
+    color:#374151 !important;
     font-size:13px;
     font-weight:600;
 
@@ -192,28 +192,38 @@
     transition:.2s;
 }
 
+/* ===========================
+   ACTION BUTTON
+=========================== */
+
 .btn-detail{
-    background:#16a34a;
+    background:#81E490;
+    color:#3F4A4F;
+    border:none;
 }
 
 .btn-detail:hover{
-    background:#14863e;
+    background:#6FD880;
 }
 
 .btn-edit{
-    background:#f59e0b;
+    background:#FFC107;
+    color:#3F4A4F;
+    border:none;
 }
 
 .btn-edit:hover{
-    background:#d88907;
+    background:#E0AA00;
 }
 
 .btn-delete{
-    background:#dc2626;
+    background:#DC3545;
+    color:#3F4A4F;
+    border:none;
 }
 
 .btn-delete:hover{
-    background:#b91c1c;
+    background:#C82333;
 }
 
 /* ===================================

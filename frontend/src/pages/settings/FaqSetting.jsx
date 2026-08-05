@@ -100,87 +100,113 @@ function FaqSetting() {
     <>
       {mode === "list" && (
         <div className="faq-page">
+          {/* HEADER */}
+
           <div className="page-header">
             <h1>FAQ</h1>
           </div>
 
+          {/* CARD */}
+
           <div className="faq-card">
-            <button className="btn-add" onClick={() => setMode("add")}>
-              Tambah FAQ
-            </button>
+            <div className="users-header">
+              <h3>Semua FAQ</h3>
 
-            <table className="cms-table">
-              <thead>
-                <tr>
-                  <th className="col-no">No.</th>
+              <div className="users-top">
+                <button className="btn-add" onClick={() => setMode("add")}>
+                  Tambah FAQ
+                </button>
+              </div>
+            </div>
 
-                  <th className="col-question">Pertanyaan</th>
+            <div className="table-wrapper">
+              <table className="cms-table">
+                <thead>
+                  <tr>
+                    <th className="col-no">No.</th>
 
-                  <th className="col-answer">Jawaban</th>
+                    <th className="col-question">Pertanyaan</th>
 
-                  <th className="col-action">Aksi</th>
-                </tr>
-              </thead>
+                    <th className="col-answer">Jawaban</th>
 
-              <tbody>
-                {faq.map((item, index) => (
-                  <tr key={item.id}>
-                    <td>{index + 1}</td>
-
-                    <td>{item.pertanyaan}</td>
-
-                    <td>
-                      <div className="text-limit">
-                        {item.jawaban.length > 60
-                          ? item.jawaban.substring(0, 60) + "..."
-                          : item.jawaban}
-                      </div>
-                    </td>
-
-                    <td>
-                      <div className="cms-actions">
-                        <button
-                          className="btn-detail"
-                          onClick={() => {
-                            setSelectedFaq(item);
-                            setMode("detail");
-                          }}
-                        >
-                          Detail
-                        </button>
-
-                        <button
-                          className="btn-edit"
-                          onClick={() => {
-                            setSelectedFaq(item);
-
-                            setEditData({
-                              pertanyaan: item.pertanyaan,
-
-                              jawaban: item.jawaban,
-                            });
-
-                            setMode("edit");
-                          }}
-                        >
-                          Edit
-                        </button>
-
-                        <button
-                          className="btn-delete"
-                          onClick={() => {
-                            setSelectedFaq(item);
-                            setShowDeleteModal(true);
-                          }}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
+                    <th className="col-action">Aksi</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+
+                <tbody>
+                  {faq.length > 0 ? (
+                    faq.map((item, index) => (
+                      <tr key={item.id}>
+                        <td>{index + 1}</td>
+
+                        <td>{item.pertanyaan}</td>
+
+                        <td>
+                          <div className="text-limit">
+                            {item.jawaban.length > 60
+                              ? item.jawaban.substring(0, 60) + "..."
+                              : item.jawaban}
+                          </div>
+                        </td>
+
+                        <td>
+                          <div className="cms-actions">
+                            <button
+                              className="btn-detail"
+                              onClick={() => {
+                                setSelectedFaq(item);
+                                setMode("detail");
+                              }}
+                            >
+                              Detail
+                            </button>
+
+                            <button
+                              className="btn-edit"
+                              onClick={() => {
+                                setSelectedFaq(item);
+
+                                setEditData({
+                                  pertanyaan: item.pertanyaan,
+                                  jawaban: item.jawaban,
+                                });
+
+                                setMode("edit");
+                              }}
+                            >
+                              Edit
+                            </button>
+
+                            <button
+                              className="btn-delete"
+                              onClick={() => {
+                                setSelectedFaq(item);
+                                setShowDeleteModal(true);
+                              }}
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td
+                        colSpan="4"
+                        style={{
+                          textAlign: "center",
+                          padding: "20px",
+                          color: "#777",
+                        }}
+                      >
+                        Belum ada data FAQ.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}
@@ -223,18 +249,15 @@ function FaqSetting() {
                 }
               />
 
-              <div
-                style={{
-                  display: "flex",
-                  gap: "12px",
-                  marginTop: "28px",
-                }}
-              >
-                <button className="btn-add" onClick={addFaq}>
+              <div className="form-button">
+                <button className="btn-save" onClick={addFaq}>
                   Simpan
                 </button>
 
-                <button className="btn-back" onClick={() => setMode("list")}>
+                <button
+                  className="btn-back-form"
+                  onClick={() => setMode("list")}
+                >
                   Kembali
                 </button>
               </div>
@@ -329,18 +352,15 @@ function FaqSetting() {
                 }
               />
 
-              <div
-                style={{
-                  display: "flex",
-                  gap: "12px",
-                  marginTop: "28px",
-                }}
-              >
-                <button className="btn-add" onClick={updateFaq}>
+              <div className="form-button">
+                <button className="btn-save" onClick={addFaq}>
                   Simpan
                 </button>
 
-                <button className="btn-back" onClick={() => setMode("list")}>
+                <button
+                  className="btn-back-form"
+                  onClick={() => setMode("list")}
+                >
                   Kembali
                 </button>
               </div>
@@ -364,9 +384,13 @@ function FaqSetting() {
             </div>
 
             <div className="delete-body">
-              <h3>Apakah anda yakin akan menghapus data?</h3>
+<h3>
+  Apakah anda yakin akan menghapus data?
+</h3>
 
-              <p>Jika data dihapus, maka akan hilang secara permanen.</p>
+<p>
+  Jika data dihapus, maka akan hilang secara permanen.
+</p>
 
               <div className="delete-buttons">
                 <button
@@ -376,7 +400,7 @@ function FaqSetting() {
                   Kembali
                 </button>
 
-                <button className="btn-delete" onClick={deleteFaq}>
+                <button className="btn-remove" onClick={deleteFaq}>
                   Hapus
                 </button>
               </div>

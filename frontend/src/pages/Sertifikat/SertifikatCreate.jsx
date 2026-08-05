@@ -68,23 +68,20 @@ function SertifikatCreate({ setCurrentPage }) {
           </div>
 
           <div className="form-group">
-            <label>Gambar Sertifikat</label>
+  <label>Gambar Sertifikat</label>
 
-            <label className="icon-upload-box">
-              {preview ? (
-                <img src={preview} alt="Preview" />
-              ) : (
-                <span>Pilih Gambar</span>
-              )}
+  <input
+    type="file"
+    accept="image/*"
+    onChange={handleGambar}
+  />
 
-              <input
-                type="file"
-                accept="image/*"
-                className="input-file"
-                onChange={handleGambar}
-              />
-            </label>
-          </div>
+  {preview && (
+    <div className="upload-preview">
+      <img src={preview} alt="Preview" />
+    </div>
+  )}
+</div>
 
           <div className="form-button">
             <button className="btn-save" onClick={handleSubmit}>

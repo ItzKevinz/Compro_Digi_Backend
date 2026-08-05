@@ -75,3 +75,16 @@
     color:#222;
 
 }
+
+.stat-card{
+    cursor:pointer;
+    transition:.25s;
+}
+
+.stat-card:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+
+}

@@ -365,3 +365,59 @@
 
 }
 
+
+
+/* ===========================
+   ACTION BUTTON
+=========================== */
+
+.btn-detail{
+    min-width:55px;
+    padding:4px 10px;
+    font-size:12px;
+
+    background:#81E490 !important;
+    color:#fff !important;
+    border:none !important;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn-detail:hover{
+    background:#6FD97F !important;
+}
+
+.btn-edit{
+    min-width:55px;
+    padding:4px 10px;
+    font-size:12px;
+
+    background:#FFC107 !important;
+    color:#fff !important;
+    border:none !important;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn-edit:hover{
+    background:#E0A800 !important;
+}
+
+.btn-delete{
+    min-width:55px;
+    padding:4px 10px;
+    font-size:12px;
+
+    background:#DC3545 !important;
+    color:#fff !important;
+    border:none !important;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn-delete:hover{
+    background:#C82333 !important;
+}

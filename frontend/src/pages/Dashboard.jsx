@@ -123,7 +123,9 @@ const refreshSidebar = () => {
   };
 
   const pages = {
-    dashboard: <DashboardHome />,
+    dashboard: <DashboardHome
+    setCurrentPage={setCurrentPage}
+/>,
     footerSetting: <FooterSetting />,
     homeKontakSetting: <HomeKontakSetting />,
     homeKegiatanSetting: <HomeKegiatanSetting />,

@@ -700,3 +700,28 @@ DETAIL
     object-fit:contain;
 
 }
+
+.delete-footer{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.delete-footer .btn-back,
+.delete-footer .btn-remove{
+
+    width:120px !important;
+    height:42px !important;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:0 !important;
+    margin:0 !important;
+
+    font-size:14px;
+    font-weight:700;
+
+    line-height:1;
+}

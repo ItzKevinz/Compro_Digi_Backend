@@ -159,14 +159,15 @@ function FooterColumnPage({
 </tbody>
           </table>
         </div>
-        {showDeleteModal && (
-          <DeleteModal
-            endpoint="http://localhost:5000/api/footer-columns"
-            itemId={selectedFooterColumn?.id}
-            onClose={() => setShowDeleteModal(false)}
-            onSuccess={getFooterColumns}
-          />
-        )}
+{showDeleteModal && (
+  <DeleteModal
+    open={showDeleteModal}
+    endpoint="footer-columns"
+    itemId={selectedFooterColumn?.id}
+    onClose={() => setShowDeleteModal(false)}
+    onSuccess={getFooterColumns}
+  />
+)}
       </div>
     </div>
   );

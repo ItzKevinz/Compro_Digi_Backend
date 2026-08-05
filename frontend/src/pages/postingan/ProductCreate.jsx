@@ -82,87 +82,94 @@ data.append("kekurangan", form.kekurangan);
   }
 };
   return (
-    <div className="pc-page">
-      <div className="pc-header">
-        <h1>Tambah Produk</h1>
+  <div className="footer-create-page">
+    <div className="page-title">
+      <h2>Buat Produk</h2>
+    </div>
+
+    <div className="create-card">
+      <div className="create-header">
+        <h3>Buat</h3>
       </div>
 
-      <div className="pc-card">
-        <div className="pc-card-title">Tambah</div>
+      <div className="create-body">
+        <div className="form-group">
+          <label>Nama Produk</label>
 
-        <div className="pc-body">
-          <div className="pc-group">
-            <label>Nama Produk</label>
+          <input
+            type="text"
+            name="nama_produk"
+            value={form.nama_produk}
+            onChange={handleChange}
+            placeholder="Masukkan Nama Produk"
+          />
+        </div>
 
-            <input
-              type="text"
-              name="nama_produk"
-              value={form.nama_produk}
-              onChange={handleChange}
-              placeholder="Masukkan Nama Produk"
-            />
-          </div>
+        <div className="form-group">
+          <label>Deskripsi Produk</label>
 
-          <div className="pc-group">
-            <label>Deskripsi Produk</label>
+          <textarea
+            rows="5"
+            name="deskripsi"
+            value={form.deskripsi}
+            onChange={handleChange}
+            placeholder="Masukkan Deskripsi Produk"
+          />
+        </div>
 
-            <textarea
-              rows="5"
-              name="deskripsi"
-              value={form.deskripsi}
-              onChange={handleChange}
-              placeholder="Masukkan Deskripsi Produk"
-            />
-          </div>
+        <div className="form-group">
+          <label>Kelebihan Produk</label>
 
-          <div className="pc-group">
-            <label>Kelebihan Produk</label>
+          <textarea
+            rows="5"
+            name="kelebihan"
+            value={form.kelebihan}
+            onChange={handleChange}
+            placeholder="Masukkan Kelebihan Produk"
+          />
+        </div>
 
-            <textarea
-              rows="5"
-              name="kelebihan"
-              value={form.kelebihan}
-              onChange={handleChange}
-              placeholder="Masukkan Kelebihan Produk"
-            />
-          </div>
+        <div className="form-group">
+          <label>Kekurangan Produk</label>
 
-          <div className="pc-group">
-            <label>Kekurangan Produk</label>
+          <textarea
+            rows="5"
+            name="kekurangan"
+            value={form.kekurangan}
+            onChange={handleChange}
+            placeholder="Masukkan Kekurangan Produk"
+          />
+        </div>
 
-            <textarea
-              rows="5"
-              name="kekurangan"
-              value={form.kekurangan}
-              onChange={handleChange}
-              placeholder="Masukkan Kekurangan Produk"
-            />
-          </div>
+        <div className="form-group">
+          <label>Upload Gambar</label>
 
-          <div className="pc-group">
-            <label>Gambar Produk</label>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => setGambar(e.target.files[0])}
+          />
+        </div>
 
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => setGambar(e.target.files[0])}
-            />
-          </div>
-
+        <div className="form-button">
           <button
-            className="pc-back"
-            onClick={() => setCurrentPage("productsSetting")}
+            className="btn-save"
+            onClick={handleSubmit}
           >
-            ← Kembali
+            Simpan
           </button>
 
-          <button className="pc-save" onClick={handleSubmit}>
-            Simpan
+          <button
+            className="btn-back-form"
+            onClick={() => setCurrentPage("productsSetting")}
+          >
+            Kembali
           </button>
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 }
 
 

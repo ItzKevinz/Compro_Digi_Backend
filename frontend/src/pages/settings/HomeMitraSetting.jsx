@@ -576,53 +576,53 @@ function HomeMitraSetting() {
     DELETE MODAL
 ============================ */}
 
-      {showDelete && selectedMitra && (
-        <div className="delete-overlay">
-          <div className="delete-modal">
-            <div className="delete-header">
-              <h2>Hapus</h2>
+     {showDelete && (
+  <div
+    className="delete-overlay"
+    onClick={() => setShowDelete(false)}
+  >
+    <div
+      className="delete-modal"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="delete-header">
+        <h2>Hapus</h2>
 
-              <button
-                className="close-btn"
-                onClick={() => {
-                  setShowDelete(false);
+        <button
+          className="close-btn"
+          onClick={() => setShowDelete(false)}
+        >
+          ✕
+        </button>
+      </div>
 
-                  setSelectedMitra(null);
-                }}
-              >
-                ✕
-              </button>
-            </div>
+      <div className="delete-body">
+        <h3>Apakah anda yakin akan menghapus data?</h3>
 
-            <div className="delete-body">
-              <h3>Apakah anda yakin akan menghapus data?</h3>
+        <p>
+          Data <strong>{selectedMitra?.nama_mitra}</strong> akan dihapus
+          secara permanen.
+        </p>
 
-              <p>
-                Data
-                <strong> {selectedMitra.nama_mitra}</strong>
-                akan dihapus secara permanen.
-              </p>
-            </div>
+        <div className="delete-footer">
+          <button
+            className="btn-back"
+            onClick={() => setShowDelete(false)}
+          >
+            Kembali
+          </button>
 
-            <div className="delete-footer">
-              <button
-                className="btn-back"
-                onClick={() => {
-                  setShowDelete(false);
-
-                  setSelectedMitra(null);
-                }}
-              >
-                Kembali
-              </button>
-
-              <button className="btn-remove" onClick={deleteMitra}>
-                Hapus
-              </button>
-            </div>
-          </div>
+          <button
+            className="btn-remove"
+            onClick={deleteMitra}
+          >
+            Hapus
+          </button>
         </div>
-      )}
+      </div>
+    </div>
+  </div>
+)}
     </>
   );
 }

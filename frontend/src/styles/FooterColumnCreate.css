@@ -23,8 +23,8 @@
 .page-title h2{
 
     margin:0;
-    color:#555;
-    font-size:18px;
+    color:#444;
+    font-size:36px;
     font-weight:600;
 
 }
@@ -44,23 +44,27 @@
 
 .create-header{
 
-    padding:20px 25px;
-    border-bottom:1px solid #e5e5e5;
+    padding:22px 30px;
+
+    border-bottom:1px solid #ECECEC;
 
 }
 
 .create-header h3{
 
     margin:0;
-    color:#555;
-    font-size:16px;
+
+    color:#444;
+
+    font-size:28px;
+
     font-weight:600;
 
 }
 
 .create-body{
 
-    padding:30px;
+    padding:36px;
 
 }
 
@@ -77,11 +81,12 @@
 .form-group label{
 
     display:block;
-    margin-bottom:8px;
+
+    margin-bottom:10px;
 
     color:#555;
 
-    font-size:14px;
+    font-size:16px;
 
     font-weight:600;
 
@@ -91,18 +96,16 @@
 .form-group select{
 
     width:100%;
-    height:45px;
+
+    height:50px;
 
     padding:0 15px;
 
-    border:1px solid #dcdcdc;
-    border-radius:5px;
+    border:1px solid #DDD;
 
-    outline:none;
+    border-radius:6px;
 
-    font-size:14px;
-
-    box-sizing:border-box;
+    font-size:15px;
 
 }
 
@@ -120,7 +123,8 @@
 .form-button{
 
     display:flex;
-    gap:12px;
+
+    gap:18px;
 
     margin-top:35px;
 
@@ -128,52 +132,60 @@
 
 .btn-save{
 
-    width:110px;
-    height:42px;
+    width:170px;
+
+    height:48px;
 
     border:none;
-    border-radius:5px;
 
-    background:#3CB371;
+    border-radius:8px;
+
+    background:#63A9E6;
+
     color:#fff;
 
-    font-size:14px;
+    font-size:15px;
+
     font-weight:600;
 
     cursor:pointer;
 
-    transition:.2s;
+    transition:.25s;
 
 }
 
 .btn-save:hover{
 
-    background:#319760;
+    background:#4F98D8;
 
 }
 
 .btn-back-form{
 
-    width:110px;
-    height:42px;
+    width:170px;
+
+    height:48px;
 
     border:none;
-    border-radius:5px;
 
-    background:#F0A35E;
+    border-radius:8px;
+
+    background:#F4A44D;
+
     color:#fff;
 
-    font-size:14px;
+    font-size:15px;
+
     font-weight:600;
 
     cursor:pointer;
 
-    transition:.2s;
+    transition:.25s;
 
 }
 
 .btn-back-form:hover{
 
-    background:#E38D43;
+    background:#E89137;
 
 }

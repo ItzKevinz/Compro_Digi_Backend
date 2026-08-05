@@ -2,9 +2,8 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 
 import "../../styles/FooterSetting.css";
+import "../../styles/MenuCreate.css";
 import "../../styles/Table.css";
-import "../../styles/Card.css";
-import "../../styles/Form.css";
 
 function FooterSetting() {
   const [mode, setMode] = useState("list");
@@ -127,85 +126,104 @@ function FooterSetting() {
   return (
     <>
       {mode === "list" && (
-        <div className="footer-page">
-          <div className="page-header">
-            <h1>Footer</h1>
+        <div className="footer-column-page">
+          {/* TITLE */}
+
+          <div className="page-title">
+            <h2>Footer</h2>
           </div>
 
-          <div className="footer-card">
-            <button className="btn-add" onClick={() => setMode("add")}>
-              Buat Pengaturan
-            </button>
+          {/* CARD */}
 
-            <table className="cms-table">
-              <thead>
-                <tr>
-                  <th className="col-no">No.</th>
+          <div className="users-card">
+            <div className="users-header">
+              <h3>Semua Footer</h3>
 
-                  <th>Nama Pengaturan</th>
+              <div className="users-top">
+                <button className="btn-add" onClick={() => setMode("add")}>
+                  Buat Pengaturan
+                </button>
+              </div>
+            </div>
 
-                  <th>Isi Pengaturan</th>
+            {/* TABLE */}
 
-                  <th className="col-action">Aksi</th>
-                </tr>
-              </thead>
+            <div className="table-wrapper">
+              <table className="cms-table">
+                <thead>
+                  <tr>
+                    <th className="col-no">No.</th>
 
-              <tbody>
-                {footerData.length > 0 ? (
-                  footerData.map((item, index) => (
-                    <tr key={item.id}>
-                      <td>{index + 1}</td>
+                    <th>Nama Pengaturan</th>
 
-                      <td>{item.nama}</td>
+                    <th>Isi Pengaturan</th>
 
-                      <td>
-                        <div className="text-limit">{item.isi}</div>
-                      </td>
+                    <th className="col-action">Aksi</th>
+                  </tr>
+                </thead>
 
-                      <td>
-                        <div className="cms-actions">
-                          <button
-                            className="btn-edit"
-                            onClick={() => {
-                              setSelectedFooter(item);
+                <tbody>
+                  {footerData.length > 0 ? (
+                    footerData.map((item, index) => (
+                      <tr key={item.id}>
+                        <td>{index + 1}</td>
 
-                              setEditData({
-                                nama: item.nama,
+                        <td>{item.nama}</td>
 
-                                isi: item.isi,
+                        <td>
+                          <div className="text-limit">{item.isi}</div>
+                        </td>
 
-                                gambar: null,
-                              });
+                        <td>
+                          <div className="cms-actions">
+                            <button
+                              className="btn-edit"
+                              onClick={() => {
+                                setSelectedFooter(item);
 
-                              setMode("edit");
-                            }}
-                          >
-                            Edit
-                          </button>
+                                setEditData({
+                                  nama: item.nama,
+                                  isi: item.isi,
+                                  gambar: null,
+                                });
 
-                          <button
-                            className="btn-delete"
-                            onClick={() => {
-                              setDeleteId(item.id);
+                                setMode("edit");
+                              }}
+                            >
+                              Edit
+                            </button>
 
-                              setShowDeleteModal(true);
-                            }}
-                          >
-                            Delete
-                          </button>
-                        </div>
+                            <button
+                              className="btn-delete"
+                              onClick={() => {
+                                setDeleteId(item.id);
+
+                                setShowDeleteModal(true);
+                              }}
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td
+                        colSpan="4"
+                        style={{
+                          textAlign: "center",
+                          padding: "20px",
+                          color: "#777",
+                        }}
+                      >
+                        Belum ada data footer.
                       </td>
                     </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan="4" style={{ textAlign: "center" }}>
-                      Belum ada data footer.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}
@@ -215,87 +233,87 @@ function FooterSetting() {
         ======================== */}
 
       {mode === "add" && (
-        <div className="cms-page">
-          <div className="cms-header">
-            <h1>Buat Footer</h1>
+        <div className="footer-create-page">
+          <div className="page-title">
+            <h2>Buat Footer</h2>
           </div>
 
-          <div className="cms-card">
-            <div className="cms-card-title">Buat</div>
+          <div className="create-card">
+            <div className="create-header">
+              <h3>Buat</h3>
+            </div>
 
-            <div className="cms-form">
-              <label>Nama Pengaturan</label>
+            <div className="create-body">
+              <div className="form-group">
+                <label>Nama Pengaturan</label>
 
-              <input
-                type="text"
-                placeholder="Masukkan Nama Pengaturan"
-                value={formData.nama}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    nama: e.target.value,
-                  })
-                }
-              />
+                <input
+                  type="text"
+                  placeholder="Masukkan Nama Pengaturan"
+                  value={formData.nama}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      nama: e.target.value,
+                    })
+                  }
+                />
+              </div>
 
-              <label>Isi Pengaturan</label>
+              <div className="form-group">
+                <label>Isi Pengaturan</label>
 
-              <textarea
-                rows="5"
-                placeholder="Masukkan Isi Pengaturan"
-                value={formData.isi}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    isi: e.target.value,
-                  })
-                }
-              />
+                <textarea
+                  rows="5"
+                  placeholder="Masukkan Isi Pengaturan"
+                  value={formData.isi}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      isi: e.target.value,
+                    })
+                  }
+                />
+              </div>
 
-              <label>
-                Upload Gambar
-                <span
-                  style={{
-                    color: "#E74C3C",
-                    marginLeft: "8px",
-                    fontSize: "12px",
-                  }}
-                >
-                  *Jika Ada
-                </span>
-              </label>
+              <div className="form-group">
+                <label>
+                  Upload Gambar
+                  <span
+                    style={{
+                      color: "#E74C3C",
+                      marginLeft: "8px",
+                      fontSize: "12px",
+                    }}
+                  >
+                    *Jika Ada
+                  </span>
+                </label>
 
-              <input
-                type="file"
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    gambar: e.target.files[0],
-                  })
-                }
-              />
+                <input
+                  type="file"
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      gambar: e.target.files[0],
+                    })
+                  }
+                />
+              </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  gap: "12px",
-                  marginTop: "30px",
-                }}
-              >
-                <button className="btn-add" onClick={createFooter}>
+              <div className="form-button">
+                <button className="btn-save" onClick={createFooter}>
                   Simpan
                 </button>
 
                 <button
-                  className="btn-back"
+                  className="btn-back-form"
                   onClick={() => {
                     setMode("list");
 
                     setFormData({
                       nama: "",
-
                       isi: "",
-
                       gambar: null,
                     });
                   }}
@@ -309,82 +327,83 @@ function FooterSetting() {
       )}
 
       {mode === "edit" && (
-        <div className="cms-page">
-          <div className="cms-header">
-            <h1>Edit Footer</h1>
+        <div className="footer-create-page">
+          <div className="page-title">
+            <h2>Edit Footer</h2>
           </div>
 
-          <div className="cms-card">
-            <div className="cms-card-title">Edit</div>
+          <div className="create-card">
+            <div className="create-header">
+              <h3>Edit</h3>
+            </div>
 
-            <div className="cms-form">
-              <label>Nama Pengaturan</label>
+            <div className="create-body">
+              <div className="form-group">
+                <label>Nama Pengaturan</label>
 
-              <input
-                type="text"
-                placeholder="Masukkan Nama Pengaturan"
-                value={editData.nama}
-                onChange={(e) =>
-                  setEditData({
-                    ...editData,
-                    nama: e.target.value,
-                  })
-                }
-              />
+                <input
+                  type="text"
+                  placeholder="Masukkan Nama Pengaturan"
+                  value={editData.nama}
+                  onChange={(e) =>
+                    setEditData({
+                      ...editData,
+                      nama: e.target.value,
+                    })
+                  }
+                />
+              </div>
 
-              <label>Isi Pengaturan</label>
+              <div className="form-group">
+                <label>Isi Pengaturan</label>
 
-              <textarea
-                rows="5"
-                placeholder="Masukkan Isi Pengaturan"
-                value={editData.isi}
-                onChange={(e) =>
-                  setEditData({
-                    ...editData,
-                    isi: e.target.value,
-                  })
-                }
-              />
+                <textarea
+                  rows="5"
+                  placeholder="Masukkan Isi Pengaturan"
+                  value={editData.isi}
+                  onChange={(e) =>
+                    setEditData({
+                      ...editData,
+                      isi: e.target.value,
+                    })
+                  }
+                />
+              </div>
 
-              <label>
-                Upload Gambar
-                <span
-                  style={{
-                    color: "#E74C3C",
-                    marginLeft: "8px",
-                    fontSize: "12px",
-                  }}
-                >
-                  *Jika Ada
-                </span>
-              </label>
+              <div className="form-group">
+                <label>
+                  Upload Gambar
+                  <span
+                    style={{
+                      color: "#E74C3C",
+                      marginLeft: "8px",
+                      fontSize: "12px",
+                    }}
+                  >
+                    *Jika Ada
+                  </span>
+                </label>
 
-              <input
-                type="file"
-                onChange={(e) =>
-                  setEditData({
-                    ...editData,
-                    gambar: e.target.files[0],
-                  })
-                }
-              />
+                <input
+                  type="file"
+                  onChange={(e) =>
+                    setEditData({
+                      ...editData,
+                      gambar: e.target.files[0],
+                    })
+                  }
+                />
+              </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  gap: "12px",
-                  marginTop: "30px",
-                }}
-              >
-                <button className="btn-add" onClick={updateFooter}>
+              <div className="form-button">
+                <button className="btn-save" onClick={updateFooter}>
                   Simpan
                 </button>
 
                 <button
-                  className="btn-back"
+                  className="btn-back-form"
                   onClick={() => {
                     setMode("list");
-
                     setSelectedFooter(null);
                   }}
                 >
@@ -417,12 +436,12 @@ function FooterSetting() {
             </div>
 
             <div className="delete-footer">
-<button
-    className="btn-cancel-delete"
-    onClick={() => setShowDeleteModal(false)}
->
-    Kembali
-</button>
+              <button
+                className="btn-cancel-delete"
+                onClick={() => setShowDeleteModal(false)}
+              >
+                Kembali
+              </button>
 
               <button className="btn-delete-confirm" onClick={deleteFooter}>
                 Hapus

@@ -1171,3 +1171,26 @@ display:block;
 .btn-detail:hover{
     transform:translateY(-2px);
 }
+
+.detail-button-group{
+    display:flex !important;
+    align-items:center !important;
+    gap:15px;
+}
+
+.btn-back-detail,
+.btn-email-detail{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    width:120px;
+    height:40px;
+
+    padding:0 !important;
+    margin:0 !important;
+
+    line-height:44px !important;
+    box-sizing:border-box;
+}
+

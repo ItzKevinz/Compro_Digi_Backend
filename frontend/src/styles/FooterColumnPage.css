@@ -82,37 +82,42 @@
 /* BUTTON */
 /* ========================= */
 
+/* ===========================
+   BUTTON TAMBAH
+=========================== */
+
 .btn-add{
 
-    width:240px;
-    height:48px;
+    min-width:180px;
+    height:42px;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    border:none;
-    border-radius:8px;
-
-    background:#5B9BD5;
+    background:#85A8C1;
     color:#fff;
 
-    font-size:15px;
-    font-weight:600;
+    border:none;
+    border-radius:6px;
+
+    font-family:"Nunito Sans",sans-serif;
+    font-size:14px;
+    font-weight:700;
 
     cursor:pointer;
 
-    box-shadow:0 3px 8px rgba(0,0,0,.15);
+    transition:.2s;
 
-    transition:.25s;
-
-    margin:0; /* penting */
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
 
 }
 
 .btn-add:hover{
 
-    background:#4A8AC7;
+    background:#7398B4;
+
+}
+
+.btn-add:active{
+
+    transform:scale(.98);
 
 }
 

@@ -209,17 +209,20 @@ function ProdukLayananPage({ setCurrentPage, setSelectedProdukLayananId }) {
             </div>
 
             <div className="delete-modal-footer">
-              <button
-                className="btn-back-form"
-                onClick={() => setShowDeleteModal(false)}
-              >
-                Kembali
-              </button>
+  <button
+    className="btn-back-form"
+    onClick={() => setShowDeleteModal(false)}
+  >
+    Kembali
+  </button>
 
-              <button className="btn-delete" onClick={handleDelete}>
-                Hapus
-              </button>
-            </div>
+  <button
+    className="btn-remove"
+    onClick={handleDelete}
+  >
+    Hapus
+  </button>
+</div>
           </div>
         </div>
       )}

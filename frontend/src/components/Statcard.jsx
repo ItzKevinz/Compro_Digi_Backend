@@ -1,15 +1,24 @@
 import "../styles/Statcard.css";
 
-export default function StatCard({
-    icon,
-    title,
-    value,
-    color
-}){
+console.log("STATCARD LOADED");
+
+function StatCard({
+  icon,
+  title,
+  value,
+  color,
+  onClick,
+}) {
 
     return(
 
-        <div className="stat-card">
+<div
+    className="stat-card"
+    onClick={onClick}
+    style={{
+        cursor: onClick ? "pointer" : "default",
+    }}
+>
 
             <div
                 className="icon-box"
@@ -33,3 +42,5 @@ export default function StatCard({
     )
 
 }
+
+export default StatCard;
