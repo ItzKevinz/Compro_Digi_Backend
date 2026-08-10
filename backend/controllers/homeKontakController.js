@@ -1,193 +1,92 @@
-import db from "../config/db.js";
-
-
-
-
+import prisma from "../config/prisma.js";
 
 export const getHomeKontak = async (req, res) => {
+  try {
+    const rows = await prisma.home_kontak.findMany({
+      orderBy: {
+        id: "desc",
+      },
+    });
 
-    try {
+    res.json(rows);
+  } catch (err) {
+    console.log(err);
 
-        const [rows] = await db.query(
-
-            "SELECT * FROM home_kontak ORDER BY id DESC"
-
-        );
-
-        res.json(rows);
-
-    }
-
-    catch (err) {
-
-        console.log(err);
-
-        res.status(500).json({
-
-            message: "Gagal mengambil data"
-
-        });
-
-    }
-
+    res.status(500).json({
+      message: "Gagal mengambil data",
+    });
+  }
 };
-
-
-
-
 
 export const createHomeKontak = async (req, res) => {
+  try {
+    const { nama, isi } = req.body;
 
-    try {
+    await prisma.home_kontak.create({
+      data: {
+        nama,
+        isi,
+        created_by: "Admin",
+      },
+    });
 
-        const {
+    res.json({
+      message: "Berhasil ditambahkan",
+    });
+  } catch (err) {
+    console.log(err);
 
-            nama,
-
-            isi
-
-        } = req.body;
-
-        await db.query(
-
-            `INSERT INTO home_kontak
-            (nama, isi, created_by)
-            VALUES (?, ?, ?)`,
-
-            [
-
-                nama,
-
-                isi,
-
-                "Admin"
-
-            ]
-
-        );
-
-        res.json({
-
-            message: "Berhasil ditambahkan"
-
-        });
-
-    }
-
-    catch (err) {
-
-        console.log(err);
-
-        res.status(500).json({
-
-            message: "Gagal menambah data"
-
-        });
-
-    }
-
+    res.status(500).json({
+      message: "Gagal menambah data",
+    });
+  }
 };
-
-
-
-
 
 export const updateHomeKontak = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { nama, isi } = req.body;
 
-    try {
+    await prisma.home_kontak.update({
+      where: {
+        id: Number(id),
+      },
+      data: {
+        nama,
+        isi,
+      },
+    });
 
-        const { id } = req.params;
+    res.json({
+      message: "Berhasil diupdate",
+    });
+  } catch (err) {
+    console.log(err);
 
-        const {
-
-            nama,
-
-            isi
-
-        } = req.body;
-
-        await db.query(
-
-            `UPDATE home_kontak
-            SET
-            nama=?,
-            isi=?
-            WHERE id=?`,
-
-            [
-
-                nama,
-
-                isi,
-
-                id
-
-            ]
-
-        );
-
-        res.json({
-
-            message: "Berhasil diupdate"
-
-        });
-
-    }
-
-    catch (err) {
-
-        console.log(err);
-
-        res.status(500).json({
-
-            message: "Gagal update"
-
-        });
-
-    }
-
+    res.status(500).json({
+      message: "Gagal update",
+    });
+  }
 };
 
-
-
-
-
 export const deleteHomeKontak = async (req, res) => {
+  try {
+    const { id } = req.params;
 
-    try {
+    await prisma.home_kontak.delete({
+      where: {
+        id: Number(id),
+      },
+    });
 
-        const { id } = req.params;
+    res.json({
+      message: "Berhasil dihapus",
+    });
+  } catch (err) {
+    console.log(err);
 
-        await db.query(
-
-            "DELETE FROM home_kontak WHERE id=?",
-
-            [
-
-                id
-
-            ]
-
-        );
-
-        res.json({
-
-            message: "Berhasil dihapus"
-
-        });
-
-    }
-
-    catch (err) {
-
-        console.log(err);
-
-        res.status(500).json({
-
-            message: "Gagal delete"
-
-        });
-
-    }
-
+    res.status(500).json({
+      message: "Gagal delete",
+    });
+  }
 };

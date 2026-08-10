@@ -1,243 +1,197 @@
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 import fs from "fs";
 import path from "path";
 
+// ====================================
+// GET USERS
+// ====================================
 
 export const getUsers = async (req, res) => {
+  try {
+    const rows = await prisma.users.findMany({
+      select: {
+        id: true,
+        username: true,
+        nama: true,
+        email: true,
+        phone: true,
+        photo: true,
+        role: true,
+      },
+      orderBy: {
+        id: "asc",
+      },
+    });
 
-    try {
-
-        const [rows] = await db.query(`
-            SELECT
-                id,
-                username,
-                nama,
-                email,
-                phone,
-                photo,
-                role
-            FROM users
-            ORDER BY id ASC
-        `);
-
-        res.json(rows);
-
-    } catch (err) {
-
-        console.log(err);
-
-        res.status(500).json(err);
-
-    }
-
+    res.json(rows);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json(err);
+  }
 };
+
+// ====================================
+// CREATE USER
+// ====================================
 
 export const createUser = async (req, res) => {
+  try {
+    const {
+      username,
+      password,
+      nama,
+      email,
+      phone,
+      role,
+    } = req.body;
 
-    try {
+    const photo = req.file ? req.file.filename : null;
 
-        const {
+    await prisma.users.create({
+      data: {
+        username,
+        password,
+        nama,
+        email,
+        phone,
+        photo,
+        role,
+      },
+    });
 
-            username,
-            password,
-            nama,
-            email,
-            phone,
-            role
-
-        } = req.body;
-
-        const photo = req.file
-            ? req.file.filename
-            : null;
-
-        await db.query(
-
-            `INSERT INTO users
-            (
-                username,
-                password,
-                nama,
-                email,
-                phone,
-                photo,
-                role
-            )
-            VALUES (?,?,?,?,?,?,?)`,
-
-            [
-
-                username,
-                password,
-                nama,
-                email,
-                phone,
-                photo,
-                role
-
-            ]
-
-        );
-
-        res.status(201).json({
-
-            message:"User berhasil ditambahkan"
-
-        });
-
-    }
-
-    catch(err){
-
-        console.log(err);
-
-        res.status(500).json(err);
-
-    }
-
+    res.status(201).json({
+      message: "User berhasil ditambahkan",
+    });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json(err);
+  }
 };
+
+// ====================================
+// UPDATE USER
+// ====================================
 
 export const updateUser = async (req, res) => {
+  try {
+    const { id } = req.params;
 
-    try {
+    const {
+      username,
+      nama,
+      email,
+      phone,
+      password,
+      role,
+    } = req.body;
 
-        const { id } = req.params;
+    const oldUser = await prisma.users.findUnique({
+      where: {
+        id: Number(id),
+      },
+    });
 
-        const {
-            username,
-            nama,
-            email,
-            phone,
-            password,
-            role
-        } = req.body;
-
-        const [rows] = await db.query(
-            "SELECT * FROM users WHERE id=?",
-            [id]
-        );
-
-        if (rows.length === 0) {
-
-            return res.status(404).json({
-                message: "User tidak ditemukan"
-            });
-
-        }
-
-        const oldUser = rows[0];
-
-        let photo = oldUser.photo;
-
-        if (req.file) {
-
-            if (oldUser.photo) {
-
-                const oldPath = path.join(
-                    "uploads/users",
-                    oldUser.photo
-                );
-
-                if (fs.existsSync(oldPath)) {
-
-                    fs.unlinkSync(oldPath);
-
-                }
-
-            }
-
-            photo = req.file.filename;
-
-        }
-
-        const newPassword =
-            password && password.trim() !== ""
-                ? password
-                : oldUser.password;
-
-        await db.query(
-
-            `
-            UPDATE users
-            SET
-                username=?,
-                nama=?,
-                email=?,
-                phone=?,
-                password=?,
-                role=?,
-                photo=?
-            WHERE id=?
-            `,
-
-            [
-                username,
-                nama,
-                email,
-                phone,
-                newPassword,
-                role,
-                photo,
-                id
-            ]
-
-        );
-
-        res.json({
-
-            success: true,
-            message: "User berhasil diperbarui"
-
-        });
-
+    if (!oldUser) {
+      return res.status(404).json({
+        message: "User tidak ditemukan",
+      });
     }
 
-    catch(err){
+    let photo = oldUser.photo;
 
-        console.log(err);
+    if (req.file) {
+      if (oldUser.photo) {
+        const oldPath = path.join(
+          "uploads",
+          "users",
+          oldUser.photo
+        );
 
-        res.status(500).json({
+        if (fs.existsSync(oldPath)) {
+          fs.unlinkSync(oldPath);
+        }
+      }
 
-            message: err.message
-
-        });
-
+      photo = req.file.filename;
     }
 
+    const newPassword =
+      password && password.trim() !== ""
+        ? password
+        : oldUser.password;
+
+    await prisma.users.update({
+      where: {
+        id: Number(id),
+      },
+      data: {
+        username,
+        nama,
+        email,
+        phone,
+        password: newPassword,
+        role,
+        photo,
+      },
+    });
+
+    res.json({
+      success: true,
+      message: "User berhasil diperbarui",
+    });
+  } catch (err) {
+    console.log(err);
+
+    res.status(500).json({
+      message: err.message,
+    });
+  }
 };
+
+// ====================================
+// DELETE USER
+// ====================================
 
 export const deleteUser = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const [rows] = await db.query(
-      "SELECT photo FROM users WHERE id = ?",
-      [id]
-    );
+    const user = await prisma.users.findUnique({
+      where: {
+        id: Number(id),
+      },
+      select: {
+        photo: true,
+      },
+    });
 
-    if (rows.length === 0) {
+    if (!user) {
       return res.status(404).json({
-        message: "User tidak ditemukan"
+        message: "User tidak ditemukan",
       });
     }
 
-    if (rows[0].photo) {
-      const photoPath = `uploads/users/${rows[0].photo}`;
+    if (user.photo) {
+      const photoPath = path.join(
+        "uploads",
+        "users",
+        user.photo
+      );
 
       if (fs.existsSync(photoPath)) {
         fs.unlinkSync(photoPath);
       }
     }
 
-    await db.query(
-      "DELETE FROM users WHERE id = ?",
-      [id]
-    );
-
-    res.json({
-      message: "User berhasil dihapus"
+    await prisma.users.delete({
+      where: {
+        id: Number(id),
+      },
     });
 
+    res.json({
+      message: "User berhasil dihapus",
+    });
   } catch (err) {
     console.log(err);
     res.status(500).json(err);

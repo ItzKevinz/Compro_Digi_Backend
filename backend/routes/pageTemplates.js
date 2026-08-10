@@ -1,28 +1,31 @@
 import express from "express";
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
+// ====================================
+// GET ALL PAGE TEMPLATES
+// ====================================
 
 router.get("/", async (req, res) => {
+
   try {
+
     const { menu } = req.query;
 
-    let sql = `
-      SELECT *
-      FROM page_templates
-    `;
+    const rows = await prisma.page_templates.findMany({
 
-    const params = [];
+      where: menu
+        ? {
+            category: menu,
+          }
+        : undefined,
 
-    if (menu) {
-      sql += ` WHERE category = ?`;
-      params.push(menu);
-    }
+      orderBy: {
+        name: "asc",
+      },
 
-    sql += ` ORDER BY name`;
-
-    const [rows] = await db.query(sql, params);
+    });
 
     res.json(rows);
 
@@ -31,10 +34,11 @@ router.get("/", async (req, res) => {
     console.error(err);
 
     res.status(500).json({
-      message: "Gagal mengambil template."
+      message: "Gagal mengambil template.",
     });
 
   }
+
 });
 
 export default router;

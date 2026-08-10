@@ -1,33 +1,38 @@
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
+
+// ====================================
+// GET ALL
+// ====================================
 
 export const getKegiatan = async (req, res) => {
   try {
-    const [rows] = await db.query(
-      `SELECT *
-       FROM kegiatan
-       ORDER BY id DESC`
-    );
+    const rows = await prisma.kegiatan.findMany({
+      orderBy: {
+        id: "desc",
+      },
+    });
 
     res.json(rows);
-
   } catch (err) {
     res.status(500).json({
       message: err.message,
     });
   }
 };
+
+// ====================================
+// GET BY ID
+// ====================================
 
 export const getKegiatanById = async (req, res) => {
   try {
-    const [rows] = await db.query(
-      `SELECT *
-       FROM kegiatan
-       WHERE id = ?`,
-      [req.params.id]
-    );
+    const data = await prisma.kegiatan.findUnique({
+      where: {
+        id: Number(req.params.id),
+      },
+    });
 
-    res.json(rows[0]);
-
+    res.json(data);
   } catch (err) {
     res.status(500).json({
       message: err.message,
@@ -35,43 +40,52 @@ export const getKegiatanById = async (req, res) => {
   }
 };
 
+// ====================================
+// CREATE
+// ====================================
+
 export const createKegiatan = async (req, res) => {
   try {
-
     const foto = req.file ? req.file.filename : "";
 
-    await db.query(
-      `INSERT INTO kegiatan
-      (deskripsi, tipe, tanggal, foto)
-      VALUES (?, ?, ?, ?)`,
-      [
-        req.body.deskripsi,
-        req.body.tipe,
-        req.body.tanggal,
+    await prisma.kegiatan.create({
+      data: {
+        deskripsi: req.body.deskripsi,
+        tipe: req.body.tipe,
+        tanggal: new Date(req.body.tanggal),
         foto,
-      ]
-    );
+      },
+    });
 
     res.json({
       message: "Kegiatan berhasil ditambahkan.",
     });
 
   } catch (err) {
+
+    console.log("tes error");
+    console.log(err);
+    console.log(err.message);
+
     res.status(500).json({
       message: err.message,
     });
   }
 };
 
+// ====================================
+// UPDATE
+// ====================================
+
 export const updateKegiatan = async (req, res) => {
   try {
+    const old = await prisma.kegiatan.findUnique({
+      where: {
+        id: Number(req.params.id),
+      },
+    });
 
-    const [rows] = await db.query(
-      "SELECT * FROM kegiatan WHERE id=?",
-      [req.params.id]
-    );
-
-    if (rows.length === 0) {
+    if (!old) {
       return res.status(404).json({
         message: "Data tidak ditemukan.",
       });
@@ -79,29 +93,23 @@ export const updateKegiatan = async (req, res) => {
 
     const foto = req.file
       ? req.file.filename
-      : rows[0].foto;
+      : old.foto;
 
-    await db.query(
-      `UPDATE kegiatan
-      SET
-      deskripsi=?,
-      tipe=?,
-      tanggal=?,
-      foto=?
-      WHERE id=?`,
-      [
-        req.body.deskripsi,
-        req.body.tipe,
-        req.body.tanggal,
+    await prisma.kegiatan.update({
+      where: {
+        id: Number(req.params.id),
+      },
+      data: {
+        deskripsi: req.body.deskripsi,
+        tipe: req.body.tipe,
+        tanggal: req.body.tanggal,
         foto,
-        req.params.id,
-      ]
-    );
+      },
+    });
 
     res.json({
       message: "Kegiatan berhasil diupdate.",
     });
-
   } catch (err) {
     res.status(500).json({
       message: err.message,
@@ -109,18 +117,21 @@ export const updateKegiatan = async (req, res) => {
   }
 };
 
+// ====================================
+// DELETE
+// ====================================
+
 export const deleteKegiatan = async (req, res) => {
   try {
-
-    await db.query(
-      "DELETE FROM kegiatan WHERE id=?",
-      [req.params.id]
-    );
+    await prisma.kegiatan.delete({
+      where: {
+        id: Number(req.params.id),
+      },
+    });
 
     res.json({
       message: "Kegiatan berhasil dihapus.",
     });
-
   } catch (err) {
     res.status(500).json({
       message: err.message,

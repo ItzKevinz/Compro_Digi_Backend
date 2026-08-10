@@ -1,18 +1,25 @@
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
+
+// ====================================
+// GET ALL ACTIVITIES
+// ====================================
 
 export const getActivities = async (req, res) => {
   try {
-    const [rows] = await db.query(`
-      SELECT
-        id,
-        nama_user,
-        action,
-        module,
-        description,
-        created_at
-      FROM aktivitas  
-      ORDER BY created_at DESC
-    `);
+
+    const rows = await prisma.aktivitas.findMany({
+      select: {
+        id: true,
+        nama_user: true,
+        action: true,
+        module: true,
+        description: true,
+        created_at: true,
+      },
+      orderBy: {
+        created_at: "desc",
+      },
+    });
 
     res.json({
       success: true,
@@ -20,11 +27,13 @@ export const getActivities = async (req, res) => {
     });
 
   } catch (error) {
+
     console.error(error);
 
     res.status(500).json({
       success: false,
       message: "Gagal mengambil aktivitas",
     });
+
   }
 };

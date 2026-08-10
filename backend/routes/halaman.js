@@ -1,157 +1,167 @@
 import express from "express";
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 import { logActivity } from "../utils/activityHelper.js";
 
 const router = express.Router();
 
+// ====================================
+// GET ALL HALAMAN
+// ====================================
+
 router.get("/", async (req, res) => {
+  try {
 
-    try{
+    const halaman = await prisma.halaman.findMany({
+      orderBy: [
+        {
+          urutan: "asc",
+        },
+        {
+          id: "asc",
+        },
+      ],
+    });
 
-        const [rows]=await db.query(`
+    const templateIds = [
+      ...new Set(
+        halaman.map((item) => item.template_id)
+      ),
+    ];
 
-            SELECT
+    const templates =
+      templateIds.length > 0
+        ? await prisma.page_templates.findMany({
+            where: {
+              id: {
+                in: templateIds,
+              },
+            },
+            select: {
+              id: true,
+              code: true,
+              name: true,
+            },
+          })
+        : [];
 
-                h.*,
+    const result = halaman.map((item) => {
 
-                pt.code,
+      const template = templates.find(
+        (t) => t.id === item.template_id
+      );
 
-                pt.name AS template_name
+      return {
+        ...item,
+        code: template?.code || null,
+        template_name: template?.name || null,
+      };
 
-            FROM halaman h
+    });
 
-            JOIN page_templates pt
+    res.json(result);
 
-            ON pt.id=h.template_id
+  } catch (err) {
 
-            ORDER BY h.urutan ASC,h.id ASC
+    console.log(err);
 
-        `);
+    res.status(500).json({
+      message: "Gagal mengambil halaman",
+    });
 
-        res.json(rows);
-
-    }
-
-    catch(err){
-
-        console.log(err);
-
-        res.status(500).json({
-
-            message:"Gagal mengambil halaman"
-
-        });
-
-    }
-
+  }
 });
+
+// ====================================
+// GET HALAMAN BY ID
+// ====================================
 
 router.get("/:id", async (req, res) => {
+  try {
 
-    try {
+    const id = Number(req.params.id);
 
-        const { id } = req.params;
+    const halaman = await prisma.halaman.findUnique({
+      where: {
+        id,
+      },
+    });
 
-        const [rows] = await db.query(
+    if (!halaman) {
 
-            `
-            SELECT
-
-                h.*,
-
-                pt.code,
-
-                pt.name AS template_name
-
-            FROM halaman h
-
-            JOIN page_templates pt
-            ON pt.id = h.template_id
-
-            WHERE h.id = ?
-
-            `,
-
-            [id]
-
-        );
-
-        if (rows.length === 0) {
-
-            return res.status(404).json({
-
-                message: "Halaman tidak ditemukan"
-
-            });
-
-        }
-
-        res.json(rows[0]);
+      return res.status(404).json({
+        message: "Halaman tidak ditemukan",
+      });
 
     }
 
-    catch (err) {
+    const template =
+      await prisma.page_templates.findUnique({
+        where: {
+          id: halaman.template_id,
+        },
+        select: {
+          code: true,
+          name: true,
+        },
+      });
 
-        console.log(err);
+    res.json({
+      ...halaman,
+      code: template?.code || null,
+      template_name: template?.name || null,
+    });
 
-        res.status(500).json({
+  } catch (err) {
 
-            message: "Gagal mengambil detail halaman"
+    console.log(err);
 
-        });
+    res.status(500).json({
+      message: "Gagal mengambil detail halaman",
+    });
 
-    }
-
+  }
 });
+
+// ====================================
+// CREATE HALAMAN
+// ====================================
 
 router.post("/", async (req, res) => {
   try {
-const {
-  template_id,
-  nama,
-  slug,
-  menu,
-  icon,
-  urutan,
-  status,
-  userId,
-  namaUser,
-} = req.body;
+
+    const {
+      template_id,
+      nama,
+      slug,
+      menu,
+      icon,
+      urutan,
+      status,
+      userId,
+      namaUser,
+    } = req.body;
 
     console.log(req.body);
 
-    await db.query(
-      `
-      INSERT INTO halaman
-      (
-        template_id,
+    await prisma.halaman.create({
+      data: {
+        template_id: Number(template_id),
         nama,
         slug,
         menu,
         icon,
-        urutan,
-        status
-      )
-      VALUES (?,?,?,?,?,?,?)
-      `,
-      [
-        template_id,
-        nama,
-        slug,
-        menu,
-        icon,
-        urutan,
+        urutan: Number(urutan),
         status,
-      ]
-    );
+      },
+    });
 
     await logActivity({
-  userId,
-  namaUser,
-  action: "Create",
-  module: "Halaman",
-  description: `${namaUser} menambahkan halaman "${nama}"`,
-});
+      userId,
+      namaUser,
+      action: "Create",
+      module: "Halaman",
+      description: `${namaUser} menambahkan halaman "${nama}"`,
+    });
 
     res.json({
       success: true,
@@ -170,172 +180,165 @@ const {
   }
 });
 
+// ====================================
+// UPDATE HALAMAN
+// ====================================
+
 router.put("/:id", async (req, res) => {
+  try {
 
-    try {
+    const id = Number(req.params.id);
 
-        const { id } = req.params;
+    const {
+      template_id,
+      nama,
+      slug,
+      menu,
+      icon,
+      urutan,
+      status,
+      userId,
+      namaUser,
+    } = req.body;
 
-const {
+    await prisma.halaman.update({
+      where: {
+        id,
+      },
+      data: {
+        template_id: Number(template_id),
+        nama,
+        slug,
+        menu,
+        icon,
+        urutan: Number(urutan),
+        status,
+      },
+    });
 
-    template_id,
-    nama,
-    slug,
-    menu,
-    icon,
-    urutan,
-    status,
-    userId,
-    namaUser,
+    await logActivity({
+      userId,
+      namaUser,
+      action: "Edit",
+      module: "Halaman",
+      description: `${namaUser} mengubah halaman "${nama}"`,
+    });
 
-} = req.body;
+    res.json({
+      success: true,
+      message: "Halaman berhasil diupdate",
+    });
 
-        await db.query(
+  } catch (err) {
 
-            `
-            UPDATE halaman
-            SET
+    console.log(err);
 
-                template_id = ?,
-                nama = ?,
-                slug = ?,
-                menu = ?,
-                icon = ?,
-                urutan = ?,
-                status = ?
+    res.status(500).json({
+      success: false,
+      message: "Gagal update halaman",
+    });
 
-            WHERE id = ?
-            `,
-
-            [
-
-                template_id,
-                nama,
-                slug,
-                menu,
-                icon,
-                urutan,
-                status,
-                id
-
-            ]
-
-        );
-
-        await logActivity({
-  userId,
-  namaUser,
-  action: "Edit",
-  module: "Halaman",
-  description: `${namaUser} mengubah halaman "${nama}"`,
+  }
 });
 
-        res.json({
-
-            success: true,
-            message: "Halaman berhasil diupdate"
-
-        });
-
-    }
-
-    catch(err){
-
-        console.log(err);
-
-        res.status(500).json({
-
-            success:false,
-            message:"Gagal update halaman"
-
-        });
-
-    }
-
-});
+// ====================================
+// UPDATE STATUS
+// ====================================
 
 router.put("/status/:id", async (req, res) => {
+  try {
 
-    try{
+    const id = Number(req.params.id);
 
-        const {id}=req.params;
+    const { status } = req.body;
 
-        const {status}=req.body;
+    await prisma.halaman.update({
+      where: {
+        id,
+      },
+      data: {
+        status,
+      },
+    });
 
-        await db.query(
+    res.json({
+      success: true,
+      message: "Status berhasil diubah",
+    });
 
-            `
-            UPDATE halaman
-            SET status=?
-            WHERE id=?
-            `,
+  } catch (err) {
 
-            [status,id]
+    console.log(err);
 
-        );
+    res.status(500).json({
+      success: false,
+      message: "Gagal mengubah status",
+    });
 
-        res.json({
-
-            success:true,
-            message:"Status berhasil diubah"
-
-        });
-
-    }
-
-    catch(err){
-
-        console.log(err);
-
-        res.status(500).json({
-
-            success:false,
-            message:"Gagal mengubah status"
-
-        });
-
-    }
-
+  }
 });
+
+// ====================================
+// DELETE HALAMAN
+// ====================================
 
 router.delete("/:id", async (req, res) => {
   try {
-    const { id } = req.params;
-    const { userId, namaUser } = req.body;
 
-    const [halaman] = await db.query(
-  `
-  SELECT nama
-  FROM halaman
-  WHERE id = ?
-  `,
-  [id]
-);
+    const id = Number(req.params.id);
 
-    await db.query(
-      "DELETE FROM halaman WHERE id = ?",
-      [id]
-    );
+    const {
+      userId,
+      namaUser,
+    } = req.body;
+
+    const halaman =
+      await prisma.halaman.findUnique({
+        where: {
+          id,
+        },
+        select: {
+          nama: true,
+        },
+      });
+
+    if (!halaman) {
+
+      return res.status(404).json({
+        success: false,
+        message: "Halaman tidak ditemukan",
+      });
+
+    }
+
+    await prisma.halaman.delete({
+      where: {
+        id,
+      },
+    });
 
     await logActivity({
-  userId,
-  namaUser,
-  action: "Delete",
-  module: "Halaman",
-  description: `${namaUser} menghapus halaman "${halaman[0].nama}"`,
-});
+      userId,
+      namaUser,
+      action: "Delete",
+      module: "Halaman",
+      description: `${namaUser} menghapus halaman "${halaman.nama}"`,
+    });
 
     res.json({
       success: true,
       message: "Halaman berhasil dihapus",
     });
+
   } catch (err) {
+
     console.log(err);
 
     res.status(500).json({
       success: false,
       message: "Gagal menghapus halaman",
     });
+
   }
 });
 

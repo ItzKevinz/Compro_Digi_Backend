@@ -1,73 +1,71 @@
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 
-export const getHomeProduk = async(req,res)=>{
+// ====================================
+// GET HOME PRODUK
+// ====================================
 
-    try{
+export const getHomeProduk = async (req, res) => {
 
-        const[rows]=await db.query(
+  try {
 
-            "SELECT * FROM home_produk WHERE id=1"
+    const data = await prisma.home_produk.findUnique({
+      where: {
+        id: 1,
+      },
+    });
 
-        );
+    res.json(data);
 
-        res.json(rows[0]);
+  } catch (err) {
 
-    }
+    console.log(err);
 
-    catch(err){
+    res.status(500).json({
+      message: err.message,
+    });
 
-        res.status(500).json(err);
-
-    }
+  }
 
 };
 
-export const updateHomeProduk = async(req,res)=>{
+// ====================================
+// UPDATE HOME PRODUK
+// ====================================
 
-    try{
+export const updateHomeProduk = async (req, res) => {
 
-        const{
+  try {
 
-            slogan,
+    const {
+      slogan,
+      deskripsi,
+    } = req.body;
 
-            deskripsi
+    await prisma.home_produk.update({
 
-        }=req.body;
+      where: {
+        id: 1,
+      },
 
-        await db.query(
+      data: {
+        slogan,
+        deskripsi,
+      },
 
-            `UPDATE home_produk
+    });
 
-            SET
+    res.json({
+      success: true,
+    });
 
-            slogan=?,
+  } catch (err) {
 
-            deskripsi=?
+    console.log(err);
 
-            WHERE id=1`,
+    res.status(500).json({
+      message: err.message,
+    });
 
-            [
-
-                slogan,
-
-                deskripsi
-
-            ]
-
-        );
-
-        res.json({
-
-            success:true
-
-        });
-
-    }
-
-    catch(err){
-
-        res.status(500).json(err);
-
-    }
+  }
 
 };

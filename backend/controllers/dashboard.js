@@ -1,46 +1,64 @@
 import express from "express";
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
 router.get("/api/dashboard", async (req, res) => {
   try {
 
+    // ====================================
+    // TOTAL CARD
+    // ====================================
 
-    const [produk] = await db.query(`
-      SELECT COUNT(*) AS total
-      FROM products
-    `);
+    const totalProduk = await prisma.products.count();
 
-    const [layanan] = await db.query(`
-      SELECT COUNT(*) AS total
-      FROM layanan
-    `);
+    const totalLayanan = await prisma.layanan.count();
 
-    const [mitra] = await db.query(`
-      SELECT COUNT(*) AS total
-      FROM home_mitra
-    `);
+    const totalMitra = await prisma.home_mitra.count();
 
-    const [today] = await db.query(`
-      SELECT COUNT(DISTINCT user_id) AS total
-      FROM aktivitas
-      WHERE action = 'Login'
-      AND DATE(created_at) = CURDATE()
-    `);
+    // ====================================
+    // VISITOR HARI INI
+    // ====================================
 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
 
-    const [weekly] = await db.query(`
-      SELECT
-        DAYOFWEEK(created_at) AS hari,
-        COUNT(DISTINCT user_id) AS total
-      FROM aktivitas
-      WHERE action = 'Login'
-      AND created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
-      GROUP BY DAYOFWEEK(created_at)
-      ORDER BY DAYOFWEEK(created_at)
-    `);
+    const loginToday = await prisma.aktivitas.findMany({
+      where: {
+        action: "Login",
+        created_at: {
+          gte: today,
+          lt: tomorrow,
+        },
+      },
+      distinct: ["user_id"],
+    });
+
+    const visitorHariIni = loginToday.length;
+
+    // ====================================
+    // WEEKLY VISITOR
+    // ====================================
+
+    const startWeek = new Date();
+    startWeek.setDate(startWeek.getDate() - 6);
+    startWeek.setHours(0, 0, 0, 0);
+
+    const weeklyData = await prisma.aktivitas.findMany({
+      where: {
+        action: "Login",
+        created_at: {
+          gte: startWeek,
+        },
+      },
+      select: {
+        created_at: true,
+        user_id: true,
+      },
+    });
 
     const minggu = [
       "Minggu",
@@ -52,76 +70,109 @@ router.get("/api/dashboard", async (req, res) => {
       "Sabtu",
     ];
 
-    const weeklyVisitor = minggu.map((nama, index) => {
+    const weeklyMap = {};
 
-      const item = weekly.find(
-        (w) => w.hari === index + 1
-      );
+    weeklyData.forEach((item) => {
 
-      return {
-        hari: nama,
-        total: item ? item.total : 0,
-      };
+      const day = new Date(item.created_at).getDay();
+
+      if (!weeklyMap[day]) {
+
+        weeklyMap[day] = new Set();
+
+      }
+
+      weeklyMap[day].add(item.user_id);
 
     });
 
+    const weeklyVisitor = minggu.map((hari, index) => ({
+      hari,
+      total: weeklyMap[index]
+        ? weeklyMap[index].size
+        : 0,
+    }));
 
+    // ====================================
+    // POPULAR PAGES
+    // ====================================
 
-    const [pages] = await db.query(`
-      SELECT
-        module AS name,
-        COUNT(*) AS total
-      FROM aktivitas
-      WHERE action = 'View Page'
-      GROUP BY module
-      ORDER BY total DESC
-      LIMIT 6
-    `);
+    const pageRows = await prisma.aktivitas.groupBy({
+      by: ["module"],
+      where: {
+        action: "View Page",
+      },
+      _count: {
+        module: true,
+      },
+      orderBy: {
+        _count: {
+          module: "desc",
+        },
+      },
+      take: 6,
+    });
 
-    const maxViews = pages.length
-  ? Math.max(...pages.map(item => item.total))
-  : 1;
+    const maxViews = pageRows.length
+      ? Math.max(...pageRows.map((i) => i._count.module))
+      : 1;
 
-const popularPages = pages.map(item => ({
-  name: item.name,
-  total: item.total,
-  percent: Math.round((item.total / maxViews) * 100),
-}));
+    const popularPages = pageRows.map((item) => ({
+      name: item.module,
+      total: item._count.module,
+      percent: Math.round(
+        (item._count.module / maxViews) * 100
+      ),
+    }));
 
+    // ====================================
+    // POPULAR PLATFORM
+    // ====================================
 
-const [platforms] = await db.query(`
-  SELECT
-    platform AS name,
-    COUNT(*) AS total
-  FROM aktivitas
-  WHERE action = 'View Page'
-    AND platform IS NOT NULL
-    AND platform <> ''
-  GROUP BY platform
-  ORDER BY total DESC
-  LIMIT 6
-`);
+    const platformRows = await prisma.aktivitas.groupBy({
+      by: ["platform"],
+      where: {
+        action: "View Page",
+        NOT: {
+          platform: null,
+        },
+      },
+      _count: {
+        platform: true,
+      },
+      orderBy: {
+        _count: {
+          platform: "desc",
+        },
+      },
+      take: 6,
+    });
 
-const maxPlatform = platforms.length
-  ? Math.max(...platforms.map(item => item.total))
-  : 1;
+    const maxPlatform = platformRows.length
+      ? Math.max(...platformRows.map((i) => i._count.platform))
+      : 1;
 
-const popularBrowser = platforms.map(item => ({
-  name: item.name,
-  total: item.total,
-  percent: Math.round((item.total / maxPlatform) * 100),
-}));
+    const popularBrowser = platformRows.map((item) => ({
+      name: item.platform,
+      total: item._count.platform,
+      percent: Math.round(
+        (item._count.platform / maxPlatform) * 100
+      ),
+    }));
 
+    // ====================================
+    // RESPONSE
+    // ====================================
 
     res.json({
 
-      totalProduk: produk[0].total,
+      totalProduk,
 
-      totalLayanan: layanan[0].total,
+      totalLayanan,
 
-      totalMitra: mitra[0].total,
+      totalMitra,
 
-      visitorHariIni: today[0].total,
+      visitorHariIni,
 
       weeklyVisitor,
 
@@ -135,7 +186,9 @@ const popularBrowser = platforms.map(item => ({
 
     console.log(err);
 
-    res.status(500).json(err);
+    res.status(500).json({
+      message: err.message,
+    });
 
   }
 });

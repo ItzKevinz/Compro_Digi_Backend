@@ -6,7 +6,7 @@ import {
   createSidebarMenu,
   updateSidebarMenu,
   deleteSidebarMenu
-} from "../controllers/CmsSidebarController.js";
+} from "../controllers/CmsSidebarControllergakepake.js";
 
 const router = express.Router();
 

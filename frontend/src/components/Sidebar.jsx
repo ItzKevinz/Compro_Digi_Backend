@@ -34,7 +34,7 @@ export default function Sidebar({
   const [logoSidebar, setLogoSidebar] = useState("");
 
   const settingPages = sidebarPages.filter(
-    (item) => item.menu_group === "Pengaturan Umum",
+    (item) => item.menu_group === "Pengaturan_Umum",
   );
 
   const toggleMenu = (menu) => {

@@ -1,5 +1,5 @@
 import express from "express";
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
@@ -7,12 +7,18 @@ import { logActivity } from "../utils/activityHelper.js";
 
 const router = express.Router();
 
+// ====================================
+// MULTER
+// ====================================
+
 const storage = multer.diskStorage({
+
   destination: (req, file, cb) => {
     cb(null, "uploads/produk-layanan");
   },
 
   filename: (req, file, cb) => {
+
     const uniqueName =
       Date.now() +
       "-" +
@@ -20,462 +26,636 @@ const storage = multer.diskStorage({
       path.extname(file.originalname);
 
     cb(null, uniqueName);
+
   },
+
 });
 
-const upload = multer({ storage });
+const upload = multer({
+  storage,
+});
 
-
+// ====================================
+// GET ALL PRODUK LAYANAN
+// ====================================
 
 router.get("/", async (req, res) => {
+
   try {
 
-const [rows] = await db.query(`
-SELECT
-    pl.*,
-    l.judul AS nama_layanan
-FROM produk_layanan pl
-JOIN layanan l
-ON pl.layanan_id = l.id
-ORDER BY pl.id DESC
-`);
+    const rows = await prisma.produk_layanan.findMany({
 
-for (const item of rows) {
-  const [tools] = await db.query(
-    `
-    SELECT nama_tools
-    FROM produk_layanan_tools
-    WHERE produk_layanan_id = ?
-    `,
-    [item.id]
-  );
+      include: {
 
-  item.tools = tools;
-}
+        layanan: {
+          select: {
+            judul: true,
+          },
+        },
 
-    res.json(rows);
+        produk_layanan_tools: {
+          select: {
+            nama_tools: true,
+          },
+        },
+
+      },
+
+      orderBy: {
+        id: "desc",
+      },
+
+    });
+
+    const result = rows.map((item) => ({
+
+      ...item,
+
+      nama_layanan:
+        item.layanan?.judul || null,
+
+      tools:
+        item.produk_layanan_tools || [],
+
+    }));
+
+    res.json(result);
 
   } catch (err) {
 
     console.log(err);
 
     res.status(500).json({
-      message: "Gagal mengambil data produk layanan.",
+      message:
+        "Gagal mengambil data produk layanan.",
     });
 
   }
+
 });
 
-
+// ====================================
+// GET PRODUK LAYANAN BY ID
+// ====================================
 
 router.get("/:id", async (req, res) => {
+
   try {
-    const { id } = req.params;
 
-    
-    const [rows] = await db.query(
-      `
-      SELECT
-        pl.*,
-        l.judul AS nama_layanan
-      FROM produk_layanan pl
-      JOIN layanan l
-        ON pl.layanan_id = l.id
-      WHERE pl.id = ?
-      `,
-      [id]
-    );
+    const id = Number(req.params.id);
 
-    if (rows.length === 0) {
+    const produk =
+      await prisma.produk_layanan.findUnique({
+
+        where: {
+          id,
+        },
+
+        include: {
+
+          layanan: {
+            select: {
+              judul: true,
+            },
+          },
+
+          produk_layanan_tools: {
+
+            orderBy: {
+              id: "asc",
+            },
+
+            include: {
+
+              produk_layanan_gambar: {
+
+                orderBy: {
+                  id: "asc",
+                },
+
+                select: {
+                  id: true,
+                  gambar: true,
+                },
+
+              },
+
+            },
+
+          },
+
+        },
+
+      });
+
+    if (!produk) {
+
       return res.status(404).json({
         message: "Data tidak ditemukan.",
       });
+
     }
 
-    const produk = rows[0];
+    const result = {
 
-    
-    const [tools] = await db.query(
-      `
-      SELECT
-        id,
-        nama_tools,
-        lokasi
-      FROM produk_layanan_tools
-      WHERE produk_layanan_id = ?
-      ORDER BY id ASC
-      `,
-      [id]
-    );
+      ...produk,
 
-    
-    for (const tool of tools) {
+      nama_layanan:
+        produk.layanan?.judul || null,
 
-      const [gambar] = await db.query(
-        `
-        SELECT
-          id,
-          gambar
-        FROM produk_layanan_gambar
-        WHERE tools_id = ?
-        ORDER BY id ASC
-        `,
-        [tool.id]
-      );
+      tools:
+        produk.produk_layanan_tools.map(
+          (tool) => ({
 
-      tool.gambar = gambar;
-    }
+            id: tool.id,
 
-    produk.tools = tools;
+            nama_tools:
+              tool.nama_tools,
 
-    res.json(produk);
+            lokasi:
+              tool.lokasi,
+
+            gambar:
+              tool.produk_layanan_gambar,
+
+          })
+        ),
+
+    };
+
+    res.json(result);
 
   } catch (err) {
 
     console.log(err);
 
     res.status(500).json({
-      message: "Gagal mengambil detail produk layanan.",
+      message:
+        "Gagal mengambil detail produk layanan.",
     });
 
   }
+
 });
 
+// ====================================
+// CREATE PRODUK LAYANAN
+// ====================================
 
+router.post(
+  "/",
+  upload.any(),
+  async (req, res) => {
 
-router.post("/", upload.any(), async (req, res) => {
-  try {
-const {
-  nama_produk,
-  slug,
-  deskripsi,
-  layanan_id,
-  dibuat_oleh,
-  userId,
-  namaUser,
-} = req.body;
+    try {
 
-    
-    const tools = JSON.parse(req.body.tools || "[]");
-
-    
-    const [result] = await db.query(
-      `
-      INSERT INTO produk_layanan
-      (
-        nama_produk,
-        slug,
-        deskripsi,
-        layanan_id,
-        dibuat_oleh
-      )
-      VALUES (?,?,?,?,?)
-      `,
-      [
+      const {
         nama_produk,
         slug,
         deskripsi,
         layanan_id,
         dibuat_oleh,
-      ]
-    );
+        userId,
+        namaUser,
+      } = req.body;
 
-    const produkId = result.insertId;
+      const tools =
+        JSON.parse(req.body.tools || "[]");
 
-    
-    for (let i = 0; i < tools.length; i++) {
+      const files = req.files || [];
 
-      const tool = tools[i];
+      const produk =
+        await prisma.produk_layanan.create({
 
-      const [toolResult] = await db.query(
-        `
-        INSERT INTO produk_layanan_tools
-        (
-          produk_layanan_id,
-          nama_tools,
-          lokasi
-        )
-        VALUES (?,?,?)
-        `,
-        [
-          produkId,
-          tool.nama,
-          tool.lokasi,
-        ]
-      );
+          data: {
 
-      const toolsId = toolResult.insertId;
+            nama_produk,
+            slug,
+            deskripsi,
+            layanan_id: Number(layanan_id),
+            dibuat_oleh,
 
-      
-      const gambarTools = req.files.filter(
-        (file) => file.fieldname === `gambar_${i}`
-      );
+            produk_layanan_tools: {
 
-      
-      for (const gambar of gambarTools) {
+              create: tools.map(
+                (tool, index) => {
 
-        await db.query(
-          `
-          INSERT INTO produk_layanan_gambar
-          (
-            tools_id,
-            gambar
-          )
-          VALUES (?,?)
-          `,
-          [
-            toolsId,
-            gambar.filename,
-          ]
-        );
+                  const gambarTools =
+                    files.filter(
+                      (file) =>
+                        file.fieldname ===
+                        `gambar_${index}`
+                    );
 
-      }
+                  return {
+
+                    nama_tools:
+                      tool.nama,
+
+                    lokasi:
+                      tool.lokasi,
+
+                    produk_layanan_gambar: {
+
+                      create:
+                        gambarTools.map(
+                          (gambar) => ({
+                            gambar:
+                              gambar.filename,
+                          })
+                        ),
+
+                    },
+
+                  };
+
+                }
+              ),
+
+            },
+
+          },
+
+        });
+
+      await logActivity({
+
+        userId,
+        namaUser,
+        action: "Create",
+        module: "Produk Layanan",
+        description:
+          `${namaUser} menambahkan produk layanan "${nama_produk}"`,
+
+      });
+
+      res.json({
+
+        success: true,
+
+        produkId:
+          produk.id,
+
+        message:
+          "Produk layanan berhasil ditambahkan.",
+
+      });
+
+    } catch (err) {
+
+      console.log(err);
+
+      res.status(500).json({
+
+        success: false,
+
+        message:
+          "Gagal menambahkan produk layanan.",
+
+      });
 
     }
 
-    await logActivity({
-  userId,
-  namaUser,
-  action: "Create",
-  module: "Produk Layanan",
-  description: `${namaUser} menambahkan produk layanan "${nama_produk}"`,
-});
-
-    res.json({
-      success: true,
-      produkId,
-      message: "Produk layanan berhasil ditambahkan.",
-    });
-
-  } catch (err) {
-
-    console.log(err);
-
-    res.status(500).json({
-      success: false,
-      message: "Gagal menambahkan produk layanan.",
-    });
-
   }
-});
+);
 
+// ====================================
+// UPDATE PRODUK LAYANAN
+// ====================================
 
+router.put(
+  "/:id",
+  upload.any(),
+  async (req, res) => {
 
-router.put("/:id", upload.any(), async (req, res) => {
-  try {
+    try {
 
-    const { id } = req.params;
+      const id = Number(req.params.id);
 
-const {
-  nama_produk,
-  slug,
-  deskripsi,
-  layanan_id,
-  userId,
-  namaUser,
-} = req.body;
-
-    const tools = JSON.parse(req.body.tools || "[]");
-
-   
-
-    await db.query(
-      `
-      UPDATE produk_layanan
-      SET
-        nama_produk = ?,
-        slug = ?,
-        deskripsi = ?,
-        layanan_id = ?
-      WHERE id = ?
-      `,
-      [
+      const {
         nama_produk,
         slug,
         deskripsi,
         layanan_id,
-        id,
-      ]
-    );
+        userId,
+        namaUser,
+      } = req.body;
 
-   
+      const tools =
+        JSON.parse(req.body.tools || "[]");
 
-    const [gambarRows] = await db.query(
-      `
-      SELECT plg.gambar
-      FROM produk_layanan_gambar plg
-      JOIN produk_layanan_tools plt
-      ON plg.tools_id = plt.id
-      WHERE plt.produk_layanan_id = ?
-      `,
-      [id]
-    );
+      const files = req.files || [];
 
-   
+      // ====================================
+      // CEK DATA LAMA
+      // ====================================
 
-    for (const item of gambarRows) {
+      const old =
+        await prisma.produk_layanan.findUnique({
 
-      const filePath = path.join(
-        process.cwd(),
-        "uploads",
-        "produk-layanan",
-        item.gambar
-      );
+          where: {
+            id,
+          },
 
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
+          include: {
 
-    }
+            produk_layanan_tools: {
 
-   
+              include: {
 
-    await db.query(
-      `
-      DELETE FROM produk_layanan_tools
-      WHERE produk_layanan_id = ?
-      `,
-      [id]
-    );
+                produk_layanan_gambar: {
 
-   
+                  select: {
+                    gambar: true,
+                  },
 
-    for (let i = 0; i < tools.length; i++) {
+                },
 
-      const tool = tools[i];
+              },
 
-      const [toolResult] = await db.query(
-        `
-        INSERT INTO produk_layanan_tools
-        (
-          produk_layanan_id,
-          nama_tools,
-          lokasi
-        )
-        VALUES (?,?,?)
-        `,
-        [
-          id,
-          tool.nama,
-          tool.lokasi,
-        ]
-      );
+            },
 
-      const toolsId = toolResult.insertId;
+          },
 
-      const gambarTools = req.files.filter(
-        (file) => file.fieldname === `gambar_${i}`
-      );
+        });
 
-      for (const gambar of gambarTools) {
+      if (!old) {
 
-        await db.query(
-          `
-          INSERT INTO produk_layanan_gambar
-          (
-            tools_id,
-            gambar
-          )
-          VALUES (?,?)
-          `,
-          [
-            toolsId,
-            gambar.filename,
-          ]
-        );
+        return res.status(404).json({
+
+          success: false,
+
+          message:
+            "Produk layanan tidak ditemukan.",
+
+        });
 
       }
 
+      // ====================================
+      // HAPUS FILE GAMBAR LAMA
+      // ====================================
+
+      for (
+        const tool
+        of old.produk_layanan_tools
+      ) {
+
+        for (
+          const gambar
+          of tool.produk_layanan_gambar
+        ) {
+
+          const filePath = path.join(
+            process.cwd(),
+            "uploads",
+            "produk-layanan",
+            gambar.gambar
+          );
+
+          if (fs.existsSync(filePath)) {
+            fs.unlinkSync(filePath);
+          }
+
+        }
+
+      }
+
+      // ====================================
+      // UPDATE DATABASE
+      // ====================================
+
+      await prisma.$transaction(
+        async (tx) => {
+
+          await tx.produk_layanan.update({
+
+            where: {
+              id,
+            },
+
+            data: {
+
+              nama_produk,
+              slug,
+              deskripsi,
+              layanan_id:
+                Number(layanan_id),
+
+              produk_layanan_tools: {
+
+                deleteMany: {},
+
+                create: tools.map(
+                  (tool, index) => {
+
+                    const gambarTools =
+                      files.filter(
+                        (file) =>
+                          file.fieldname ===
+                          `gambar_${index}`
+                      );
+
+                    return {
+
+                      nama_tools:
+                        tool.nama,
+
+                      lokasi:
+                        tool.lokasi,
+
+                      produk_layanan_gambar: {
+
+                        create:
+                          gambarTools.map(
+                            (gambar) => ({
+                              gambar:
+                                gambar.filename,
+                            })
+                          ),
+
+                      },
+
+                    };
+
+                  }
+                ),
+
+              },
+
+            },
+
+          });
+
+        }
+      );
+
+      await logActivity({
+
+        userId,
+        namaUser,
+        action: "Edit",
+        module: "Produk Layanan",
+        description:
+          `${namaUser} mengubah produk layanan "${nama_produk}"`,
+
+      });
+
+      res.json({
+
+        success: true,
+
+        message:
+          "Produk layanan berhasil diperbarui.",
+
+      });
+
+    } catch (err) {
+
+      console.log(err);
+
+      res.status(500).json({
+
+        success: false,
+
+        message:
+          "Gagal memperbarui produk layanan.",
+
+      });
+
     }
-
-    await logActivity({
-  userId,
-  namaUser,
-  action: "Edit",
-  module: "Produk Layanan",
-  description: `${namaUser} mengubah produk layanan "${nama_produk}"`,
-});
-
-    res.json({
-      success: true,
-      message: "Produk layanan berhasil diperbarui.",
-    });
-
-  } catch (err) {
-
-    console.log(err);
-
-    res.status(500).json({
-      success: false,
-      message: "Gagal memperbarui produk layanan.",
-    });
 
   }
-});
-
-
-
-router.delete("/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { userId, namaUser } = req.body;
-
-    
-    const [gambarRows] = await db.query(
-      `
-      SELECT plg.gambar
-      FROM produk_layanan_gambar plg
-      JOIN produk_layanan_tools plt
-        ON plg.tools_id = plt.id
-      WHERE plt.produk_layanan_id = ?
-      `,
-      [id]
-    );
-
-    
-    for (const item of gambarRows) {
-      const filePath = path.join(
-        process.cwd(),
-        "uploads",
-        "produk-layanan",
-        item.gambar
-      );
-
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
-    }
-
-    const [produk] = await db.query(
-  `
-  SELECT nama_produk
-  FROM produk_layanan
-  WHERE id = ?
-  `,
-  [id]
 );
 
-    
-    
-    await db.query(
-      `
-      DELETE FROM produk_layanan
-      WHERE id = ?
-      `,
-      [id]
-    );
+// ====================================
+// DELETE PRODUK LAYANAN
+// ====================================
+
+router.delete("/:id", async (req, res) => {
+
+  try {
+
+    const id = Number(req.params.id);
+
+    const {
+      userId,
+      namaUser,
+    } = req.body;
+
+    // ====================================
+    // CARI PRODUK + GAMBAR
+    // ====================================
+
+    const produk =
+      await prisma.produk_layanan.findUnique({
+
+        where: {
+          id,
+        },
+
+        include: {
+
+          produk_layanan_tools: {
+
+            include: {
+
+              produk_layanan_gambar: {
+
+                select: {
+                  gambar: true,
+                },
+
+              },
+
+            },
+
+          },
+
+        },
+
+      });
+
+    if (!produk) {
+
+      return res.status(404).json({
+
+        success: false,
+
+        message:
+          "Produk layanan tidak ditemukan.",
+
+      });
+
+    }
+
+    // ====================================
+    // HAPUS FILE GAMBAR
+    // ====================================
+
+    for (
+      const tool
+      of produk.produk_layanan_tools
+    ) {
+
+      for (
+        const gambar
+        of tool.produk_layanan_gambar
+      ) {
+
+        const filePath = path.join(
+          process.cwd(),
+          "uploads",
+          "produk-layanan",
+          gambar.gambar
+        );
+
+        if (fs.existsSync(filePath)) {
+          fs.unlinkSync(filePath);
+        }
+
+      }
+
+    }
+
+    // ====================================
+    // HAPUS DATABASE
+    // Cascade:
+    // produk_layanan
+    // -> tools
+    // -> gambar
+    // ====================================
+
+    await prisma.produk_layanan.delete({
+
+      where: {
+        id,
+      },
+
+    });
+
+    // ====================================
+    // ACTIVITY LOG
+    // ====================================
 
     await logActivity({
-  userId,
-  namaUser,
-  action: "Delete",
-  module: "Produk Layanan",
-  description: `${namaUser} menghapus produk layanan "${produk[0].nama_produk}"`,
-});
+
+      userId,
+      namaUser,
+      action: "Delete",
+      module: "Produk Layanan",
+      description:
+        `${namaUser} menghapus produk layanan "${produk.nama_produk}"`,
+
+    });
 
     res.json({
+
       success: true,
-      message: "Produk layanan berhasil dihapus.",
+
+      message:
+        "Produk layanan berhasil dihapus.",
+
     });
 
   } catch (err) {
@@ -483,11 +663,16 @@ router.delete("/:id", async (req, res) => {
     console.log(err);
 
     res.status(500).json({
+
       success: false,
-      message: "Gagal menghapus produk layanan.",
+
+      message:
+        "Gagal menghapus produk layanan.",
+
     });
 
   }
+
 });
 
 export default router;

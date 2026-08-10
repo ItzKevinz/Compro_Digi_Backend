@@ -1,16 +1,23 @@
 import express from "express";
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
+// ====================================
+// GET ALL
+// ====================================
 
 router.get("/", async (req, res) => {
+
   try {
-    const [rows] = await db.query(`
-      SELECT *
-      FROM tipe_postingan
-      ORDER BY id ASC
-    `);
+
+    const rows = await prisma.tipe_postingan.findMany({
+
+      orderBy: {
+        id: "asc",
+      },
+
+    });
 
     res.json(rows);
 
@@ -19,34 +26,42 @@ router.get("/", async (req, res) => {
     console.log(err);
 
     res.status(500).json({
-      message: "Gagal mengambil data tipe postingan",
+      message:
+        "Gagal mengambil data tipe postingan",
     });
 
   }
+
 });
 
+// ====================================
+// GET BY ID
+// ====================================
 
 router.get("/:id", async (req, res) => {
+
   try {
 
-    const { id } = req.params;
+    const id = Number(req.params.id);
 
-    const [rows] = await db.query(
-      `
-      SELECT *
-      FROM tipe_postingan
-      WHERE id = ?
-      `,
-      [id]
-    );
+    const data =
+      await prisma.tipe_postingan.findUnique({
 
-    if (rows.length === 0) {
+        where: {
+          id,
+        },
+
+      });
+
+    if (!data) {
+
       return res.status(404).json({
         message: "Data tidak ditemukan",
       });
+
     }
 
-    res.json(rows[0]);
+    res.json(data);
 
   } catch (err) {
 
@@ -57,10 +72,15 @@ router.get("/:id", async (req, res) => {
     });
 
   }
+
 });
 
+// ====================================
+// CREATE
+// ====================================
 
 router.post("/", async (req, res) => {
+
   try {
 
     const {
@@ -68,24 +88,24 @@ router.post("/", async (req, res) => {
       menu,
     } = req.body;
 
-    await db.query(
-      `
-      INSERT INTO tipe_postingan
-      (
-        tipe,
-        menu
-      )
-      VALUES (?,?)
-      `,
-      [
+    await prisma.tipe_postingan.create({
+
+      data: {
+
         tipe,
         menu,
-      ]
-    );
+
+      },
+
+    });
 
     res.json({
+
       success: true,
-      message: "Tipe berhasil ditambahkan",
+
+      message:
+        "Tipe berhasil ditambahkan",
+
     });
 
   } catch (err) {
@@ -93,42 +113,55 @@ router.post("/", async (req, res) => {
     console.log(err);
 
     res.status(500).json({
+
       success: false,
-      message: "Gagal menambahkan tipe",
+
+      message:
+        "Gagal menambahkan tipe",
+
     });
 
   }
+
 });
 
+// ====================================
+// UPDATE
+// ====================================
 
 router.put("/:id", async (req, res) => {
+
   try {
 
-    const { id } = req.params;
+    const id = Number(req.params.id);
 
     const {
       tipe,
       menu,
     } = req.body;
 
-    await db.query(
-      `
-      UPDATE tipe_postingan
-      SET
-        tipe = ?,
-        menu = ?
-      WHERE id = ?
-      `,
-      [
+    await prisma.tipe_postingan.update({
+
+      where: {
+        id,
+      },
+
+      data: {
+
         tipe,
         menu,
-        id,
-      ]
-    );
+
+      },
+
+    });
 
     res.json({
+
       success: true,
-      message: "Tipe berhasil diupdate",
+
+      message:
+        "Tipe berhasil diupdate",
+
     });
 
   } catch (err) {
@@ -136,30 +169,43 @@ router.put("/:id", async (req, res) => {
     console.log(err);
 
     res.status(500).json({
+
       success: false,
-      message: "Gagal mengupdate tipe",
+
+      message:
+        "Gagal mengupdate tipe",
+
     });
 
   }
+
 });
 
+// ====================================
+// DELETE
+// ====================================
 
 router.delete("/:id", async (req, res) => {
+
   try {
 
-    const { id } = req.params;
+    const id = Number(req.params.id);
 
-    await db.query(
-      `
-      DELETE FROM tipe_postingan
-      WHERE id = ?
-      `,
-      [id]
-    );
+    await prisma.tipe_postingan.delete({
+
+      where: {
+        id,
+      },
+
+    });
 
     res.json({
+
       success: true,
-      message: "Tipe berhasil dihapus",
+
+      message:
+        "Tipe berhasil dihapus",
+
     });
 
   } catch (err) {
@@ -167,11 +213,16 @@ router.delete("/:id", async (req, res) => {
     console.log(err);
 
     res.status(500).json({
+
       success: false,
-      message: "Gagal menghapus tipe",
+
+      message:
+        "Gagal menghapus tipe",
+
     });
 
   }
+
 });
 
 export default router;

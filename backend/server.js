@@ -22,7 +22,6 @@ import KegiatanRoute from "./routes/KegiatanRoute.js";
 import pageTemplatesRoutes from "./routes/pageTemplates.js";
 import halamanRoutes from "./routes/halaman.js";
 import sidebarRoutes from "./routes/sidebar.js";
-import cmsSidebarRoutes from "./routes/cmsSidebar.js";
 import postinganRoutes from "./routes/postingan.js";
 import layananRoutes from "./routes/layanan.js";
 import produkLayananRoutes from "./routes/produkLayanan.js";
@@ -30,13 +29,8 @@ import postinganMenuRoutes from "./routes/postinganMenu.js";
 import tipePostinganRoutes from "./routes/tipePostingan.js";
 import activityRoutes from "./routes/activity.js";
 
-console.log("1. Server mulai");
-
 import authRoute from "./routes/auth.js";
-
 dotenv.config();
-
-console.log("2. Setelah import");
 
 const app = express();
 
@@ -100,8 +94,6 @@ app.use("/api/page-templates", pageTemplatesRoutes);
 
 app.use("/api/halaman",halamanRoutes);
 
-app.use("/api/cms-sidebar", cmsSidebarRoutes);
-
 app.get("/", (req, res) => {
   res.send("Backend COMPRO DIGI Berjalan");
 });
@@ -123,10 +115,6 @@ app.use("/api/activity", activityRoutes);
 
 const PORT = process.env.PORT || 5000;
 
-console.log("3. Sebelum listen");
-
 app.listen(PORT, () => {
-  console.log(`✅ Server berjalan di port ${PORT}`);
+  console.log(`SERVER BERJALAN DI PORT ${PORT}`);
 });
-
-console.log("4. Setelah listen");

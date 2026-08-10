@@ -70,7 +70,7 @@ export const deleteLayanan = async (id) => {
 export const getLayananProduk = async () => {
   const res = await axios.get(API);
 
-  return res.data.filter(
-    (item) => item.tipe === "Layanan Produk"
-  );
+  console.log("DATA LAYANAN:", res.data);
+
+  return res.data;
 };

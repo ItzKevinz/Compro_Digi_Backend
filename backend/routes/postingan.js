@@ -1,174 +1,32 @@
 import express from "express";
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 import { logActivity } from "../utils/activityHelper.js";
 
 const router = express.Router();
 
-
+// ====================================
+// GET ALL POSTINGAN
+// ====================================
 
 router.get("/", async (req, res) => {
   try {
+
     const { kategori } = req.query;
 
-    let sql = `
-      SELECT *
-      FROM postingan
-    `;
-
-    const params = [];
+    const where = {};
 
     if (kategori) {
-      sql += ` WHERE kategori = ?`;
-      params.push(kategori);
+      where.kategori = kategori;
     }
 
-    sql += ` ORDER BY id DESC`;
-
-    const [rows] = await db.query(sql, params);
+    const rows = await prisma.postingan.findMany({
+      where,
+      orderBy: {
+        id: "desc",
+      },
+    });
 
     res.json(rows);
-
-  } catch (err) {
-
-    console.log(err);
-
-    res.status(500).json({
-      message: "Gagal mengambil data postingan."
-    });
-
-  }
-});
-
-router.get("/publish", async (req, res) => {
-  try {
-    const { kategori } = req.query;
-
-    let sql = `
-      SELECT *
-      FROM postingan
-      WHERE status = 'Publish'
-    `;
-
-    const params = [];
-
-    if (kategori) {
-      sql += ` AND kategori = ?`;
-      params.push(kategori);
-    }
-
-    sql += ` ORDER BY id DESC`;
-
-    const [rows] = await db.query(sql, params);
-
-    res.json(rows);
-
-  } catch (err) {
-    console.log(err);
-
-    res.status(500).json({
-      message: "Gagal mengambil postingan publish.",
-    });
-  }
-});
-
-
-
-router.post("/", async (req, res) => {
-  try {
-const {
-  userId,
-  namaUser,
-
-  kategori,
-  tipe,
-  diposting_oleh,
-  judul,
-  slug,
-  konten,
-  konten_pendek,
-  gambar,
-  judul_seo,
-  deskripsi_seo,
-  status,
-} = req.body;
-
-    await db.query(
-      `
-      INSERT INTO postingan
-      (
-        kategori,
-        tipe,
-        diposting_oleh,
-        judul,
-        slug,
-        konten,
-        konten_pendek,
-        gambar,
-        judul_seo,
-        deskripsi_seo,
-        status
-      )
-      VALUES (?,?,?,?,?,?,?,?,?,?,?)
-      `,
-      [
-        kategori,
-        tipe,
-        diposting_oleh,
-        judul,
-        slug,
-        konten,
-        konten_pendek,
-        gambar,
-        judul_seo,
-        deskripsi_seo,
-        status,
-      ]
-    );
-
-    await logActivity({
-  userId,
-  namaUser,
-  action: "Create",
-  module: "Postingan",
-  description: `Menambahkan postingan "${judul}"`,
-});
-
-    res.json({
-      success: true,
-      message: "Postingan berhasil ditambahkan.",
-    });
-  } catch (err) {
-    console.log(err);
-
-    res.status(500).json({
-      success: false,
-      message: "Gagal menambahkan postingan.",
-    });
-  }
-});
-
-
-
-router.get("/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    const [rows] = await db.query(
-      `
-      SELECT *
-      FROM postingan
-      WHERE id = ?
-      `,
-      [id]
-    );
-
-    if (rows.length === 0) {
-      return res.status(404).json({
-        message: "Postingan tidak ditemukan.",
-      });
-    }
-
-    res.json(rows[0]);
 
   } catch (err) {
 
@@ -181,57 +39,191 @@ router.get("/:id", async (req, res) => {
   }
 });
 
+// ====================================
+// GET POSTINGAN PUBLISH
+// ====================================
 
+router.get("/publish", async (req, res) => {
+  try {
+
+    const { kategori } = req.query;
+
+    const where = {
+      status: "Publish",
+    };
+
+    if (kategori) {
+      where.kategori = kategori;
+    }
+
+    const rows = await prisma.postingan.findMany({
+      where,
+      orderBy: {
+        id: "desc",
+      },
+    });
+
+    res.json(rows);
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      message: "Gagal mengambil postingan publish.",
+    });
+
+  }
+});
+
+// ====================================
+// CREATE POSTINGAN
+// ====================================
+
+router.post("/", async (req, res) => {
+  try {
+
+    const {
+      userId,
+      namaUser,
+      kategori,
+      tipe,
+      diposting_oleh,
+      judul,
+      slug,
+      konten,
+      konten_pendek,
+      gambar,
+      judul_seo,
+      deskripsi_seo,
+      status,
+    } = req.body;
+
+    await prisma.postingan.create({
+      data: {
+        kategori,
+        tipe,
+        diposting_oleh,
+        judul,
+        slug,
+        konten,
+        konten_pendek,
+        gambar,
+        judul_seo,
+        deskripsi_seo,
+        status,
+      },
+    });
+
+    await logActivity({
+      userId,
+      namaUser,
+      action: "Create",
+      module: "Postingan",
+      description:
+        `Menambahkan postingan "${judul}"`,
+    });
+
+    res.json({
+      success: true,
+      message: "Postingan berhasil ditambahkan.",
+    });
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      success: false,
+      message: "Gagal menambahkan postingan.",
+    });
+
+  }
+});
+
+// ====================================
+// GET POSTINGAN BY ID
+// ====================================
+
+router.get("/:id", async (req, res) => {
+  try {
+
+    const id = Number(req.params.id);
+
+    const data = await prisma.postingan.findUnique({
+      where: {
+        id,
+      },
+    });
+
+    if (!data) {
+
+      return res.status(404).json({
+        message: "Postingan tidak ditemukan.",
+      });
+
+    }
+
+    res.json(data);
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      message: "Gagal mengambil data postingan.",
+    });
+
+  }
+});
+
+// ====================================
+// UPDATE POSTINGAN
+// ====================================
 
 router.put("/:id", async (req, res) => {
   try {
-    const { id } = req.params;
 
-const {
-  userId,
-  namaUser,
+    const id = Number(req.params.id);
 
-  judul,
-  konten,
-  konten_pendek,
-  judul_seo,
-  deskripsi_seo,
-} = req.body;
+    const {
+      userId,
+      namaUser,
+      judul,
+      konten,
+      konten_pendek,
+      judul_seo,
+      deskripsi_seo,
+    } = req.body;
 
-    await db.query(
-      `
-      UPDATE postingan
-      SET
-        judul = ?,
-        slug = ?,
-        konten = ?,
-        konten_pendek = ?,
-        judul_seo = ?,
-        deskripsi_seo = ?,
-        status = 'Pending'
-      WHERE id = ?
-      `,
-[
-  judul,
-  judul
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, "-"),
-  konten,
-  konten_pendek,
-  judul_seo,
-  deskripsi_seo,
-  id,
-]
-    );
+    const slug = judul
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, "-");
+
+    await prisma.postingan.update({
+      where: {
+        id,
+      },
+      data: {
+        judul,
+        slug,
+        konten,
+        konten_pendek,
+        judul_seo,
+        deskripsi_seo,
+        status: "Pending",
+      },
+    });
 
     await logActivity({
-  userId,
-  namaUser,
-  action: "Edit",
-  module: "Postingan",
-  description: `Mengubah postingan "${judul}"`,
-});
+      userId,
+      namaUser,
+      action: "Edit",
+      module: "Postingan",
+      description:
+        `Mengubah postingan "${judul}"`,
+    });
 
     res.json({
       success: true,
@@ -250,35 +242,56 @@ const {
   }
 });
 
-
+// ====================================
+// DELETE POSTINGAN
+// ====================================
 
 router.delete("/:id", async (req, res) => {
   try {
 
-const { id } = req.params;
-const { userId, namaUser } = req.body;
+    const id = Number(req.params.id);
 
-const [rows] = await db.query(
-  "SELECT judul FROM postingan WHERE id = ?",
-  [id]
-);
+    const {
+      userId,
+      namaUser,
+    } = req.body;
 
-const judul = rows.length ? rows[0].judul : "Postingan";
+    const old = await prisma.postingan.findUnique({
+      where: {
+        id,
+      },
+      select: {
+        judul: true,
+      },
+    });
 
+    const judul = old
+      ? old.judul
+      : "Postingan";
 
+    if (!old) {
 
-    await db.query(
-      "DELETE FROM postingan WHERE id = ?",
-      [id]
-    );
+      return res.status(404).json({
+        success: false,
+        message: "Postingan tidak ditemukan.",
+      });
+
+    }
+
+    await prisma.postingan.delete({
+      where: {
+        id,
+      },
+    });
 
     await logActivity({
-  userId,
-  namaUser,
-  action: "Delete",
-  module: "Postingan",
-  description: `Menghapus postingan "${judul}"`,
-});
+      userId,
+      namaUser,
+      action: "Delete",
+      module: "Postingan",
+      description:
+        `Menghapus postingan "${judul}"`,
+    });
 
     res.json({
       success: true,
@@ -297,63 +310,96 @@ const judul = rows.length ? rows[0].judul : "Postingan";
   }
 });
 
-
+// ====================================
+// UPDATE STATUS POSTINGAN
+// ====================================
 
 router.put("/status/:id", async (req, res) => {
-
   try {
-    const { id } = req.params;
+
+    const id = Number(req.params.id);
+
     const {
-  status,
-  userId,
-  namaUser,
-} = req.body;
+      status,
+      userId,
+      namaUser,
+    } = req.body;
 
-    const [rows] = await db.query(
-  "SELECT judul FROM postingan WHERE id = ?",
-  [id]
-);
+    const old = await prisma.postingan.findUnique({
+      where: {
+        id,
+      },
+      select: {
+        judul: true,
+      },
+    });
 
-const judul = rows.length ? rows[0].judul : "Postingan";
+    const judul = old
+      ? old.judul
+      : "Postingan";
 
-    await db.query(
-      `
-      UPDATE postingan
-      SET status = ?
-      WHERE id = ?
-      `,
-      [status, id]
-    );
-let description = "";
+    if (!old) {
 
-switch (status) {
-  case "Publish":
-    description = `Mempublish postingan "${judul}"`;
-    break;
+      return res.status(404).json({
+        success: false,
+        message: "Postingan tidak ditemukan.",
+      });
 
-  case "Pending":
-    description = `Mengubah status menjadi Pending pada postingan "${judul}"`;
-    break;
+    }
 
-  case "Reject":
-    description = `Menolak postingan "${judul}"`;
-    break;
+    await prisma.postingan.update({
+      where: {
+        id,
+      },
+      data: {
+        status,
+      },
+    });
 
-  default:
-    description = `Mengubah status postingan "${judul}" menjadi ${status}`;
-}
+    let description = "";
 
-await logActivity({
-  userId,
-  namaUser,
-  action: "Edit",
-  module: "Konfirmasi Postingan",
-  description,
-});
+    switch (status) {
+
+      case "Publish":
+
+        description =
+          `Mempublish postingan "${judul}"`;
+
+        break;
+
+      case "Pending":
+
+        description =
+          `Mengubah status menjadi Pending pada postingan "${judul}"`;
+
+        break;
+
+      case "Reject":
+
+        description =
+          `Menolak postingan "${judul}"`;
+
+        break;
+
+      default:
+
+        description =
+          `Mengubah status postingan "${judul}" menjadi ${status}`;
+
+    }
+
+    await logActivity({
+      userId,
+      namaUser,
+      action: "Edit",
+      module: "Konfirmasi Postingan",
+      description,
+    });
 
     res.json({
       success: true,
-      message: "Status postingan berhasil diubah.",
+      message:
+        "Status postingan berhasil diubah.",
     });
 
   } catch (err) {
@@ -362,7 +408,8 @@ await logActivity({
 
     res.status(500).json({
       success: false,
-      message: "Gagal mengubah status postingan.",
+      message:
+        "Gagal mengubah status postingan.",
     });
 
   }

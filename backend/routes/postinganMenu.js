@@ -1,17 +1,28 @@
 import express from "express";
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
+// ====================================
+// GET ALL
+// ====================================
 
 router.get("/", async (req, res) => {
+
   try {
 
-    const [rows] = await db.query(`
-SELECT *
-FROM postingan_menu
-ORDER BY urutan ASC,id ASC
-    `);
+    const rows = await prisma.postingan_menu.findMany({
+
+      orderBy: [
+        {
+          urutan: "asc",
+        },
+        {
+          id: "asc",
+        },
+      ],
+
+    });
 
     res.json(rows);
 
@@ -20,21 +31,37 @@ ORDER BY urutan ASC,id ASC
     console.log(err);
 
     res.status(500).json({
-      message: "Gagal mengambil menu postingan"
+      message: "Gagal mengambil menu postingan",
     });
 
   }
+
 });
+
+// ====================================
+// GET SIDEBAR
+// ====================================
 
 router.get("/sidebar", async (req, res) => {
+
   try {
 
-    const [rows] = await db.query(`
-SELECT *
-FROM postingan_menu
-WHERE status='Publish'
-ORDER BY urutan ASC,id ASC
-    `);
+    const rows = await prisma.postingan_menu.findMany({
+
+      where: {
+        status: "Publish",
+      },
+
+      orderBy: [
+        {
+          urutan: "asc",
+        },
+        {
+          id: "asc",
+        },
+      ],
+
+    });
 
     res.json(rows);
 
@@ -43,47 +70,120 @@ ORDER BY urutan ASC,id ASC
     console.log(err);
 
     res.status(500).json({
-      message: "Gagal mengambil menu sidebar"
+      message: "Gagal mengambil menu sidebar",
     });
 
   }
+
 });
 
+// ====================================
+// GET BY ID
+// ====================================
+
 router.get("/:id", async (req, res) => {
+
   try {
 
-    const { id } = req.params;
+    const id = Number(req.params.id);
 
-    const [rows] = await db.query(
-      `
-      SELECT *
-      FROM postingan_menu
-      WHERE id = ?
-      `,
-      [id]
-    );
+    const menu =
+      await prisma.postingan_menu.findUnique({
 
-    if (rows.length === 0) {
-      return res.status(404).json({
-        message: "Menu postingan tidak ditemukan"
+        where: {
+          id,
+        },
+
       });
+
+    if (!menu) {
+
+      return res.status(404).json({
+        message:
+          "Menu postingan tidak ditemukan",
+      });
+
     }
 
-    res.json(rows[0]);
+    res.json(menu);
 
   } catch (err) {
 
     console.log(err);
 
     res.status(500).json({
-      message: "Gagal mengambil detail menu postingan"
+      message:
+        "Gagal mengambil detail menu postingan",
     });
 
   }
+
 });
 
+// ====================================
+// CREATE
+// ====================================
+
 router.post("/", async (req, res) => {
+
   try {
+
+    const {
+      nama,
+      slug,
+      urutan,
+    } = req.body;
+
+    await prisma.postingan_menu.create({
+
+      data: {
+
+        nama,
+        slug,
+        urutan: Number(urutan),
+
+        // Sesuai behavior kode lama
+        status: "Pending",
+
+      },
+
+    });
+
+    res.json({
+
+      success: true,
+
+      message:
+        "Menu postingan berhasil dibuat",
+
+    });
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+
+      success: false,
+
+      message:
+        "Gagal membuat menu postingan",
+
+    });
+
+  }
+
+});
+
+// ====================================
+// UPDATE
+// ====================================
+
+router.put("/:id", async (req, res) => {
+
+  try {
+
+    const id = Number(req.params.id);
 
     const {
       nama,
@@ -92,75 +192,30 @@ router.post("/", async (req, res) => {
       status,
     } = req.body;
 
-    await db.query(
-`
-INSERT INTO postingan_menu
-(
-nama,
-slug,
-urutan,
-status
-)
-VALUES (?,?,?,?)
-`,
-[
-nama,
-slug,
-urutan,
-"Pending",
-]
-);
+    await prisma.postingan_menu.update({
 
-    res.json({
-      success: true,
-      message: "Menu postingan berhasil dibuat",
-    });
+      where: {
+        id,
+      },
 
-  } catch (err) {
+      data: {
 
-    console.log(err);
-
-    res.status(500).json({
-      success: false,
-      message: "Gagal membuat menu postingan",
-    });
-
-  }
-});
-
-router.put("/:id", async (req, res) => {
-  try {
-
-    const { id } = req.params;
-
-const {
-  nama,
-  slug,
-  urutan,
-} = req.body;
-
-    await db.query(
-      `
-      UPDATE postingan_menu
-      SET
-        nama = ?,
-        slug = ?,
-        urutan = ?,
-        status = ?
-      WHERE id = ?
-      `,
-      [
         nama,
         slug,
-        urutan,
+        urutan: Number(urutan),
         status,
-        id,
-      ]
-    );
+
+      },
+
+    });
 
     res.json({
+
       success: true,
-      message: "Menu postingan berhasil diupdate",
+
+      message:
+        "Menu postingan berhasil diupdate",
+
     });
 
   } catch (err) {
@@ -168,72 +223,98 @@ const {
     console.log(err);
 
     res.status(500).json({
+
       success: false,
-      message: "Gagal update menu postingan",
+
+      message:
+        "Gagal update menu postingan",
+
     });
 
   }
+
 });
 
-router.put("/status/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
+// ====================================
+// UPDATE STATUS
+// ====================================
 
-    const { status } = req.body;
+router.put(
+  "/status/:id",
+  async (req, res) => {
 
-    await db.query(
-      `
-      UPDATE postingan_menu
-      SET status = ?
-      WHERE id = ?
-      `,
-      [status, id]
-    );
+    try {
 
-    res.json({
-      success: true,
-      message: "Status berhasil diubah",
-    });
+      const id = Number(req.params.id);
 
-  } catch (err) {
+      const { status } = req.body;
 
-    console.log(err);
+      await prisma.postingan_menu.update({
 
-    res.status(500).json({
-      success: false,
-      message: "Gagal mengubah status",
-    });
+        where: {
+          id,
+        },
+
+        data: {
+          status,
+        },
+
+      });
+
+      res.json({
+
+        success: true,
+
+        message:
+          "Status berhasil diubah",
+
+      });
+
+    } catch (err) {
+
+      console.log(err);
+
+      res.status(500).json({
+
+        success: false,
+
+        message:
+          "Gagal mengubah status",
+
+      });
+
+    }
 
   }
-});
+);
+
+// ====================================
+// DELETE
+// ====================================
 
 router.delete("/:id", async (req, res) => {
+
   try {
 
-    const { id } = req.params;
+    const id = Number(req.params.id);
 
-    await db.query(
-      `
-      DELETE FROM postingan_menu
-      WHERE id = ?
-      `,
-      [id]
-    );
-
+    await prisma.postingan_menu.delete({
+      where: {
+        id,
+      },
+    });
     res.json({
       success: true,
-      message: "Menu postingan berhasil dihapus",
+      message:
+        "Menu postingan berhasil dihapus",
     });
-
   } catch (err) {
-
     console.log(err);
-
     res.status(500).json({
       success: false,
-      message: "Gagal menghapus menu postingan",
+      message:
+        "Gagal menghapus menu postingan",
     });
-
   }
 });
 

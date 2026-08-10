@@ -1,73 +1,69 @@
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 import fs from "fs";
 import path from "path";
 import { logActivity } from "../utils/activityHelper.js";
 
 
-export const getProducts = async (req,res)=>{
+export const getProducts = async (req, res) => {
+  try {
 
-    try{
+    const rows = await prisma.products.findMany({
+      orderBy: {
+        id: "desc",
+      },
+    });
 
-        const [rows]=await db.query(
+    res.json(rows);
 
-            "SELECT * FROM products ORDER BY id DESC"
+  } catch (err) {
 
-        );
+    console.log(err);
 
-        res.json(rows);
+    res.status(500).json({
+      message: err.message,
+    });
 
-    }
-
-    catch(err){
-
-        console.log(err);
-
-        res.status(500).json(err);
-
-    }
-
+  }
 };
 
 export const getProductById = async (req, res) => {
 
-    try {
+  try {
 
-        const { id } = req.params;
+    const { id } = req.params;
 
-        const [rows] = await db.query(
+    const product = await prisma.products.findUnique({
+      where: {
+        id: Number(id),
+      },
+    });
 
-            "SELECT * FROM products WHERE id = ?",
+    if (!product) {
 
-            [id]
-
-        );
-
-        if (rows.length === 0) {
-
-            return res.status(404).json({
-
-                message: "Produk tidak ditemukan"
-
-            });
-
-        }
-
-        res.json(rows[0]);
+      return res.status(404).json({
+        message: "Produk tidak ditemukan",
+      });
 
     }
 
-    catch (err) {
+    res.json(product);
 
-        console.log(err);
+  } catch (err) {
 
-        res.status(500).json(err);
+    console.log(err);
 
-    }
+    res.status(500).json({
+      message: err.message,
+    });
+
+  }
 
 };
 
 export const createProduct = async (req, res) => {
+
   try {
+
     const {
       userId,
       namaUser,
@@ -83,46 +79,45 @@ export const createProduct = async (req, res) => {
       !kelebihan?.trim() ||
       !kekurangan?.trim()
     ) {
+
       return res.status(400).json({
         success: false,
         message: "Semua field wajib diisi.",
       });
+
     }
 
-    const gambar = req.file ? req.file.filename : "";
+    const gambar = req.file
+      ? req.file.filename
+      : "";
 
-    await db.query(
-      `
-      INSERT INTO products
-      (
-        nama_produk,
-        deskripsi,
-        kelebihan,
-        kekurangan,
-        gambar
-      )
-      VALUES (?,?,?,?,?)
-      `,
-      [
+    await prisma.products.create({
+
+      data: {
         nama_produk,
         deskripsi,
         kelebihan,
         kekurangan,
         gambar,
-      ]
-    );
+      },
+
+    });
 
     await logActivity({
+
       userId,
       namaUser,
       action: "Create",
       module: "Produk",
       description: `Menambahkan produk "${nama_produk}"`,
+
     });
 
     res.json({
+
       success: true,
       message: "Produk berhasil ditambahkan.",
+
     });
 
   } catch (err) {
@@ -130,11 +125,14 @@ export const createProduct = async (req, res) => {
     console.log(err);
 
     res.status(500).json({
+
       success: false,
-      message: "Gagal menambahkan produk.",
+      message: err.message,
+
     });
 
   }
+
 };
 
 export const updateProduct = async (req, res) => {
@@ -157,25 +155,30 @@ export const updateProduct = async (req, res) => {
       !kelebihan?.trim() ||
       !kekurangan?.trim()
     ) {
+
       return res.status(400).json({
         success: false,
         message: "Semua field wajib diisi.",
       });
+
     }
 
-    const [old] = await db.query(
-      "SELECT gambar FROM products WHERE id = ?",
-      [id]
-    );
+    const old = await prisma.products.findUnique({
+      where: {
+        id: Number(id),
+      },
+    });
 
-    if (old.length === 0) {
+    if (!old) {
+
       return res.status(404).json({
         success: false,
         message: "Produk tidak ditemukan.",
       });
+
     }
 
-    let gambar = old[0].gambar;
+    let gambar = old.gambar;
 
     if (req.file) {
 
@@ -197,38 +200,37 @@ export const updateProduct = async (req, res) => {
 
     }
 
-    await db.query(
-      `
-      UPDATE products
-      SET
-        nama_produk = ?,
-        deskripsi = ?,
-        kelebihan = ?,
-        kekurangan = ?,
-        gambar = ?
-      WHERE id = ?
-      `,
-      [
+    await prisma.products.update({
+
+      where: {
+        id: Number(id),
+      },
+
+      data: {
         nama_produk,
         deskripsi,
         kelebihan,
         kekurangan,
         gambar,
-        id,
-      ]
-    );
+      },
+
+    });
 
     await logActivity({
+
       userId,
       namaUser,
       action: "Edit",
       module: "Produk",
       description: `Mengubah produk "${nama_produk}"`,
+
     });
 
     res.json({
+
       success: true,
       message: "Produk berhasil diperbarui.",
+
     });
 
   } catch (err) {
@@ -236,39 +238,43 @@ export const updateProduct = async (req, res) => {
     console.log(err);
 
     res.status(500).json({
+
       success: false,
-      message: "Gagal memperbarui produk.",
+      message: err.message,
+
     });
 
   }
 };
 
 export const deleteProduct = async (req, res) => {
+
   try {
 
     const { id } = req.params;
     const { userId, namaUser } = req.body;
 
-    const [old] = await db.query(
-      "SELECT nama_produk, gambar FROM products WHERE id = ?",
-      [id]
-    );
+    const old = await prisma.products.findUnique({
+      where: {
+        id: Number(id),
+      },
+    });
 
-    if (old.length === 0) {
+    if (!old) {
+
       return res.status(404).json({
         success: false,
         message: "Produk tidak ditemukan.",
       });
+
     }
 
-    const namaProduk = old[0].nama_produk;
-
-    if (old[0].gambar) {
+    if (old.gambar) {
 
       const file = path.join(
         "uploads",
         "products",
-        old[0].gambar
+        old.gambar
       );
 
       if (fs.existsSync(file)) {
@@ -277,22 +283,27 @@ export const deleteProduct = async (req, res) => {
 
     }
 
-    await db.query(
-      "DELETE FROM products WHERE id = ?",
-      [id]
-    );
+    await prisma.products.delete({
+      where: {
+        id: Number(id),
+      },
+    });
 
     await logActivity({
+
       userId,
       namaUser,
       action: "Delete",
       module: "Produk",
-      description: `Menghapus produk "${namaProduk}"`,
+      description: `Menghapus produk "${old.nama_produk}"`,
+
     });
 
     res.json({
+
       success: true,
       message: "Produk berhasil dihapus.",
+
     });
 
   } catch (err) {
@@ -300,9 +311,12 @@ export const deleteProduct = async (req, res) => {
     console.log(err);
 
     res.status(500).json({
+
       success: false,
-      message: "Gagal menghapus produk.",
+      message: err.message,
+
     });
 
   }
-};
+
+};  

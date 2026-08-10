@@ -10,17 +10,11 @@ export const viewPage = async (req, res) => {
     const platform = getPlatform(req.headers["user-agent"]);
 
     await logActivity({
-
         userId,
-
         namaUser,
-
         action: "View Page",
-
         module,
-
         platform,
-
         description: `${namaUser} membuka halaman ${module}`
 
     });

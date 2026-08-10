@@ -1,54 +1,54 @@
 import express from "express";
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
+// ====================================
+// CREATE VISITOR
+// ====================================
+
 router.post("/api/visitor", async (req, res) => {
 
-    try{
+  try {
 
-        const {
-            page,
-            browser,
-            os,
-            device
-        } = req.body;
+    const {
+      page,
+      browser,
+      os,
+      device,
+    } = req.body;
 
-        const ip =
-            req.headers["x-forwarded-for"] ||
-            req.socket.remoteAddress;
+    const ip =
+      req.headers["x-forwarded-for"] ||
+      req.socket.remoteAddress;
 
-        await db.query(
+    await prisma.visitors.create({
 
-            `INSERT INTO visitors
-            (ip_address,page,browser,os,device)
-            VALUES (?,?,?,?,?)`,
+      data: {
 
-            [
-                ip,
-                page,
-                browser,
-                os,
-                device
-            ]
+        ip_address: ip,
+        page,
+        browser,
+        os,
+        device,
 
-        );
+      },
 
-        res.json({
-            success:true
-        });
+    });
 
-    }
+    res.json({
+      success: true,
+    });
 
-    catch(err){
+  } catch (err) {
 
-        console.log(err);
+    console.log(err);
 
-        res.status(500).json({
-            success:false
-        });
+    res.status(500).json({
+      success: false,
+    });
 
-    }
+  }
 
 });
 

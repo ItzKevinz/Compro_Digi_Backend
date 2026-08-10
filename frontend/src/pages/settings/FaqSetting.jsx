@@ -353,7 +353,7 @@ function FaqSetting() {
               />
 
               <div className="form-button">
-                <button className="btn-save" onClick={addFaq}>
+                <button className="btn-save" onClick={updateFaq}>
                   Simpan
                 </button>
 

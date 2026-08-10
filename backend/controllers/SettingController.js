@@ -1,130 +1,129 @@
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 import fs from "fs";
 import path from "path";
 import { logActivity } from "../utils/activityHelper.js";
 
+// ===========================
+// GET SETTINGS
+// ===========================
+
 export const getSettings = async (req, res) => {
+  try {
+    const rows = await prisma.settings.findMany({
+      orderBy: {
+        id: "asc",
+      },
+    });
 
-    try {
+    res.json(rows);
+  } catch (err) {
+    console.log(err);
 
-        const [rows] = await db.query(
-
-            "SELECT * FROM settings ORDER BY id ASC"
-
-        );
-
-        res.json(rows);
-
-    }
-
-    catch (err) {
-
-        console.log(err);
-
-        res.status(500).json(err);
-
-    }
-
+    res.status(500).json(err);
+  }
 };
+
+// ===========================
+// CREATE SETTING
+// ===========================
 
 export const createSetting = async (req, res) => {
+  try {
+    const { userId, namaUser, nama_setting } = req.body;
 
-    try {
-
-        const {
-    userId,
-    namaUser,
-    nama_setting
-} = req.body;
-
-        if (!req.file) {
-            return res.status(400).json({
-                message: "Gambar wajib diupload."
-            });
-        }
-
-        const isi_setting = req.file.filename;
-
-        await db.query(
-            `INSERT INTO settings
-            (nama_setting, isi_setting)
-            VALUES (?, ?)`,
-            [nama_setting, isi_setting]
-        );
-
-await logActivity({
-    userId,
-    namaUser,
-    action: "Create",
-    module: "Pengaturan Lainnya",
-    description: `Menambahkan "${nama_setting}"`,
-});
-
-        res.status(201).json({
-            message: "Setting berhasil ditambahkan."
-        });
-
-    } catch (err) {
-
-        console.log(err);
-        res.status(500).json(err);
-
+    if (!req.file) {
+      return res.status(400).json({
+        message: "Gambar wajib diupload.",
+      });
     }
 
+    const isi_setting = req.file.filename;
+
+    await prisma.settings.create({
+      data: {
+        nama_setting,
+        isi_setting,
+      },
+    });
+
+    await logActivity({
+      userId,
+      namaUser,
+      action: "Create",
+      module: "Pengaturan Lainnya",
+      description: `Menambahkan "${nama_setting}"`,
+    });
+
+    res.status(201).json({
+      message: "Setting berhasil ditambahkan.",
+    });
+  } catch (err) {
+    console.log(err);
+
+    res.status(500).json(err);
+  }
 };
+
+// ===========================
+// GET SIDEBAR LOGO
+// ===========================
 
 export const getSidebarLogo = async (req, res) => {
   try {
-    const [rows] = await db.query(`
-      SELECT isi_setting
-      FROM settings
-      WHERE nama_setting = 'Logo Sidebar'
-      LIMIT 1
-    `);
+    const row = await prisma.settings.findFirst({
+      where: {
+        nama_setting: "Logo Sidebar",
+      },
+      select: {
+        isi_setting: true,
+      },
+    });
 
-    if (rows.length === 0) {
+    if (!row) {
       return res.status(404).json({
         message: "Logo Sidebar tidak ditemukan",
       });
     }
 
-    res.json(rows[0]);
+    res.json(row);
   } catch (err) {
     console.log(err);
+
     res.status(500).json({
       message: "Server Error",
     });
   }
 };
 
+// ===========================
+// UPDATE SETTING
+// ===========================
+
 export const updateSetting = async (req, res) => {
   try {
     const { id } = req.params;
-    const {
-    userId,
-    namaUser,
-    nama_setting
-} = req.body;
 
-    const [rows] = await db.query(
-      "SELECT * FROM settings WHERE id = ?",
-      [id]
-    );
+    const { userId, namaUser, nama_setting } = req.body;
 
-    if (rows.length === 0) {
+    const row = await prisma.settings.findUnique({
+      where: {
+        id: Number(id),
+      },
+    });
+
+    if (!row) {
       return res.status(404).json({
         message: "Data tidak ditemukan.",
       });
     }
 
-    let isi_setting = rows[0].isi_setting;
-
+    let isi_setting = row.isi_setting;
 
     if (req.file) {
-
       const oldPath = path.join(
-        "uploads/settings",
-        rows[0].isi_setting
+        "uploads",
+        "settings",
+        row.isi_setting
       );
 
       if (fs.existsSync(oldPath)) {
@@ -134,35 +133,78 @@ export const updateSetting = async (req, res) => {
       isi_setting = req.file.filename;
     }
 
-    await db.query(
-      `
-      UPDATE settings
-      SET
-        nama_setting=?,
-        isi_setting=?
-      WHERE id=?
-      `,
-      [
+    await prisma.settings.update({
+      where: {
+        id: Number(id),
+      },
+      data: {
         nama_setting,
         isi_setting,
-        id,
-      ]
-    );
+      },
+    });
 
-await logActivity({
-    userId,
-    namaUser,
-    action: "Edit",
-    module: "Pengaturan Lainnya",
-    description: `Mengubah "${nama_setting}"`,
-});
+    await logActivity({
+      userId,
+      namaUser,
+      action: "Edit",
+      module: "Pengaturan Lainnya",
+      description: `Mengubah "${nama_setting}"`,
+    });
 
     res.json({
       message: "Berhasil diupdate.",
     });
-
   } catch (err) {
     console.log(err);
+
+    res.status(500).json(err);
+  }
+};
+
+// ===========================
+// DELETE SETTING
+// ===========================
+
+export const deleteSetting = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const row = await prisma.settings.findUnique({
+      where: {
+        id: Number(id),
+      },
+    });
+
+    if (!row) {
+      return res.status(404).json({
+        message: "Data tidak ditemukan.",
+      });
+    }
+
+    if (row.isi_setting) {
+      const oldPath = path.join(
+        "uploads",
+        "settings",
+        row.isi_setting
+      );
+
+      if (fs.existsSync(oldPath)) {
+        fs.unlinkSync(oldPath);
+      }
+    }
+
+    await prisma.settings.delete({
+      where: {
+        id: Number(id),
+      },
+    });
+
+    res.json({
+      message: "Berhasil dihapus.",
+    });
+  } catch (err) {
+    console.log(err);
+
     res.status(500).json(err);
   }
 };

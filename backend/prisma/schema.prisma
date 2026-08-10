@@ -1,0 +1,433 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model aktivitas {
+  id          Int      @id @default(autoincrement())
+  user_id     Int
+  nama_user   String   @db.VarChar(100)
+  action      String   @db.VarChar(50)
+  module      String   @db.VarChar(100)
+  platform    String?  @db.VarChar(50)
+  description String?  @db.Text
+  created_at  DateTime @default(now()) @db.Timestamp(0)
+}
+
+model cms_sidebar {
+  id         Int                    @id @default(autoincrement())
+  nama       String                 @db.VarChar(100)
+  page_key   String                 @db.VarChar(100)
+  menu_group cms_sidebar_menu_group
+  urutan     Int?                   @default(1)
+  status     cms_sidebar_status?    @default(Aktif)
+  created_at DateTime               @default(now()) @db.Timestamp(0)
+  updated_at DateTime               @default(now()) @db.Timestamp(0)
+}
+
+model contact_messages {
+  id         Int      @id @default(autoincrement())
+  nama       String   @db.VarChar(150)
+  email      String   @db.VarChar(150)
+  pesan      String   @db.Text
+  created_at DateTime @default(now()) @db.Timestamp(0)
+}
+
+model faq {
+  id         Int      @id @default(autoincrement())
+  pertanyaan String   @db.Text
+  jawaban    String   @db.Text
+  created_by String?  @default("Admin Digi") @db.VarChar(100)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @default(now()) @db.Timestamp(0)
+}
+
+model footer {
+  id         Int      @id @default(autoincrement())
+  nama       String   @db.VarChar(255)
+  isi        String   @db.Text
+  gambar     String?  @db.VarChar(255)
+  created_by String?  @default("Admin") @db.VarChar(100)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @default(now()) @db.Timestamp(0)
+}
+
+model footer_columns {
+  id            Int                           @id @default(autoincrement())
+  nama          String                        @db.VarChar(100)
+  footer_column footer_columns_footer_column?
+  created_at    DateTime                      @default(now()) @db.Timestamp(0)
+  updated_at    DateTime                      @default(now()) @db.Timestamp(0)
+}
+
+model halaman {
+  id             Int            @id @default(autoincrement())
+  template_id    Int
+  nama           String         @db.VarChar(150)
+  slug           String         @unique(map: "slug") @db.VarChar(150)
+  menu           halaman_menu
+  icon           String?        @db.VarChar(100)
+  urutan         Int?           @default(0)
+  status         halaman_status @default(Draft)
+  created_at     DateTime       @default(now()) @db.Timestamp(0)
+  updated_at     DateTime       @default(now()) @db.Timestamp(0)
+  page_templates page_templates @relation(fields: [template_id], references: [id], onUpdate: Restrict, map: "fk_template")
+
+  @@index([template_id], map: "fk_template")
+}
+
+model home_kontak {
+  id         Int      @id @default(autoincrement())
+  nama       String   @db.VarChar(100)
+  isi        String   @db.Text
+  created_by String?  @default("Admin") @db.VarChar(100)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @default(now()) @db.Timestamp(0)
+}
+
+model home_mitra {
+  id         Int      @id @default(autoincrement())
+  nama_mitra String   @db.VarChar(255)
+  logo       String   @db.VarChar(255)
+  created_by String?  @default("Admin") @db.VarChar(100)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @default(now()) @db.Timestamp(0)
+}
+
+model home_produk {
+  id         Int      @id
+  slogan     String?  @db.VarChar(255)
+  deskripsi  String?  @db.Text
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @default(now()) @db.Timestamp(0)
+}
+
+model kegiatan {
+  id         Int            @id @default(autoincrement())
+  deskripsi  String         @db.VarChar(255)
+  tipe       kegiatan_tipe? @default(Gambar)
+  tanggal    DateTime       @db.Date
+  foto       String         @db.VarChar(255)
+  created_by String?        @db.VarChar(100)
+  created_at DateTime       @default(now()) @db.Timestamp(0)
+  updated_at DateTime       @default(now()) @db.Timestamp(0)
+}
+
+model layanan {
+  id             Int              @id @default(autoincrement())
+  judul          String           @db.VarChar(255)
+  slug           String           @unique(map: "slug") @db.VarChar(255)
+  deskripsi      String           @db.LongText
+  gambar         String?          @db.VarChar(255)
+  tipe           layanan_tipe
+  created_at     DateTime         @default(now()) @db.Timestamp(0)
+  updated_at     DateTime         @default(now()) @db.Timestamp(0)
+  dibuat_oleh    String           @default("Admin Digi") @db.VarChar(100)
+  produk_layanan produk_layanan[]
+}
+
+model menus {
+  id         Int           @id @default(autoincrement())
+  nama_menu  String        @db.VarChar(100)
+  url        String        @db.VarChar(150)
+  status     menus_status? @default(Aktif)
+  created_by Int?
+  created_at DateTime      @default(now()) @db.Timestamp(0)
+  updated_at DateTime      @default(now()) @db.Timestamp(0)
+
+  submenus   submenus[]
+
+  user users? @relation(fields: [created_by], references: [id])
+
+  @@index([created_by])
+}
+
+model page_templates {
+  id          Int                     @id @default(autoincrement())
+  code        String                  @unique(map: "code") @db.VarChar(100)
+  page_key    String?                 @db.VarChar(100)
+  name        String                  @db.VarChar(100)
+  description String?                 @db.Text
+  icon        String?                 @db.VarChar(100)
+  category    page_templates_category
+  status      page_templates_status?  @default(Aktif)
+  created_at  DateTime                @default(now()) @db.Timestamp(0)
+  updated_at  DateTime                @default(now()) @db.Timestamp(0)
+  section     page_templates_section  @default(Postingan)
+  halaman     halaman[]
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model page_templates_backup {
+  id          Int                            @default(0)
+  code        String                         @db.VarChar(100)
+  page_key    String?                        @db.VarChar(100)
+  name        String                         @db.VarChar(100)
+  description String?                        @db.Text
+  icon        String?                        @db.VarChar(100)
+  category    page_templates_backup_category
+  status      page_templates_backup_status?  @default(Aktif)
+  created_at  DateTime                       @default(now()) @db.Timestamp(0)
+  updated_at  DateTime                       @default(now()) @db.Timestamp(0)
+  section     page_templates_backup_section  @default(Postingan)
+
+  @@ignore
+}
+
+model postingan {
+  id             Int               @id @default(autoincrement())
+  kategori       String            @db.VarChar(100)
+  tipe           postingan_tipe?   @default(List)
+  diposting_oleh String?           @db.VarChar(100)
+  judul          String            @db.VarChar(255)
+  slug           String            @unique(map: "slug") @db.VarChar(255)
+  konten         String?           @db.LongText
+  konten_pendek  String?           @db.Text
+  gambar         String?           @db.VarChar(255)
+  judul_seo      String?           @db.VarChar(255)
+  deskripsi_seo  String?           @db.Text
+  status         postingan_status? @default(Pending)
+  created_at     DateTime          @default(now()) @db.Timestamp(0)
+  updated_at     DateTime          @default(now()) @db.Timestamp(0)
+}
+
+model postingan_menu {
+  id         Int                   @id @default(autoincrement())
+  nama       String                @db.VarChar(100)
+  slug       String                @db.VarChar(100)
+  page_key   String?               @db.VarChar(100)
+  urutan     Int?                  @default(1)
+  status     postingan_menu_status @default(Pending)
+  created_at DateTime              @default(now()) @db.Timestamp(0)
+  updated_at DateTime              @default(now()) @db.Timestamp(0)
+}
+
+model products {
+  id          Int      @id @default(autoincrement())
+  nama_produk String   @db.VarChar(255)
+  deskripsi   String   @db.Text
+  kelebihan   String   @db.Text
+  kekurangan  String?  @db.Text
+  gambar      String   @db.VarChar(255)
+  created_by  String?  @default("Admin Digi") @db.VarChar(100)
+  created_at  DateTime @default(now()) @db.Timestamp(0)
+  updated_at  DateTime @default(now()) @db.Timestamp(0)
+}
+
+model produk_layanan {
+  id                   Int                    @id @default(autoincrement())
+  nama_produk          String                 @db.VarChar(255)
+  slug                 String?                @db.VarChar(255)
+  deskripsi            String?                @db.LongText
+  layanan_id           Int
+  dibuat_oleh          String?                @db.VarChar(100)
+  created_at           DateTime               @default(now()) @db.Timestamp(0)
+  updated_at           DateTime               @default(now()) @db.Timestamp(0)
+  layanan              layanan                @relation(fields: [layanan_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_produk_layanan")
+  produk_layanan_tools produk_layanan_tools[]
+
+  @@index([layanan_id], map: "fk_produk_layanan")
+}
+
+model produk_layanan_gambar {
+  id                   Int                  @id @default(autoincrement())
+  tools_id             Int
+  gambar               String               @db.VarChar(255)
+  created_at           DateTime             @default(now()) @db.Timestamp(0)
+  produk_layanan_tools produk_layanan_tools @relation(fields: [tools_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_tools_gambar")
+
+  @@index([tools_id], map: "fk_tools_gambar")
+}
+
+model produk_layanan_tools {
+  id                    Int                     @id @default(autoincrement())
+  produk_layanan_id     Int
+  nama_tools            String                  @db.VarChar(255)
+  lokasi                String                  @db.VarChar(255)
+  created_at            DateTime                @default(now()) @db.Timestamp(0)
+  updated_at            DateTime                @default(now()) @db.Timestamp(0)
+  produk_layanan_gambar produk_layanan_gambar[]
+  produk_layanan        produk_layanan          @relation(fields: [produk_layanan_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_produk_tools")
+
+  @@index([produk_layanan_id], map: "fk_produk_tools")
+}
+
+model sertifikat {
+  id         Int      @id @default(autoincrement())
+  nama       String   @db.VarChar(255)
+  gambar     String   @db.VarChar(255)
+  created_by String?  @db.VarChar(100)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @default(now()) @db.Timestamp(0)
+}
+
+model settings {
+  id           Int      @id @default(autoincrement())
+  nama_setting String?  @db.VarChar(100)
+  isi_setting  String?  @db.VarChar(255)
+  created_at   DateTime @default(now()) @db.Timestamp(0)
+  updated_at   DateTime @default(now()) @db.Timestamp(0)
+}
+
+model social_media {
+  id           Int      @id @default(autoincrement())
+  nama         String   @db.VarChar(100)
+  url          String   @db.VarChar(255)
+  icon         String   @db.VarChar(255)
+  order_number Int
+  created_by   Int
+  created_at   DateTime @default(now()) @db.Timestamp(0)
+  updated_at   DateTime @default(now()) @db.Timestamp(0)
+  users        users    @relation(fields: [created_by], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_social_user")
+
+  @@index([created_by], map: "fk_social_user")
+}
+
+model submenus {
+  id           Int              @id @default(autoincrement())
+  menu_id      Int
+  nama_submenu String           @db.VarChar(100)
+  url          String           @db.VarChar(150)
+  status       submenus_status? @default(Aktif)
+  created_at   DateTime         @default(now()) @db.Timestamp(0)
+  updated_at   DateTime         @default(now()) @db.Timestamp(0)
+  menus        menus            @relation(fields: [menu_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_menu")
+
+  @@index([menu_id], map: "fk_menu")
+}
+
+model tipe_postingan {
+  id         Int      @id @default(autoincrement())
+  tipe       String   @db.VarChar(100)
+  menu       String   @db.VarChar(255)
+  created_at DateTime @default(now()) @db.Timestamp(0)
+  updated_at DateTime @default(now()) @db.Timestamp(0)
+}
+
+model users {
+  id           Int            @id @default(autoincrement())
+  username     String         @unique(map: "username") @db.VarChar(100)
+  password     String         @db.VarChar(255)
+  nama         String?        @db.VarChar(150)
+  email        String?        @db.VarChar(150)
+  phone        String?        @db.VarChar(20)
+  photo        String?        @db.VarChar(255)
+  role         users_role?    @default(admin)
+
+  social_media social_media[]
+
+  menus menus[]
+}
+
+model visitors {
+  id         Int      @id @default(autoincrement())
+  ip_address String?  @db.VarChar(100)
+  page       String?  @db.VarChar(100)
+  browser    String?  @db.VarChar(100)
+  os         String?  @db.VarChar(100)
+  device     String?  @db.VarChar(100)
+  visited_at DateTime @default(now()) @db.Timestamp(0)
+}
+
+enum footer_columns_footer_column {
+  Footer_Column_1 @map("Footer Column 1")
+  Footer_Column_2 @map("Footer Column 2")
+  Footer_Column_3 @map("Footer Column 3")
+  Footer_Column_4 @map("Footer Column 4")
+}
+
+enum kegiatan_tipe {
+  Gambar
+  Video
+}
+
+enum postingan_tipe {
+  List
+  Detail
+}
+
+enum cms_sidebar_menu_group {
+  Pengaturan_Umum @map("Pengaturan Umum")
+  Postingan
+}
+
+enum menus_status {
+  Aktif
+  Nonaktif
+}
+
+enum halaman_menu {
+  Postingan
+  Pengaturan_Umum @map("Pengaturan Umum")
+}
+
+enum submenus_status {
+  Aktif
+  Nonaktif
+}
+
+enum cms_sidebar_status {
+  Aktif
+  Nonaktif
+}
+
+enum layanan_tipe {
+  Layanan
+  Layanan_Produk @map("Layanan Produk")
+}
+
+enum postingan_menu_status {
+  Pending
+  Publish
+  Reject
+}
+
+enum page_templates_category {
+  Postingan
+  Pengaturan_Umum @map("Pengaturan Umum")
+}
+
+enum page_templates_backup_category {
+  Postingan
+  Pengaturan_Umum @map("Pengaturan Umum")
+}
+
+enum halaman_status {
+  Publish
+  Draft
+}
+
+enum page_templates_status {
+  Aktif
+  Nonaktif
+}
+
+enum page_templates_backup_status {
+  Aktif
+  Nonaktif
+}
+
+enum users_role {
+  admin
+  user
+}
+
+enum page_templates_section {
+  Setting
+  Postingan
+}
+
+enum page_templates_backup_section {
+  Setting
+  Postingan
+}
+
+enum postingan_status {
+  Pending
+  Publish
+  Reject
+}

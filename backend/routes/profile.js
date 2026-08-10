@@ -1,116 +1,132 @@
 import express from "express";
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
-/*
-    GET PROFILE
-*/
+// ====================================
+// GET PROFILE
+// ====================================
 
 router.get("/api/profile/:id", async (req, res) => {
 
-    try {
+  try {
 
-        const { id } = req.params;
+    const id = Number(req.params.id);
 
-        const [rows] = await db.query(
+    const user = await prisma.users.findUnique({
 
-            `
-            SELECT
-                id,
-                nama,
-                username,
-                email,
-                phone,
-                role,
-                photo
-            FROM users
-            WHERE id=?
-            `,
+      where: {
+        id,
+      },
 
-            [id]
+      select: {
+        id: true,
+        nama: true,
+        username: true,
+        email: true,
+        phone: true,
+        role: true,
+        photo: true,
+      },
 
-        );
+    });
 
-        res.json(rows[0]);
+    if (!user) {
 
-    }
-
-    catch(err){
-
-        console.log(err);
-
-        res.status(500).json({
-
-            message:err.message
-
-        });
+      return res.status(404).json({
+        message: "User tidak ditemukan",
+      });
 
     }
+
+    res.json(user);
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      message: err.message,
+    });
+
+  }
 
 });
 
-/*
-    UPDATE PROFILE
-*/
+// ====================================
+// UPDATE PROFILE
+// ====================================
 
-router.put("/api/profile", async (req, res) => {
+router.put("/api/profile/:id", async (req, res) => {
 
-    try {
+  try {
 
-        const {
+    const id = Number(req.params.id);
 
-            nama,
-            email,
-            phone,
-            password
+    const {
+      nama,
+      email,
+      phone,
+      password,
+    } = req.body;
 
-        } = req.body;
+    const user =
+      await prisma.users.findUnique({
 
-        await db.query(
+        where: {
+          id,
+        },
 
-            `
-            UPDATE users
-            SET
-                nama=?,
-                email=?,
-                phone=?,
-                password=?
-            const { id } = req.params;
-            `,
+      });
 
-            [
+    if (!user) {
 
-                nama,
-                email,
-                phone,
-                password
-
-            ]
-
-        );
-
-        res.json({
-
-            success: true,
-            message: "Profil berhasil diperbarui"
-
-        });
+      return res.status(404).json({
+        success: false,
+        message: "User tidak ditemukan",
+      });
 
     }
 
-    catch(err){
+    await prisma.users.update({
 
-        console.log(err);
+      where: {
+        id,
+      },
 
-        res.status(500).json({
+      data: {
 
-            success:false,
-            message:err.message
+        nama,
+        email,
+        phone,
+        password,
 
-        });
+      },
 
-    }
+    });
+
+    res.json({
+
+      success: true,
+
+      message:
+        "Profil berhasil diperbarui",
+
+    });
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+
+      success: false,
+
+      message: err.message,
+
+    });
+
+  }
 
 });
 

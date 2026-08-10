@@ -1,389 +1,236 @@
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 
-
+// ====================================
+// GET ALL MENUS
+// ====================================
 
 export const getMenus = async (req, res) => {
+  try {
+    const menus = await prisma.menus.findMany({
+      include: {
+        user: {
+          select: {
+            nama: true,
+          },
+        },
+        submenus: {
+          orderBy: {
+            id: "asc",
+          },
+        },
+      },
+      orderBy: {
+        id: "asc",
+      },
+    });
 
-    try {
+const result = menus.map((menu) => ({
+  id: menu.id,
+  nama_menu: menu.nama_menu,
+  url: menu.url,
+  status: menu.status,
+  created_by: menu.created_by,
+  created_at: menu.created_at,
+  updated_at: menu.updated_at,
 
-        const [menus] = await db.query(`
-SELECT
-    m.*,
-    u.nama AS dibuat_oleh
-FROM menus m
-LEFT JOIN users u
-ON m.created_by = u.id
-ORDER BY m.id ASC
-        `);
+  dibuat_oleh: menu.user?.nama || null,
 
-        for (const menu of menus) {
+  submenu: menu.submenus,
+}));
 
-            const [submenus] = await db.query(
-                `
-                SELECT *
-                FROM submenus
-                WHERE menu_id = ?
-                ORDER BY id ASC
-                `,
-                [menu.id]
-            );
+    res.json(result);
+  } catch (err) {
+    console.log(err);
 
-            menu.submenu = submenus;
-
-        }
-
-        res.json(menus);
-
-    } catch (err) {
-
-        console.log(err);
-
-        res.status(500).json({
-            message: err.message
-        });
-
-    }
-
+    res.status(500).json({
+      message: err.message,
+    });
+  }
 };
 
-
+// ====================================
+// GET MENU BY ID
+// ====================================
 
 export const getMenuById = async (req, res) => {
+  try {
+    const menu = await prisma.menus.findUnique({
+      where: {
+        id: Number(req.params.id),
+      },
+      include: {
+        user: {
+          select: {
+            nama: true,
+          },
+        },
+        submenus: {
+          orderBy: {
+            id: "asc",
+          },
+        },
+      },
+    });
 
-    try {
-
-        const [menu] = await db.query(
-            `
-SELECT
-    m.*,
-    u.nama AS dibuat_oleh
-FROM menus m
-LEFT JOIN users u
-ON m.created_by = u.id
-WHERE m.id = ?
-            `,
-            [req.params.id]
-        );
-
-        if (menu.length === 0) {
-
-            return res.status(404).json({
-                message: "Menu tidak ditemukan."
-            });
-
-        }
-
-        const [submenu] = await db.query(
-            `
-            SELECT *
-            FROM submenus
-            WHERE menu_id = ?
-            `,
-            [req.params.id]
-        );
-
-        menu[0].submenu = submenu;
-
-        res.json(menu[0]);
-
-    } catch (err) {
-
-        console.log(err);
-
-        res.status(500).json({
-            message: err.message
-        });
-
+    if (!menu) {
+      return res.status(404).json({
+        message: "Menu tidak ditemukan.",
+      });
     }
 
+    res.json({
+      ...menu,
+      dibuat_oleh: menu.user?.nama || null,
+      submenu: menu.submenus,
+    });
+  } catch (err) {
+    console.log(err);
+
+    res.status(500).json({
+      message: err.message,
+    });
+  }
 };
 
-
+// ====================================
+// CREATE MENU
+// ====================================
 
 export const createMenu = async (req, res) => {
+  try {
+    const {
+      nama_menu,
+      url,
+      status,
+      submenu = [],
+      created_by,
+    } = req.body;
 
-    const connection = await db.getConnection();
+    await prisma.$transaction(async (tx) => {
+      const menu = await tx.menus.create({
+        data: {
+          nama_menu,
+          url,
+          status,
+          created_by: Number(created_by),
+        },
+      });
 
-    try {
-
-        await connection.beginTransaction();
-
-const {
-    nama_menu,
-    url,
-    status,
-    submenu = [],
-    created_by
-} = req.body;
-
-        
-        
-        
-
-        const [menuResult] = await connection.query(
-
-            `
-INSERT INTO menus
-(
-    nama_menu,
-    url,
-    status,
-    created_by
-)
-VALUES
-(
-    ?, ?, ?, ?
-)
-            `,
-
-[
-    nama_menu,
-    url,
-    status,
-    created_by
-]
-
-        );
-
-        const menuId = menuResult.insertId;
-
-        
-        
-        
-
-        for (const item of submenu) {
-
-            await connection.query(
-
-                `
-                INSERT INTO submenus
-                (
-                    menu_id,
-                    nama_submenu,
-                    url,
-                    status
-                )
-                VALUES
-                (
-                    ?, ?, ?, ?
-                )
-                `,
-
-                [
-
-                    menuId,
-                    item.nama_submenu,
-                    item.url,
-                    item.status
-
-                ]
-
-            );
-
-        }
-
-        await connection.commit();
-
-        res.status(201).json({
-
-            message: "Menu berhasil ditambahkan."
-
+      if (submenu.length > 0) {
+        await tx.submenus.createMany({
+          data: submenu.map((item) => ({
+            menu_id: menu.id,
+            nama_submenu: item.nama_submenu,
+            url: item.url,
+            status: item.status,
+          })),
         });
+      }
+    });
 
-    } catch (err) {
+    res.status(201).json({
+      message: "Menu berhasil ditambahkan.",
+    });
+  } catch (err) {
+    console.log(err);
 
-        await connection.rollback();
-
-        console.log(err);
-
-        res.status(500).json({
-
-            message: err.message
-
-        });
-
-    } finally {
-
-        connection.release();
-
-    }
-
+    res.status(500).json({
+      message: err.message,
+    });
+  }
 };
+
+// ====================================
+// DELETE MENU
+// ====================================
+
 export const deleteMenu = async (req, res) => {
-    const connection = await db.getConnection();
+  try {
+    const { id } = req.params;
 
-    try{
+    await prisma.$transaction(async (tx) => {
+      await tx.submenus.deleteMany({
+        where: {
+          menu_id: Number(id),
+        },
+      });
 
-        await connection.beginTransaction();
+      await tx.menus.delete({
+        where: {
+          id: Number(id),
+        },
+      });
+    });
 
-        const { id } = req.params;
+    res.json({
+      success: true,
+      message: "Menu berhasil dihapus.",
+    });
+  } catch (err) {
+    console.log(err);
 
-        await connection.query(
-
-            "DELETE FROM submenus WHERE menu_id=?",
-
-            [id]
-
-        );
-
-        await connection.query(
-
-            "DELETE FROM menus WHERE id=?",
-
-            [id]
-
-        );
-
-        await connection.commit();
-
-        res.json({
-
-            success:true,
-
-            message:"Menu berhasil dihapus."
-
-        });
-
-    }catch(err){
-
-        await connection.rollback();
-
-        console.log(err);
-
-        res.status(500).json({
-
-            success:false,
-
-            message:"Gagal menghapus menu."
-
-        });
-
-    }finally{
-
-        connection.release();
-
-    }
-
+    res.status(500).json({
+      success: false,
+      message: "Gagal menghapus menu.",
+    });
+  }
 };
 
-
+// ====================================
+// UPDATE MENU
+// ====================================
 
 export const updateMenu = async (req, res) => {
+  try {
+    const { id } = req.params;
 
-    const connection = await db.getConnection();
+    const {
+      nama_menu,
+      url,
+      status,
+      submenu = [],
+    } = req.body;
 
-    try {
+    await prisma.$transaction(async (tx) => {
+      await tx.menus.update({
+        where: {
+          id: Number(id),
+        },
+        data: {
+          nama_menu,
+          url,
+          status,
+        },
+      });
 
-        await connection.beginTransaction();
+      await tx.submenus.deleteMany({
+        where: {
+          menu_id: Number(id),
+        },
+      });
 
-        const { id } = req.params;
-
-const {
-
-    nama_menu,
-    url,
-    status,
-    submenu = [],
-} = req.body;
-
-        
-        
-        
-
-        await connection.query(
-
-            `
-            UPDATE menus
-            SET
-                nama_menu=?,
-                url=?,
-                status=?
-            WHERE id=?
-            `,
-
-            [
-                nama_menu,
-                url,
-                status,
-                id
-            ]
-
-        );
-
-        
-        
-        
-
-        await connection.query(
-
-            `
-            DELETE FROM submenus
-            WHERE menu_id=?
-            `,
-
-            [id]
-
-        );
-
-        
-        
-        
-
-        for (const item of submenu) {
-
-            await connection.query(
-
-                `
-                INSERT INTO submenus
-                (
-                    menu_id,
-                    nama_submenu,
-                    url,
-                    status
-                )
-                VALUES
-                (
-                    ?, ?, ?, ?
-                )
-                `,
-
-                [
-                    id,
-                    item.nama_submenu,
-                    item.url,
-                    item.status
-                ]
-
-            );
-
-        }
-
-        await connection.commit();
-
-        res.json({
-
-            success: true,
-            message: "Menu berhasil diperbarui."
-
+      if (submenu.length > 0) {
+        await tx.submenus.createMany({
+          data: submenu.map((item) => ({
+            menu_id: Number(id),
+            nama_submenu: item.nama_submenu,
+            url: item.url,
+            status: item.status,
+          })),
         });
+      }
+    });
 
-    } catch (err) {
+    res.json({
+      success: true,
+      message: "Menu berhasil diperbarui.",
+    });
+  } catch (err) {
+    console.log(err);
 
-        await connection.rollback();
-
-        console.log(err);
-
-        res.status(500).json({
-
-            success: false,
-            message: err.message
-
-        });
-
-    } finally {
-
-        connection.release();
-
-    }
-
+    res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
 };

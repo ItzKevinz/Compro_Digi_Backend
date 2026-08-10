@@ -5,17 +5,21 @@ import axios from "axios";
 import DeleteModal from "../../components/DeleteModal";
 
 function MenuPage({ setCurrentPage, setSelectedMenu }) {
-  const getMenus = async () => {
-    try {
-      const res = await axios.get("http://localhost:5000/api/menus");
+const getMenus = async () => {
+  try {
+    const res = await axios.get(
+      "http://localhost:5000/api/menus"
+    );
 
-      setMenus(res.data);
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
-  };
+    console.log("🔥 MENU DARI API:", res.data);
+
+    setMenus(res.data);
+  } catch (err) {
+    console.log("❌ ERROR MENU:", err);
+  } finally {
+    setLoading(false);
+  }
+};
 
   const [menus, setMenus] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -125,7 +129,7 @@ function MenuPage({ setCurrentPage, setSelectedMenu }) {
                   <td>{menu.status}</td>
 
                   <td>
-                    {menu.submenu.length > 0
+                    {Array.isArray(menu.submenu) && menu.submenu.length > 0
                       ? menu.submenu.map((sub) => (
                           <div key={sub.id}>• {sub.nama_submenu}</div>
                         ))
@@ -179,7 +183,7 @@ function MenuPage({ setCurrentPage, setSelectedMenu }) {
         title="Hapus"
         message="Apakah anda yakin akan menghapus data?"
         description="Jika data dihapus, maka akan hilang secara permanen."
-        endpoint="http://localhost:5000/api/menus"
+        endpoint="menus"
         itemId={selectedDeleteMenu?.id}
         onClose={() => setShowDelete(false)}
         onSuccess={getMenus}

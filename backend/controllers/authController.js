@@ -1,24 +1,22 @@
-import db from "../config/db.js";
+import prisma from "../config/prisma.js";
 import { logActivity } from "../utils/activityHelper.js";
 
 export const login = async (req, res) => {
   try {
     const { username, password } = req.body;
 
-    const [rows] = await db.execute(
-      "SELECT * FROM users WHERE username = ?",
-      [username]
-    );
+    const user = await prisma.users.findUnique({
+      where: {
+        username,
+      },
+    });
 
-    if (rows.length === 0) {
+    if (!user) {
       return res.status(401).json({
         success: false,
         message: "Username tidak ditemukan",
       });
     }
-
-    const user = rows[0];
-
 
     if (user.password !== password) {
       return res.status(401).json({
@@ -28,12 +26,12 @@ export const login = async (req, res) => {
     }
 
     await logActivity({
-  userId: user.id,
-  namaUser: user.nama,
-  action: "Login",
-  module: "Authentication",
-  description: `${user.nama} login ke sistem`,
-});
+      userId: user.id,
+      namaUser: user.nama,
+      action: "Login",
+      module: "Authentication",
+      description: `${user.nama} login ke sistem`,
+    });
 
     res.json({
       success: true,
@@ -61,7 +59,6 @@ export const login = async (req, res) => {
 
 export const logout = async (req, res) => {
   try {
-
     const { userId, namaUser } = req.body;
 
     await logActivity({
