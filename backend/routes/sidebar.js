@@ -3,9 +3,6 @@ import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
-// ====================================
-// GET SIDEBAR
-// ====================================
 
 router.get("/", async (req, res) => {
 

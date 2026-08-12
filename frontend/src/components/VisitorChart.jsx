@@ -44,25 +44,39 @@ const stepSize =
     : maxY <= 50
     ? 5
     : 10;
-  const chartData = {
-    labels: data.map((item) => item.hari),
+  const hariMinggu = [
+  "Senin",
+  "Selasa",
+  "Rabu",
+  "Kamis",
+  "Jumat",
+  "Sabtu",
+  "Minggu",
+];
 
-    datasets: [
-      {
-        label: "Jumlah Pengunjung",
+const chartData = {
+  labels: hariMinggu,
 
-        data: data.map((item) => item.total),
+  datasets: [
+    {
+      label: "Jumlah Pengunjung",
 
-        borderColor: "#4A90E2",
+      data: hariMinggu.map((hari) => {
+        const item = data.find((item) => item.hari === hari);
 
-        backgroundColor: "rgba(74,144,226,.15)",
+        return item ? item.total : 0;
+      }),
 
-        fill: true,
+      borderColor: "#4A90E2",
 
-        tension: 0.4,
-      },
-    ],
-  };
+      backgroundColor: "rgba(74,144,226,.15)",
+
+      fill: true,
+
+      tension: 0.4,
+    },
+  ],
+};
 
   return (
     <Line

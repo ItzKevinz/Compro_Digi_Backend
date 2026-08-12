@@ -45,12 +45,28 @@ function LayananDetail({ layananId, setCurrentPage }) {
         </div>
 
         <div className="detail-row">
+  <div className="detail-label">Judul (English)</div>
+  <div className="detail-separator">:</div>
+  <div className="detail-value">
+    {layanan.judul_en || "-"}
+  </div>
+</div>
+
+        <div className="detail-row">
           <div className="detail-label">Deskripsi</div>
           <div className="detail-separator">:</div>
           <div className="detail-value">
             {layanan.deskripsi}
           </div>
         </div>
+
+        <div className="detail-row">
+  <div className="detail-label">Deskripsi (English)</div>
+  <div className="detail-separator">:</div>
+  <div className="detail-value">
+    {layanan.deskripsi_en || "-"}
+  </div>
+</div>
 
         <div className="detail-row">
           <div className="detail-label">Gambar</div>

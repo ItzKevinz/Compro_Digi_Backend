@@ -5,12 +5,16 @@ import "../../styles/ProductCreate.css";
 function ProductCreate({ setCurrentPage }) {
   const [form, setForm] = useState({
     nama_produk: "",
+    nama_produk_en: "",
 
     deskripsi: "",
+    deskripsi_en: "",
 
     kelebihan: "",
+    kelebihan_en: "",
 
     kekurangan: "",
+    kekurangan_en: "",
   });
 
   const [gambar, setGambar] = useState(null);
@@ -48,9 +52,13 @@ data.append("namaUser", user.nama);
 
 
 data.append("nama_produk", form.nama_produk);
+data.append("nama_produk_en", form.nama_produk_en);
 data.append("deskripsi", form.deskripsi);
+data.append("deskripsi_en", form.deskripsi_en);
 data.append("kelebihan", form.kelebihan);
+data.append("kelebihan_en", form.kelebihan_en);
 data.append("kekurangan", form.kekurangan);
+data.append("kekurangan_en", form.kekurangan_en);
 
     if (gambar) {
       data.append("gambar", gambar);
@@ -106,6 +114,18 @@ data.append("kekurangan", form.kekurangan);
         </div>
 
         <div className="form-group">
+  <label>Nama Produk (English)</label>
+
+  <input
+    type="text"
+    name="nama_produk_en"
+    value={form.nama_produk_en}
+    onChange={handleChange}
+    placeholder="Enter Product Name"
+  />
+</div>
+
+        <div className="form-group">
           <label>Deskripsi Produk</label>
 
           <textarea
@@ -116,6 +136,18 @@ data.append("kekurangan", form.kekurangan);
             placeholder="Masukkan Deskripsi Produk"
           />
         </div>
+
+        <div className="form-group">
+  <label>Deskripsi Produk (English)</label>
+
+  <textarea
+    rows="5"
+    name="deskripsi_en"
+    value={form.deskripsi_en}
+    onChange={handleChange}
+    placeholder="Enter Product Description"
+  />
+</div>
 
         <div className="form-group">
           <label>Kelebihan Produk</label>
@@ -130,6 +162,18 @@ data.append("kekurangan", form.kekurangan);
         </div>
 
         <div className="form-group">
+  <label>Kelebihan Produk (English)</label>
+
+  <textarea
+    rows="5"
+    name="kelebihan_en"
+    value={form.kelebihan_en}
+    onChange={handleChange}
+    placeholder="Enter Product Advantages"
+  />
+</div>
+
+        <div className="form-group">
           <label>Kekurangan Produk</label>
 
           <textarea
@@ -140,6 +184,18 @@ data.append("kekurangan", form.kekurangan);
             placeholder="Masukkan Kekurangan Produk"
           />
         </div>
+
+        <div className="form-group">
+  <label>Kekurangan Produk (English)</label>
+
+  <textarea
+    rows="5"
+    name="kekurangan_en"
+    value={form.kekurangan_en}
+    onChange={handleChange}
+    placeholder="Enter Product Disadvantages"
+  />
+</div>
 
         <div className="form-group">
           <label>Upload Gambar</label>

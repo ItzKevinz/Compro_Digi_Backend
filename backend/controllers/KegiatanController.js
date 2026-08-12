@@ -1,8 +1,5 @@
 import prisma from "../config/prisma.js";
 
-// ====================================
-// GET ALL
-// ====================================
 
 export const getKegiatan = async (req, res) => {
   try {
@@ -20,9 +17,6 @@ export const getKegiatan = async (req, res) => {
   }
 };
 
-// ====================================
-// GET BY ID
-// ====================================
 
 export const getKegiatanById = async (req, res) => {
   try {
@@ -40,9 +34,6 @@ export const getKegiatanById = async (req, res) => {
   }
 };
 
-// ====================================
-// CREATE
-// ====================================
 
 export const createKegiatan = async (req, res) => {
   try {
@@ -73,9 +64,6 @@ export const createKegiatan = async (req, res) => {
   }
 };
 
-// ====================================
-// UPDATE
-// ====================================
 
 export const updateKegiatan = async (req, res) => {
   try {
@@ -117,9 +105,6 @@ export const updateKegiatan = async (req, res) => {
   }
 };
 
-// ====================================
-// DELETE
-// ====================================
 
 export const deleteKegiatan = async (req, res) => {
   try {

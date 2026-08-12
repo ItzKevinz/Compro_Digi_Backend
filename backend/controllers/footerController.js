@@ -1,8 +1,5 @@
 import prisma from "../config/prisma.js";
 
-// ==========================
-// GET ALL
-// ==========================
 
 export const getFooter = async (req, res) => {
   try {
@@ -22,13 +19,14 @@ export const getFooter = async (req, res) => {
   }
 };
 
-// ==========================
-// CREATE
-// ==========================
 
 export const createFooter = async (req, res) => {
   try {
-    const { nama, isi } = req.body;
+    const {
+      nama,
+      isi,
+      isi_en,
+    } = req.body;
 
     let gambar = null;
 
@@ -40,6 +38,7 @@ export const createFooter = async (req, res) => {
       data: {
         nama,
         isi,
+        isi_en,
         gambar,
       },
     });
@@ -56,15 +55,16 @@ export const createFooter = async (req, res) => {
   }
 };
 
-// ==========================
-// UPDATE
-// ==========================
 
 export const updateFooter = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const { nama, isi } = req.body;
+    const {
+      nama,
+      isi,
+      isi_en,
+    } = req.body;
 
     if (req.file) {
       await prisma.footer.update({
@@ -74,6 +74,7 @@ export const updateFooter = async (req, res) => {
         data: {
           nama,
           isi,
+          isi_en,
           gambar: req.file.filename,
         },
       });
@@ -85,6 +86,7 @@ export const updateFooter = async (req, res) => {
         data: {
           nama,
           isi,
+          isi_en,
         },
       });
     }
@@ -101,9 +103,6 @@ export const updateFooter = async (req, res) => {
   }
 };
 
-// ==========================
-// DELETE
-// ==========================
 
 export const deleteFooter = async (req, res) => {
   try {

@@ -16,20 +16,20 @@ function HomeKontakSetting() {
   const [formData, setFormData] = useState({
     nama: "",
     isi: "",
+    nama_en: "",
+    isi_en: "",
   });
 
   const [editData, setEditData] = useState({
     nama: "",
     isi: "",
+    nama_en: "",
+    isi_en: "",
   });
 
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const [deleteId, setDeleteId] = useState(null);
-
-
-
-
 
   const loadKontak = async () => {
     try {
@@ -45,10 +45,6 @@ function HomeKontakSetting() {
     loadKontak();
   }, []);
 
-
-
-
-
   const createKontak = async () => {
     try {
       await axios.post(
@@ -61,8 +57,9 @@ function HomeKontakSetting() {
 
       setFormData({
         nama: "",
-
         isi: "",
+        nama_en: "",
+        isi_en: "",
       });
 
       setMode("list");
@@ -72,10 +69,6 @@ function HomeKontakSetting() {
       alert("Gagal menambah kontak");
     }
   };
-
-
-
-
 
   const updateKontak = async () => {
     try {
@@ -94,10 +87,6 @@ function HomeKontakSetting() {
       alert("Gagal mengupdate kontak");
     }
   };
-
-
-
-
 
   const deleteKontak = async () => {
     try {
@@ -172,8 +161,10 @@ function HomeKontakSetting() {
                                 setSelectedKontak(item);
 
                                 setEditData({
-                                  nama: item.nama,
-                                  isi: item.isi,
+                                  nama: item.nama || "",
+                                  isi: item.isi || "",
+                                  nama_en: item.nama_en || "",
+                                  isi_en: item.isi_en || "",
                                 });
 
                                 setMode("edit");
@@ -218,136 +209,200 @@ function HomeKontakSetting() {
       )}
 
       {mode === "add" && (
-  <div className="footer-create-page">
-    <div className="page-title">
-      <h2>Buat Kontak</h2>
-    </div>
+        <div className="footer-create-page">
+          <div className="page-title">
+            <h2>Buat Kontak</h2>
+          </div>
 
-    <div className="create-card">
-      <div className="create-header">
-        <h3>Buat</h3>
-      </div>
+          <div className="create-card">
+            <div className="create-header">
+              <h3>Buat</h3>
+            </div>
 
-      <div className="create-body">
-        <div className="form-group">
-          <label>Nama Pengaturan</label>
+            <div className="create-body">
+              <div className="form-group">
+                <label>Nama Pengaturan</label>
 
-          <input
-            type="text"
-            placeholder="Masukkan Nama Pengaturan"
-            value={formData.nama}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                nama: e.target.value,
-              })
-            }
-          />
+                <input
+                  type="text"
+                  placeholder="Masukkan Nama Pengaturan"
+                  value={formData.nama}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      nama: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Isi Pengaturan</label>
+
+                <textarea
+                  rows="5"
+                  placeholder="Masukkan Isi Pengaturan"
+                  value={formData.isi}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      isi: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Nama Pengaturan (English)</label>
+
+                <input
+                  type="text"
+                  placeholder="Enter Setting Name"
+                  value={formData.nama_en}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      nama_en: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Isi Pengaturan (English)</label>
+
+                <textarea
+                  rows="5"
+                  placeholder="Enter Setting Content"
+                  value={formData.isi_en}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      isi_en: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="form-button">
+                <button className="btn-save" onClick={createKontak}>
+                  Simpan
+                </button>
+
+                <button
+                  className="btn-back-form"
+                  onClick={() => {
+                    setMode("list");
+
+                    setFormData({
+                      nama: "",
+                      isi: "",
+                    });
+                  }}
+                >
+                  Kembali
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div className="form-group">
-          <label>Isi Pengaturan</label>
-
-          <textarea
-            rows="5"
-            placeholder="Masukkan Isi Pengaturan"
-            value={formData.isi}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                isi: e.target.value,
-              })
-            }
-          />
-        </div>
-
-        <div className="form-button">
-          <button className="btn-save" onClick={createKontak}>
-            Simpan
-          </button>
-
-          <button
-            className="btn-back-form"
-            onClick={() => {
-              setMode("list");
-
-              setFormData({
-                nama: "",
-                isi: "",
-              });
-            }}
-          >
-            Kembali
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-)}
+      )}
 
       {mode === "edit" && (
-  <div className="footer-create-page">
-    <div className="page-title">
-      <h2>Edit Kontak</h2>
-    </div>
+        <div className="footer-create-page">
+          <div className="page-title">
+            <h2>Edit Kontak</h2>
+          </div>
 
-    <div className="create-card">
-      <div className="create-header">
-        <h3>Edit</h3>
-      </div>
+          <div className="create-card">
+            <div className="create-header">
+              <h3>Edit</h3>
+            </div>
 
-      <div className="create-body">
-        <div className="form-group">
-          <label>Nama Pengaturan</label>
+            <div className="create-body">
+              <div className="form-group">
+                <label>Nama Pengaturan</label>
 
-          <input
-            type="text"
-            placeholder="Masukkan Nama Pengaturan"
-            value={editData.nama}
-            onChange={(e) =>
-              setEditData({
-                ...editData,
-                nama: e.target.value,
-              })
-            }
-          />
+                <input
+                  type="text"
+                  placeholder="Masukkan Nama Pengaturan"
+                  value={editData.nama}
+                  onChange={(e) =>
+                    setEditData({
+                      ...editData,
+                      nama: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Isi Pengaturan</label>
+
+                <textarea
+                  rows="5"
+                  placeholder="Masukkan Isi Pengaturan"
+                  value={editData.isi}
+                  onChange={(e) =>
+                    setEditData({
+                      ...editData,
+                      isi: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Nama Pengaturan (English)</label>
+
+                <input
+                  type="text"
+                  placeholder="Enter Setting Name"
+                  value={editData.nama_en}
+                  onChange={(e) =>
+                    setEditData({
+                      ...editData,
+                      nama_en: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Isi Pengaturan (English)</label>
+
+                <textarea
+                  rows="5"
+                  placeholder="Enter Setting Content"
+                  value={editData.isi_en}
+                  onChange={(e) =>
+                    setEditData({
+                      ...editData,
+                      isi_en: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="form-button">
+                <button className="btn-save" onClick={updateKontak}>
+                  Simpan
+                </button>
+
+                <button
+                  className="btn-back-form"
+                  onClick={() => {
+                    setMode("list");
+                    setSelectedKontak(null);
+                  }}
+                >
+                  Kembali
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div className="form-group">
-          <label>Isi Pengaturan</label>
-
-          <textarea
-            rows="5"
-            placeholder="Masukkan Isi Pengaturan"
-            value={editData.isi}
-            onChange={(e) =>
-              setEditData({
-                ...editData,
-                isi: e.target.value,
-              })
-            }
-          />
-        </div>
-
-        <div className="form-button">
-          <button className="btn-save" onClick={updateKontak}>
-            Simpan
-          </button>
-
-          <button
-            className="btn-back-form"
-            onClick={() => {
-              setMode("list");
-              setSelectedKontak(null);
-            }}
-          >
-            Kembali
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-)}
+      )}
 
       {showDeleteModal && (
         <div className="delete-overlay">

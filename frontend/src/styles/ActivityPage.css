@@ -4,9 +4,6 @@
     box-sizing:border-box;
 }
 
-/* =========================
-   TIMELINE
-========================= */
 
 .activity-timeline{
     position:relative;
@@ -64,9 +61,6 @@
     box-shadow:0 2px 6px rgba(0,0,0,.18);
 }
 
-/* =========================
-   ICON COLOR
-========================= */
 
 .activity-icon.login{
     background:#4F8EF7;
@@ -96,9 +90,6 @@
     background:#C0392B;
 }
 
-/* =========================
-   CONTENT
-========================= */
 
 .timeline-right{
     flex:1;
@@ -147,9 +138,6 @@
     line-height:22px;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
 
 @media(max-width:768px){
 

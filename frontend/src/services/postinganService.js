@@ -6,9 +6,6 @@ const getCurrentUser = () => {
   return JSON.parse(localStorage.getItem("user"));
 };
 
-/* ===========================
-   GET
-=========================== */
 
 export const getPostingan = async (kategori) => {
   const res = await axios.get(API, {
@@ -20,9 +17,6 @@ export const getPostingan = async (kategori) => {
   return res.data;
 };
 
-/* ===========================
-   POST
-=========================== */
 
 export const createPostingan = async (data) => {
   const user = getCurrentUser();
@@ -36,9 +30,6 @@ export const createPostingan = async (data) => {
   return res.data;
 };
 
-/* ===========================
-   PUT
-=========================== */
 
 export const updatePostingan = async (id, data) => {
   const user = getCurrentUser();
@@ -52,9 +43,6 @@ export const updatePostingan = async (id, data) => {
   return res.data;
 };
 
-/* ===========================
-   DELETE
-=========================== */
 
 export const deletePostingan = async (id) => {
   const user = getCurrentUser();
@@ -69,9 +57,6 @@ export const deletePostingan = async (id) => {
   return res.data;
 };
 
-/* ===========================
-   GET BY ID
-=========================== */
 
 export const getPostinganById = async (id) => {
   const res = await axios.get(`${API}/${id}`);
@@ -79,9 +64,6 @@ export const getPostinganById = async (id) => {
   return res.data;
 };
 
-/* ===========================
-   UPDATE STATUS
-=========================== */
 
 export const updatePostinganStatus = async (id, status) => {
   const user = getCurrentUser();
@@ -95,9 +77,6 @@ export const updatePostinganStatus = async (id, status) => {
   return res.data;
 };
 
-/* ===========================
-   GET PUBLISH
-=========================== */
 
 export const getPostinganPublish = async (kategori) => {
   const res = await axios.get(`${API}/publish`, {

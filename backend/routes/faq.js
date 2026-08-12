@@ -3,9 +3,6 @@ import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
-// ==========================
-// GET ALL
-// ==========================
 
 router.get("/", async (req, res) => {
   try {
@@ -25,9 +22,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-// ==========================
-// GET BY ID
-// ==========================
 
 router.get("/:id", async (req, res) => {
   try {
@@ -36,6 +30,12 @@ router.get("/:id", async (req, res) => {
         id: Number(req.params.id),
       },
     });
+
+    if (!row) {
+      return res.status(404).json({
+        message: "FAQ tidak ditemukan",
+      });
+    }
 
     res.json(row);
   } catch (err) {
@@ -47,18 +47,22 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// ==========================
-// CREATE
-// ==========================
 
 router.post("/", async (req, res) => {
   try {
-    const { pertanyaan, jawaban } = req.body;
+    const {
+      pertanyaan,
+      jawaban,
+      pertanyaan_en,
+      jawaban_en,
+    } = req.body;
 
     await prisma.faq.create({
       data: {
         pertanyaan,
         jawaban,
+        pertanyaan_en,
+        jawaban_en,
       },
     });
 
@@ -74,13 +78,15 @@ router.post("/", async (req, res) => {
   }
 });
 
-// ==========================
-// UPDATE
-// ==========================
 
 router.put("/:id", async (req, res) => {
   try {
-    const { pertanyaan, jawaban } = req.body;
+    const {
+      pertanyaan,
+      jawaban,
+      pertanyaan_en,
+      jawaban_en,
+    } = req.body;
 
     await prisma.faq.update({
       where: {
@@ -89,6 +95,8 @@ router.put("/:id", async (req, res) => {
       data: {
         pertanyaan,
         jawaban,
+        pertanyaan_en,
+        jawaban_en,
       },
     });
 
@@ -104,9 +112,6 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// ==========================
-// DELETE
-// ==========================
 
 router.delete("/:id", async (req, res) => {
   try {

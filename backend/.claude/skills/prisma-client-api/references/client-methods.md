@@ -9,7 +9,6 @@ Explicitly connect to the database:
 ```typescript
 const prisma = new PrismaClient({ adapter })
 
-// Explicit connection
 await prisma.$connect()
 ```
 
@@ -47,7 +46,6 @@ process.on('beforeExit', async () => {
   await prisma.$disconnect()
 })
 
-// Or with SIGTERM
 process.on('SIGTERM', async () => {
   await prisma.$disconnect()
   process.exit(0)
@@ -190,11 +188,9 @@ See `raw-queries.md` for details.
 ```typescript
 import { Prisma } from '../generated/client'
 
-// Input types
 type UserCreateInput = Prisma.UserCreateInput
 type UserWhereInput = Prisma.UserWhereInput
 
-// Output types
 type User = Prisma.UserGetPayload<{}>
 type UserWithPosts = Prisma.UserGetPayload<{
   include: { posts: true }

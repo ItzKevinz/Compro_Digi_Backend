@@ -46,9 +46,6 @@ export const upload = multer({
   },
 });
 
-// ====================================
-// GET ALL
-// ====================================
 
 export const getSertifikat = async (req, res) => {
   try {
@@ -66,9 +63,6 @@ export const getSertifikat = async (req, res) => {
   }
 };
 
-// ====================================
-// GET BY ID
-// ====================================
 
 export const getSertifikatById = async (req, res) => {
   try {
@@ -86,9 +80,6 @@ export const getSertifikatById = async (req, res) => {
   }
 };
 
-// ====================================
-// CREATE
-// ====================================
 
 export const createSertifikat = async (req, res) => {
   try {
@@ -114,9 +105,6 @@ export const createSertifikat = async (req, res) => {
   }
 };
 
-// ====================================
-// UPDATE
-// ====================================
 
 export const updateSertifikat = async (req, res) => {
   try {
@@ -158,9 +146,6 @@ export const updateSertifikat = async (req, res) => {
   }
 };
 
-// ====================================
-// DELETE
-// ====================================
 
 export const deleteSertifikat = async (req, res) => {
   try {

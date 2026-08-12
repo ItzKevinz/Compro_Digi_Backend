@@ -14,24 +14,44 @@ function HomeKegiatanSetting() {
 
         <div className="product-card-body">
           <div className="product-form-group">
-            <label>Deskripsi Kegiatan Perusahaan</label>
+  <label>Deskripsi Kegiatan Perusahaan</label>
 
-            <textarea
-              className="product-textarea"
-              rows="6"
-              placeholder="Masukkan Deskripsi Kegiatan Perusahaan"
-            />
-          </div>
+  <textarea
+    className="product-textarea"
+    rows="6"
+    placeholder="Masukkan Deskripsi Kegiatan Perusahaan"
+  />
+</div>
 
-          <div className="product-form-group">
-            <label>Caption Foto Kegiatan</label>
+<div className="product-form-group">
+  <label>Deskripsi Kegiatan Perusahaan (English)</label>
 
-            <textarea
-              className="product-textarea"
-              rows="5"
-              placeholder="Masukkan Caption Foto Kegiatan"
-            />
-          </div>
+  <textarea
+    className="product-textarea"
+    rows="6"
+    placeholder="Enter Company Activity Description"
+  />
+</div>
+
+<div className="product-form-group">
+  <label>Caption Foto Kegiatan</label>
+
+  <textarea
+    className="product-textarea"
+    rows="5"
+    placeholder="Masukkan Caption Foto Kegiatan"
+  />
+</div>
+
+<div className="product-form-group">
+  <label>Caption Foto Kegiatan (English)</label>
+
+  <textarea
+    className="product-textarea"
+    rows="5"
+    placeholder="Enter Activity Photo Caption"
+  />
+</div>
 
           <div className="product-form-group">
             <label>Upload Gambar Kegiatan</label>

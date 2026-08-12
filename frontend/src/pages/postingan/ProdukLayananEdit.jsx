@@ -8,7 +8,9 @@ import {
 
 function ProdukLayananEdit({ id, setCurrentPage }) {
   const [namaProduk, setNamaProduk] = useState("");
+  const [namaProdukEn, setNamaProdukEn] = useState("");
   const [deskripsi, setDeskripsi] = useState("");
+  const [deskripsiEn, setDeskripsiEn] = useState("");
   const [layanan, setLayanan] = useState("");
   const [listLayanan, setListLayanan] = useState([]);
   const [tools, setTools] = useState([]);
@@ -21,22 +23,23 @@ function ProdukLayananEdit({ id, setCurrentPage }) {
       const formData = new FormData();
 
       formData.append("nama_produk", namaProduk);
+      formData.append("nama_produk_en", namaProdukEn);
       formData.append("slug", namaProduk.toLowerCase().replace(/\s+/g, "-"));
       formData.append("deskripsi", deskripsi);
+      formData.append("deskripsi_en", deskripsiEn);
       formData.append("layanan_id", layanan);
       formData.append("dibuat_oleh", user.nama);
-
 
       formData.append(
         "tools",
         JSON.stringify(
           tools.map((item) => ({
             nama: item.nama,
+            nama_en: item.namaEn,
             lokasi: item.lokasi,
           })),
         ),
       );
-
 
       tools.forEach((tool, toolIndex) => {
         tool.gambar.forEach((file) => {
@@ -60,6 +63,7 @@ function ProdukLayananEdit({ id, setCurrentPage }) {
       ...tools,
       {
         nama: "",
+        namaEn: "",
         lokasi: "",
         gambar: [],
         preview: [],
@@ -94,22 +98,19 @@ function ProdukLayananEdit({ id, setCurrentPage }) {
       const data = await getProdukLayananById(id);
 
       setNamaProduk(data.nama_produk);
+      setNamaProdukEn(data.nama_produk_en);
       setDeskripsi(data.deskripsi);
+      setDeskripsiEn(data.deskripsi_en);
       setLayanan(data.layanan_id);
 
       setTools(
         data.tools.map((tool) => ({
           id: tool.id,
           nama: tool.nama_tools,
+          namaEn: tool.nama_tools_en || "",
           lokasi: tool.lokasi,
-
-
           gambar: [],
-
-
           preview: [],
-
-
           gambarLama: tool.gambar || [],
         })),
       );
@@ -158,6 +159,17 @@ function ProdukLayananEdit({ id, setCurrentPage }) {
           </div>
 
           <div className="form-group">
+            <label>Nama Produk Layanan (English)</label>
+
+            <input
+              type="text"
+              placeholder="Enter Product Service Name"
+              value={namaProdukEn}
+              onChange={(e) => setNamaProdukEn(e.target.value)}
+            />
+          </div>
+
+          <div className="form-group">
             <label>Deskripsi Produk</label>
 
             <textarea
@@ -165,6 +177,17 @@ function ProdukLayananEdit({ id, setCurrentPage }) {
               placeholder="Masukkan Deskripsi Produk"
               value={deskripsi}
               onChange={(e) => setDeskripsi(e.target.value)}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Deskripsi Produk (English)</label>
+
+            <textarea
+              rows="6"
+              placeholder="Enter Product Description"
+              value={deskripsiEn}
+              onChange={(e) => setDeskripsiEn(e.target.value)}
             />
           </div>
 
@@ -195,7 +218,7 @@ function ProdukLayananEdit({ id, setCurrentPage }) {
           </button>
 
           {tools.map((item, index) => (
-            <div className="tools-card">
+            <div className="tools-card" key={item.id || index}>
               <div className="tools-header">
                 <h4>Tools / Kegiatan {index + 1}</h4>
 
@@ -216,6 +239,17 @@ function ProdukLayananEdit({ id, setCurrentPage }) {
                   placeholder="Masukkan Nama Tools / Kegiatan"
                   value={item.nama}
                   onChange={(e) => ubahTools(index, "nama", e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Nama Tools / Kegiatan (English)</label>
+
+                <input
+                  type="text"
+                  placeholder="Enter Tool / Activity Name"
+                  value={item.namaEn}
+                  onChange={(e) => ubahTools(index, "namaEn", e.target.value)}
                 />
               </div>
 

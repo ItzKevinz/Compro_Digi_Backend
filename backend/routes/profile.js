@@ -3,9 +3,6 @@ import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
-// ====================================
-// GET PROFILE
-// ====================================
 
 router.get("/api/profile/:id", async (req, res) => {
 
@@ -53,9 +50,6 @@ router.get("/api/profile/:id", async (req, res) => {
 
 });
 
-// ====================================
-// UPDATE PROFILE
-// ====================================
 
 router.put("/api/profile/:id", async (req, res) => {
 

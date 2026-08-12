@@ -4,9 +4,6 @@ import { logActivity } from "../utils/activityHelper.js";
 
 const router = express.Router();
 
-// ====================================
-// GET ALL POSTINGAN
-// ====================================
 
 router.get("/", async (req, res) => {
   try {
@@ -39,9 +36,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-// ====================================
-// GET POSTINGAN PUBLISH
-// ====================================
 
 router.get("/publish", async (req, res) => {
   try {
@@ -76,9 +70,6 @@ router.get("/publish", async (req, res) => {
   }
 });
 
-// ====================================
-// CREATE POSTINGAN
-// ====================================
 
 router.post("/", async (req, res) => {
   try {
@@ -90,12 +81,17 @@ router.post("/", async (req, res) => {
       tipe,
       diposting_oleh,
       judul,
+      judul_en,
       slug,
       konten,
+      konten_en,
       konten_pendek,
+      konten_pendek_en,
       gambar,
       judul_seo,
+      judul_seo_en,
       deskripsi_seo,
+      deskripsi_seo_en,
       status,
     } = req.body;
 
@@ -105,12 +101,17 @@ router.post("/", async (req, res) => {
         tipe,
         diposting_oleh,
         judul,
+        judul_en,
         slug,
         konten,
+        konten_en,
         konten_pendek,
+        konten_pendek_en,
         gambar,
         judul_seo,
+        judul_seo_en,
         deskripsi_seo,
+        deskripsi_seo_en,
         status,
       },
     });
@@ -141,9 +142,6 @@ router.post("/", async (req, res) => {
   }
 });
 
-// ====================================
-// GET POSTINGAN BY ID
-// ====================================
 
 router.get("/:id", async (req, res) => {
   try {
@@ -177,9 +175,6 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// ====================================
-// UPDATE POSTINGAN
-// ====================================
 
 router.put("/:id", async (req, res) => {
   try {
@@ -190,10 +185,15 @@ router.put("/:id", async (req, res) => {
       userId,
       namaUser,
       judul,
+      judul_en,
       konten,
+      konten_en,
       konten_pendek,
+      konten_pendek_en,
       judul_seo,
+      judul_seo_en,
       deskripsi_seo,
+      deskripsi_seo_en,
     } = req.body;
 
     const slug = judul
@@ -207,11 +207,16 @@ router.put("/:id", async (req, res) => {
       },
       data: {
         judul,
+        judul_en,
         slug,
         konten,
+        konten_en,
         konten_pendek,
+        konten_pendek_en,
         judul_seo,
+        judul_seo_en,
         deskripsi_seo,
+        deskripsi_seo_en,
         status: "Pending",
       },
     });
@@ -242,9 +247,6 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// ====================================
-// DELETE POSTINGAN
-// ====================================
 
 router.delete("/:id", async (req, res) => {
   try {
@@ -310,9 +312,6 @@ router.delete("/:id", async (req, res) => {
   }
 });
 
-// ====================================
-// UPDATE STATUS POSTINGAN
-// ====================================
 
 router.put("/status/:id", async (req, res) => {
   try {

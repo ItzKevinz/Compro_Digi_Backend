@@ -68,9 +68,13 @@ export const createProduct = async (req, res) => {
       userId,
       namaUser,
       nama_produk,
+      nama_produk_en,
       deskripsi,
+      deskripsi_en,
       kelebihan,
+      kelebihan_en,
       kekurangan,
+      kekurangan_en,
     } = req.body;
 
     if (
@@ -95,9 +99,13 @@ export const createProduct = async (req, res) => {
 
       data: {
         nama_produk,
+        nama_produk_en,
         deskripsi,
+        deskripsi_en,
         kelebihan,
+        kelebihan_en,
         kekurangan,
+        kekurangan_en,
         gambar,
       },
 
@@ -144,9 +152,13 @@ export const updateProduct = async (req, res) => {
       userId,
       namaUser,
       nama_produk,
+      nama_produk_en,
       deskripsi,
+      deskripsi_en,
       kelebihan,
+      kelebihan_en,
       kekurangan,
+      kekurangan_en,
     } = req.body;
 
     if (
@@ -208,9 +220,13 @@ export const updateProduct = async (req, res) => {
 
       data: {
         nama_produk,
+        nama_produk_en,
         deskripsi,
+        deskripsi_en,
         kelebihan,
+        kelebihan_en,
         kekurangan,
+        kekurangan_en,
         gambar,
       },
 

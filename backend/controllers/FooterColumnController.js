@@ -1,13 +1,9 @@
 import prisma from "../config/prisma.js";
-import { mapFooterColumn } from "../utils/enumMapper.js";
 
-// ==========================
-// GET ALL
-// ==========================
+
 
 export const getFooterColumns = async (req, res) => {
   try {
-    console.log("🔥 Prisma GET Footer Column");
     const rows = await prisma.footer_columns.findMany({
       orderBy: {
         id: "desc",
@@ -15,6 +11,7 @@ export const getFooterColumns = async (req, res) => {
     });
 
     res.json(rows);
+
   } catch (err) {
     console.log(err);
 
@@ -24,9 +21,6 @@ export const getFooterColumns = async (req, res) => {
   }
 };
 
-// ==========================
-// GET BY ID
-// ==========================
 
 export const getFooterColumnById = async (req, res) => {
   try {
@@ -45,6 +39,7 @@ export const getFooterColumnById = async (req, res) => {
     }
 
     res.json(row);
+
   } catch (err) {
     console.log(err);
 
@@ -54,23 +49,27 @@ export const getFooterColumnById = async (req, res) => {
   }
 };
 
-// ==========================
-// CREATE
-// ==========================
 
 export const createFooterColumn = async (req, res) => {
   try {
-    const { nama, footer_column } = req.body;
-await prisma.footer_columns.create({
-  data: {
-    nama,
-    footer_column: mapFooterColumn(footer_column),
-  },
-});
+    const {
+      nama,
+      nama_en,
+      footer_column,
+    } = req.body;
+
+    await prisma.footer_columns.create({
+      data: {
+        nama,
+        nama_en,
+        footer_column,
+      },
+    });
 
     res.json({
       message: "Footer Column berhasil ditambahkan.",
     });
+
   } catch (err) {
     console.log(err);
 
@@ -80,29 +79,33 @@ await prisma.footer_columns.create({
   }
 };
 
-// ==========================
-// UPDATE
-// ==========================
 
 export const updateFooterColumn = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const { nama, footer_column } = req.body;
+    const {
+      nama,
+      nama_en,
+      footer_column,
+    } = req.body;
 
-await prisma.footer_columns.update({
-  where: {
-    id: Number(id),
-  },
-  data: {
-    nama,
-    footer_column: mapFooterColumn(footer_column),
-  },
-});
+    await prisma.footer_columns.update({
+      where: {
+        id: Number(id),
+      },
+
+      data: {
+        nama,
+        nama_en,
+        footer_column,
+      },
+    });
 
     res.json({
       message: "Footer Column berhasil diupdate.",
     });
+
   } catch (err) {
     console.log(err);
 
@@ -112,9 +115,6 @@ await prisma.footer_columns.update({
   }
 };
 
-// ==========================
-// DELETE
-// ==========================
 
 export const deleteFooterColumn = async (req, res) => {
   try {
@@ -129,6 +129,7 @@ export const deleteFooterColumn = async (req, res) => {
     res.json({
       message: "Footer Column berhasil dihapus.",
     });
+
   } catch (err) {
     console.log(err);
 

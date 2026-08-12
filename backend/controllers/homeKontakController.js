@@ -1,5 +1,6 @@
 import prisma from "../config/prisma.js";
 
+
 export const getHomeKontak = async (req, res) => {
   try {
     const rows = await prisma.home_kontak.findMany({
@@ -18,14 +19,22 @@ export const getHomeKontak = async (req, res) => {
   }
 };
 
+
 export const createHomeKontak = async (req, res) => {
   try {
-    const { nama, isi } = req.body;
+    const {
+      nama,
+      isi,
+      nama_en,
+      isi_en,
+    } = req.body;
 
     await prisma.home_kontak.create({
       data: {
         nama,
         isi,
+        nama_en,
+        isi_en,
         created_by: "Admin",
       },
     });
@@ -42,10 +51,17 @@ export const createHomeKontak = async (req, res) => {
   }
 };
 
+
 export const updateHomeKontak = async (req, res) => {
   try {
     const { id } = req.params;
-    const { nama, isi } = req.body;
+
+    const {
+      nama,
+      isi,
+      nama_en,
+      isi_en,
+    } = req.body;
 
     await prisma.home_kontak.update({
       where: {
@@ -54,6 +70,8 @@ export const updateHomeKontak = async (req, res) => {
       data: {
         nama,
         isi,
+        nama_en,
+        isi_en,
       },
     });
 
@@ -68,6 +86,7 @@ export const updateHomeKontak = async (req, res) => {
     });
   }
 };
+
 
 export const deleteHomeKontak = async (req, res) => {
   try {

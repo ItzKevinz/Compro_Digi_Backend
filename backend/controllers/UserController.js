@@ -2,9 +2,6 @@ import prisma from "../config/prisma.js";
 import fs from "fs";
 import path from "path";
 
-// ====================================
-// GET USERS
-// ====================================
 
 export const getUsers = async (req, res) => {
   try {
@@ -30,9 +27,6 @@ export const getUsers = async (req, res) => {
   }
 };
 
-// ====================================
-// CREATE USER
-// ====================================
 
 export const createUser = async (req, res) => {
   try {
@@ -68,9 +62,6 @@ export const createUser = async (req, res) => {
   }
 };
 
-// ====================================
-// UPDATE USER
-// ====================================
 
 export const updateUser = async (req, res) => {
   try {
@@ -148,9 +139,6 @@ export const updateUser = async (req, res) => {
   }
 };
 
-// ====================================
-// DELETE USER
-// ====================================
 
 export const deleteUser = async (req, res) => {
   try {

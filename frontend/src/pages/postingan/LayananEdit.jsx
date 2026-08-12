@@ -4,7 +4,9 @@ import { getLayananById, updateLayanan } from "../../services/layananService";
 
 function LayananEdit({ layananId, setCurrentPage }) {
   const [judul, setJudul] = useState("");
+  const [judulEn, setJudulEn] = useState("");
   const [deskripsi, setDeskripsi] = useState("");
+  const [deskripsiEn, setDeskripsiEn] = useState("");
   const [gambar, setGambar] = useState(null);
   const [preview, setPreview] = useState("");
   const [tipe, setTipe] = useState("");
@@ -16,6 +18,8 @@ function LayananEdit({ layananId, setCurrentPage }) {
       setJudul(data.judul);
       setDeskripsi(data.deskripsi);
       setTipe(data.tipe);
+      setJudulEn(data.judul_en);
+      setDeskripsiEn(data.deskripsi_en);
 
       setPreview(`http://localhost:5000/uploads/layanan/${data.gambar}`);
     } catch (err) {
@@ -34,10 +38,12 @@ function LayananEdit({ layananId, setCurrentPage }) {
       const formData = new FormData();
 
       formData.append("judul", judul);
+      formData.append("judul_en", judulEn);
 
       formData.append("slug", judul.toLowerCase().trim().replace(/\s+/g, "-"));
 
       formData.append("deskripsi", deskripsi);
+      formData.append("deskripsi_en", deskripsiEn);
 
       formData.append("tipe", tipe);
 
@@ -80,12 +86,32 @@ function LayananEdit({ layananId, setCurrentPage }) {
           </div>
 
           <div className="form-group">
+            <label>Judul Layanan (English)</label>
+
+            <input
+              type="text"
+              value={judulEn}
+              onChange={(e) => setJudulEn(e.target.value)}
+            />
+          </div>
+
+          <div className="form-group">
             <label>Deskripsi Layanan</label>
 
             <textarea
               rows="8"
               value={deskripsi}
               onChange={(e) => setDeskripsi(e.target.value)}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Deskripsi Layanan (English)</label>
+
+            <textarea
+              rows="8"
+              value={deskripsiEn}
+              onChange={(e) => setDeskripsiEn(e.target.value)}
             />
           </div>
 

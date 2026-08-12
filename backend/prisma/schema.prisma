@@ -38,18 +38,21 @@ model contact_messages {
 }
 
 model faq {
-  id         Int      @id @default(autoincrement())
-  pertanyaan String   @db.Text
-  jawaban    String   @db.Text
-  created_by String?  @default("Admin Digi") @db.VarChar(100)
-  created_at DateTime @default(now()) @db.Timestamp(0)
-  updated_at DateTime @default(now()) @db.Timestamp(0)
+  id            Int      @id @default(autoincrement())
+  pertanyaan    String   @db.Text
+  jawaban       String   @db.Text
+  created_by    String?  @default("Admin Digi") @db.VarChar(100)
+  created_at    DateTime @default(now()) @db.Timestamp(0)
+  updated_at    DateTime @default(now()) @db.Timestamp(0)
+  pertanyaan_en String?  @db.Text
+  jawaban_en    String?  @db.Text
 }
 
 model footer {
   id         Int      @id @default(autoincrement())
   nama       String   @db.VarChar(255)
   isi        String   @db.Text
+  isi_en     String?  @db.Text
   gambar     String?  @db.VarChar(255)
   created_by String?  @default("Admin") @db.VarChar(100)
   created_at DateTime @default(now()) @db.Timestamp(0)
@@ -57,11 +60,12 @@ model footer {
 }
 
 model footer_columns {
-  id            Int                           @id @default(autoincrement())
-  nama          String                        @db.VarChar(100)
-  footer_column footer_columns_footer_column?
-  created_at    DateTime                      @default(now()) @db.Timestamp(0)
-  updated_at    DateTime                      @default(now()) @db.Timestamp(0)
+  id            Int      @id @default(autoincrement())
+  nama          String   @db.VarChar(100)
+  nama_en       String?  @db.VarChar(100)
+  footer_column String?  @db.VarChar(255)
+  created_at    DateTime @default(now()) @db.Timestamp(0)
+  updated_at    DateTime @default(now()) @db.Timestamp(0)
 }
 
 model halaman {
@@ -84,6 +88,8 @@ model home_kontak {
   id         Int      @id @default(autoincrement())
   nama       String   @db.VarChar(100)
   isi        String   @db.Text
+  nama_en    String?  @db.VarChar(100)
+  isi_en     String?  @db.Text
   created_by String?  @default("Admin") @db.VarChar(100)
   created_at DateTime @default(now()) @db.Timestamp(0)
   updated_at DateTime @default(now()) @db.Timestamp(0)
@@ -119,9 +125,13 @@ model kegiatan {
 
 model layanan {
   id             Int              @id @default(autoincrement())
-  judul          String           @db.VarChar(255)
-  slug           String           @unique(map: "slug") @db.VarChar(255)
-  deskripsi      String           @db.LongText
+judul       String   @db.VarChar(255)
+judul_en    String?  @db.VarChar(255)
+
+slug        String   @unique(map: "slug") @db.VarChar(255)
+
+deskripsi   String   @db.LongText
+deskripsi_en String? @db.LongText
   gambar         String?          @db.VarChar(255)
   tipe           layanan_tipe
   created_at     DateTime         @default(now()) @db.Timestamp(0)
@@ -138,12 +148,7 @@ model menus {
   created_by Int?
   created_at DateTime      @default(now()) @db.Timestamp(0)
   updated_at DateTime      @default(now()) @db.Timestamp(0)
-
   submenus   submenus[]
-
-  user users? @relation(fields: [created_by], references: [id])
-
-  @@index([created_by])
 }
 
 model page_templates {
@@ -161,7 +166,6 @@ model page_templates {
   halaman     halaman[]
 }
 
-/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
 model page_templates_backup {
   id          Int                            @default(0)
   code        String                         @db.VarChar(100)
@@ -184,12 +188,17 @@ model postingan {
   tipe           postingan_tipe?   @default(List)
   diposting_oleh String?           @db.VarChar(100)
   judul          String            @db.VarChar(255)
+  judul_en          String?           @db.VarChar(255)
   slug           String            @unique(map: "slug") @db.VarChar(255)
   konten         String?           @db.LongText
+  konten_en         String?           @db.LongText
   konten_pendek  String?           @db.Text
+  konten_pendek_en  String?           @db.Text
   gambar         String?           @db.VarChar(255)
   judul_seo      String?           @db.VarChar(255)
+  judul_seo_en      String?           @db.VarChar(255)
   deskripsi_seo  String?           @db.Text
+  deskripsi_seo_en  String?           @db.Text
   status         postingan_status? @default(Pending)
   created_at     DateTime          @default(now()) @db.Timestamp(0)
   updated_at     DateTime          @default(now()) @db.Timestamp(0)
@@ -209,9 +218,13 @@ model postingan_menu {
 model products {
   id          Int      @id @default(autoincrement())
   nama_produk String   @db.VarChar(255)
+  nama_produk_en    String?  @db.VarChar(255)
   deskripsi   String   @db.Text
+   deskripsi_en      String?  @db.Text
   kelebihan   String   @db.Text
+  kelebihan_en      String?  @db.Text
   kekurangan  String?  @db.Text
+   kekurangan_en     String?  @db.Text
   gambar      String   @db.VarChar(255)
   created_by  String?  @default("Admin Digi") @db.VarChar(100)
   created_at  DateTime @default(now()) @db.Timestamp(0)
@@ -221,8 +234,10 @@ model products {
 model produk_layanan {
   id                   Int                    @id @default(autoincrement())
   nama_produk          String                 @db.VarChar(255)
+  nama_produk_en String? @db.VarChar(255)
   slug                 String?                @db.VarChar(255)
   deskripsi            String?                @db.LongText
+  deskripsi_en   String? @db.LongText
   layanan_id           Int
   dibuat_oleh          String?                @db.VarChar(100)
   created_at           DateTime               @default(now()) @db.Timestamp(0)
@@ -247,6 +262,7 @@ model produk_layanan_tools {
   id                    Int                     @id @default(autoincrement())
   produk_layanan_id     Int
   nama_tools            String                  @db.VarChar(255)
+nama_tools_en String? @db.VarChar(255)
   lokasi                String                  @db.VarChar(255)
   created_at            DateTime                @default(now()) @db.Timestamp(0)
   updated_at            DateTime                @default(now()) @db.Timestamp(0)
@@ -317,10 +333,7 @@ model users {
   phone        String?        @db.VarChar(20)
   photo        String?        @db.VarChar(255)
   role         users_role?    @default(admin)
-
   social_media social_media[]
-
-  menus menus[]
 }
 
 model visitors {

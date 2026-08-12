@@ -3,9 +3,6 @@ import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
-// ====================================
-// CREATE VISITOR
-// ====================================
 
 router.post("/api/visitor", async (req, res) => {
 

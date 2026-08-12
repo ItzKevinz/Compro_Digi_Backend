@@ -3,9 +3,6 @@ import fs from "fs";
 import path from "path";
 import { logActivity } from "../utils/activityHelper.js";
 
-// ===========================
-// GET SETTINGS
-// ===========================
 
 export const getSettings = async (req, res) => {
   try {
@@ -23,9 +20,6 @@ export const getSettings = async (req, res) => {
   }
 };
 
-// ===========================
-// CREATE SETTING
-// ===========================
 
 export const createSetting = async (req, res) => {
   try {
@@ -64,9 +58,6 @@ export const createSetting = async (req, res) => {
   }
 };
 
-// ===========================
-// GET SIDEBAR LOGO
-// ===========================
 
 export const getSidebarLogo = async (req, res) => {
   try {
@@ -95,9 +86,6 @@ export const getSidebarLogo = async (req, res) => {
   }
 };
 
-// ===========================
-// UPDATE SETTING
-// ===========================
 
 export const updateSetting = async (req, res) => {
   try {
@@ -161,9 +149,6 @@ export const updateSetting = async (req, res) => {
   }
 };
 
-// ===========================
-// DELETE SETTING
-// ===========================
 
 export const deleteSetting = async (req, res) => {
   try {

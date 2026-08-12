@@ -82,7 +82,6 @@ await prisma.$transaction(
 Automatic transactions for nested operations:
 
 ```typescript
-// This is automatically a transaction
 const user = await prisma.user.create({
   data: {
     email: 'alice@prisma.io',
@@ -136,7 +135,6 @@ await prisma.$transaction(async (tx) => {
 ### Keep transactions short
 
 ```typescript
-// Good - only DB operations in transaction
 const data = prepareData() // Outside transaction
 await prisma.$transaction(async (tx) => {
   await tx.user.create({ data })
@@ -161,12 +159,10 @@ try {
 ### Use appropriate isolation
 
 ```typescript
-// Default is fine for most cases
 await prisma.$transaction(async (tx) => {
   // operations
 })
 
-// Use Serializable for strict consistency
 await prisma.$transaction(
   async (tx) => { /* operations */ },
   { isolationLevel: 'Serializable' }

@@ -1,8 +1,5 @@
 import prisma from "../config/prisma.js";
 
-// ====================================
-// GET HOME PRODUK
-// ====================================
 
 export const getHomeProduk = async (req, res) => {
 
@@ -28,9 +25,6 @@ export const getHomeProduk = async (req, res) => {
 
 };
 
-// ====================================
-// UPDATE HOME PRODUK
-// ====================================
 
 export const updateHomeProduk = async (req, res) => {
 

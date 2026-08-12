@@ -6,9 +6,6 @@ const router = express.Router();
 router.get("/api/dashboard", async (req, res) => {
   try {
 
-    // ====================================
-    // TOTAL CARD
-    // ====================================
 
     const totalProduk = await prisma.products.count();
 
@@ -16,9 +13,6 @@ router.get("/api/dashboard", async (req, res) => {
 
     const totalMitra = await prisma.home_mitra.count();
 
-    // ====================================
-    // VISITOR HARI INI
-    // ====================================
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -39,63 +33,64 @@ router.get("/api/dashboard", async (req, res) => {
 
     const visitorHariIni = loginToday.length;
 
-    // ====================================
-    // WEEKLY VISITOR
-    // ====================================
+const now = new Date();
 
-    const startWeek = new Date();
-    startWeek.setDate(startWeek.getDate() - 6);
-    startWeek.setHours(0, 0, 0, 0);
+const startWeek = new Date(now);
+const day = startWeek.getDay();
 
-    const weeklyData = await prisma.aktivitas.findMany({
-      where: {
-        action: "Login",
-        created_at: {
-          gte: startWeek,
-        },
-      },
-      select: {
-        created_at: true,
-        user_id: true,
-      },
-    });
+const diff = day === 0 ? 6 : day - 1;
 
-    const minggu = [
-      "Minggu",
-      "Senin",
-      "Selasa",
-      "Rabu",
-      "Kamis",
-      "Jumat",
-      "Sabtu",
-    ];
+startWeek.setDate(startWeek.getDate() - diff);
+startWeek.setHours(0, 0, 0, 0);
 
-    const weeklyMap = {};
+const endWeek = new Date(startWeek);
+endWeek.setDate(endWeek.getDate() + 7);
 
-    weeklyData.forEach((item) => {
+const weeklyData = await prisma.aktivitas.findMany({
+  where: {
+    action: "Login",
+    created_at: {
+      gte: startWeek,
+      lt: endWeek,
+    },
+  },
+  select: {
+    created_at: true,
+    user_id: true,
+  },
+});
 
-      const day = new Date(item.created_at).getDay();
+const minggu = [
+  "Senin",
+  "Selasa",
+  "Rabu",
+  "Kamis",
+  "Jumat",
+  "Sabtu",
+  "Minggu",
+];
 
-      if (!weeklyMap[day]) {
+const weeklyMap = {};
 
-        weeklyMap[day] = new Set();
+weeklyData.forEach((item) => {
+  const date = new Date(item.created_at);
 
-      }
+  // Senin = 0, Selasa = 1, ... Minggu = 6
+  const dayIndex = (date.getDay() + 6) % 7;
 
-      weeklyMap[day].add(item.user_id);
+  if (!weeklyMap[dayIndex]) {
+    weeklyMap[dayIndex] = new Set();
+  }
 
-    });
+  weeklyMap[dayIndex].add(item.user_id);
+});
 
-    const weeklyVisitor = minggu.map((hari, index) => ({
-      hari,
-      total: weeklyMap[index]
-        ? weeklyMap[index].size
-        : 0,
-    }));
-
-    // ====================================
-    // POPULAR PAGES
-    // ====================================
+const weeklyVisitor = minggu.map((hari, index) => ({
+  hari,
+  total: weeklyMap[index]
+    ? weeklyMap[index].size
+    : 0,
+}));
 
     const pageRows = await prisma.aktivitas.groupBy({
       by: ["module"],
@@ -125,9 +120,6 @@ router.get("/api/dashboard", async (req, res) => {
       ),
     }));
 
-    // ====================================
-    // POPULAR PLATFORM
-    // ====================================
 
     const platformRows = await prisma.aktivitas.groupBy({
       by: ["platform"],
@@ -160,9 +152,6 @@ router.get("/api/dashboard", async (req, res) => {
       ),
     }));
 
-    // ====================================
-    // RESPONSE
-    // ====================================
 
     res.json({
 

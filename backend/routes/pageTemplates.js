@@ -3,9 +3,6 @@ import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
-// ====================================
-// GET ALL PAGE TEMPLATES
-// ====================================
 
 router.get("/", async (req, res) => {
 

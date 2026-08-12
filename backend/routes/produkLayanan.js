@@ -7,9 +7,6 @@ import { logActivity } from "../utils/activityHelper.js";
 
 const router = express.Router();
 
-// ====================================
-// MULTER
-// ====================================
 
 const storage = multer.diskStorage({
 
@@ -35,9 +32,6 @@ const upload = multer({
   storage,
 });
 
-// ====================================
-// GET ALL PRODUK LAYANAN
-// ====================================
 
 router.get("/", async (req, res) => {
 
@@ -94,9 +88,6 @@ router.get("/", async (req, res) => {
 
 });
 
-// ====================================
-// GET PRODUK LAYANAN BY ID
-// ====================================
 
 router.get("/:id", async (req, res) => {
 
@@ -163,23 +154,14 @@ router.get("/:id", async (req, res) => {
       nama_layanan:
         produk.layanan?.judul || null,
 
-      tools:
-        produk.produk_layanan_tools.map(
-          (tool) => ({
-
-            id: tool.id,
-
-            nama_tools:
-              tool.nama_tools,
-
-            lokasi:
-              tool.lokasi,
-
-            gambar:
-              tool.produk_layanan_gambar,
-
-          })
-        ),
+tools:
+  produk.produk_layanan_tools.map((tool) => ({
+    id: tool.id,
+    nama_tools: tool.nama_tools,
+    nama_tools_en: tool.nama_tools_en,
+    lokasi: tool.lokasi,
+    gambar: tool.produk_layanan_gambar,
+  })),
 
     };
 
@@ -198,9 +180,6 @@ router.get("/:id", async (req, res) => {
 
 });
 
-// ====================================
-// CREATE PRODUK LAYANAN
-// ====================================
 
 router.post(
   "/",
@@ -211,8 +190,10 @@ router.post(
 
       const {
         nama_produk,
+        nama_produk_en,
         slug,
         deskripsi,
+        deskripsi_en,
         layanan_id,
         dibuat_oleh,
         userId,
@@ -230,8 +211,10 @@ router.post(
           data: {
 
             nama_produk,
+            nama_produk_en,
             slug,
             deskripsi,
+            deskripsi_en,
             layanan_id: Number(layanan_id),
             dibuat_oleh,
 
@@ -251,6 +234,9 @@ router.post(
 
                     nama_tools:
                       tool.nama,
+
+                      nama_tools_en:
+                      tool.nama_en,
 
                     lokasi:
                       tool.lokasi,
@@ -319,9 +305,6 @@ router.post(
   }
 );
 
-// ====================================
-// UPDATE PRODUK LAYANAN
-// ====================================
 
 router.put(
   "/:id",
@@ -334,8 +317,10 @@ router.put(
 
       const {
         nama_produk,
+        nama_produk_en,
         slug,
         deskripsi,
+        deskripsi_en,
         layanan_id,
         userId,
         namaUser,
@@ -346,9 +331,6 @@ router.put(
 
       const files = req.files || [];
 
-      // ====================================
-      // CEK DATA LAMA
-      // ====================================
 
       const old =
         await prisma.produk_layanan.findUnique({
@@ -392,9 +374,6 @@ router.put(
 
       }
 
-      // ====================================
-      // HAPUS FILE GAMBAR LAMA
-      // ====================================
 
       for (
         const tool
@@ -421,9 +400,6 @@ router.put(
 
       }
 
-      // ====================================
-      // UPDATE DATABASE
-      // ====================================
 
       await prisma.$transaction(
         async (tx) => {
@@ -437,8 +413,10 @@ router.put(
             data: {
 
               nama_produk,
+              nama_produk_en,
               slug,
               deskripsi,
+              deskripsi_en,
               layanan_id:
                 Number(layanan_id),
 
@@ -460,6 +438,9 @@ router.put(
 
                       nama_tools:
                         tool.nama,
+
+                        nama_tools_en:
+                        tool.nama_en,
 
                       lokasi:
                         tool.lokasi,
@@ -528,9 +509,6 @@ router.put(
   }
 );
 
-// ====================================
-// DELETE PRODUK LAYANAN
-// ====================================
 
 router.delete("/:id", async (req, res) => {
 
@@ -543,9 +521,6 @@ router.delete("/:id", async (req, res) => {
       namaUser,
     } = req.body;
 
-    // ====================================
-    // CARI PRODUK + GAMBAR
-    // ====================================
 
     const produk =
       await prisma.produk_layanan.findUnique({
@@ -589,9 +564,6 @@ router.delete("/:id", async (req, res) => {
 
     }
 
-    // ====================================
-    // HAPUS FILE GAMBAR
-    // ====================================
 
     for (
       const tool
@@ -618,13 +590,6 @@ router.delete("/:id", async (req, res) => {
 
     }
 
-    // ====================================
-    // HAPUS DATABASE
-    // Cascade:
-    // produk_layanan
-    // -> tools
-    // -> gambar
-    // ====================================
 
     await prisma.produk_layanan.delete({
 
@@ -634,9 +599,6 @@ router.delete("/:id", async (req, res) => {
 
     });
 
-    // ====================================
-    // ACTIVITY LOG
-    // ====================================
 
     await logActivity({
 

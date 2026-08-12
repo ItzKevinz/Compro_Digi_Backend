@@ -13,12 +13,16 @@ function ProductEdit({
 
   const [form, setForm] = useState({
     nama_produk: "",
+    nama_produk_en: "",
 
     deskripsi: "",
+    deskripsi_en: "",
 
     kelebihan: "",
+    kelebihan_en: "",
 
     kekurangan: "",
+    kekurangan_en: "",
   });
 
   useEffect(() => {
@@ -34,13 +38,17 @@ function ProductEdit({
       );
 
       setForm({
-        nama_produk: res.data.nama_produk,
+        nama_produk: res.data.nama_produk || "",
+        nama_produk_en: res.data.nama_produk_en || "",
 
-        deskripsi: res.data.deskripsi,
+        deskripsi: res.data.deskripsi || "",
+        deskripsi_en: res.data.deskripsi_en || "",
 
-        kelebihan: res.data.kelebihan,
+        kelebihan: res.data.kelebihan || "",
+        kelebihan_en: res.data.kelebihan_en || "",
 
         kekurangan: res.data.kekurangan || "",
+        kekurangan_en: res.data.kekurangan_en || "",
       });
 
       setPreview(`http://localhost:5000/uploads/products/${res.data.gambar}`);
@@ -57,23 +65,23 @@ function ProductEdit({
     });
   };
 
-const handleSubmit = async () => {
-  try {
+  const handleSubmit = async () => {
+    try {
+      const data = new FormData();
 
-    const data = new FormData();
+      const user = JSON.parse(localStorage.getItem("user"));
 
+      data.append("userId", user.id);
+      data.append("namaUser", user.nama);
 
-    const user = JSON.parse(localStorage.getItem("user"));
-
-
-    data.append("userId", user.id);
-    data.append("namaUser", user.nama);
-
-
-    data.append("nama_produk", form.nama_produk);
-    data.append("deskripsi", form.deskripsi);
-    data.append("kelebihan", form.kelebihan);
-    data.append("kekurangan", form.kekurangan);
+      data.append("nama_produk", form.nama_produk);
+      data.append("nama_produk_en", form.nama_produk_en);
+      data.append("deskripsi", form.deskripsi);
+      data.append("deskripsi_en", form.deskripsi_en);
+      data.append("kelebihan", form.kelebihan);
+      data.append("kelebihan_en", form.kelebihan_en);
+      data.append("kekurangan", form.kekurangan);
+      data.append("kekurangan_en", form.kekurangan_en);
 
       if (gambar) {
         data.append("gambar", gambar);
@@ -94,17 +102,15 @@ const handleSubmit = async () => {
       alert("Produk berhasil diperbarui!");
 
       setCurrentPage("productsSetting");
-    }catch (err) {
+    } catch (err) {
+      console.log(err);
 
-    console.log(err);
+      console.log(err.response);
 
-    console.log(err.response);
+      console.log(err.response?.data);
 
-    console.log(err.response?.data);
-
-    alert("Gagal memperbarui produk");
-
-}
+      alert("Gagal memperbarui produk");
+    }
   };
 
   return (
@@ -130,12 +136,34 @@ const handleSubmit = async () => {
           </div>
 
           <div className="form-group">
+            <label>Nama Produk (English)</label>
+
+            <input
+              type="text"
+              name="nama_produk_en"
+              value={form.nama_produk_en}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="form-group">
             <label>Deskripsi Produk</label>
 
             <textarea
               rows="5"
               name="deskripsi"
               value={form.deskripsi}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Deskripsi Produk (English)</label>
+
+            <textarea
+              rows="5"
+              name="deskripsi_en"
+              value={form.deskripsi_en}
               onChange={handleChange}
             />
           </div>
@@ -152,12 +180,34 @@ const handleSubmit = async () => {
           </div>
 
           <div className="form-group">
+            <label>Kelebihan Produk (English)</label>
+
+            <textarea
+              rows="5"
+              name="kelebihan_en"
+              value={form.kelebihan_en}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="form-group">
             <label>Kekurangan Produk</label>
 
             <textarea
               rows="5"
               name="kekurangan"
               value={form.kekurangan}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Kekurangan Produk (English)</label>
+
+            <textarea
+              rows="5"
+              name="kekurangan_en"
+              value={form.kekurangan_en}
               onChange={handleChange}
             />
           </div>
@@ -183,14 +233,10 @@ const handleSubmit = async () => {
             )}
           </div>
 
-<button
-    type="button"
-    className="btn-save"
-    onClick={handleSubmit}
->
-    Simpan
-</button>
-        </div>  
+          <button type="button" className="btn-save" onClick={handleSubmit}>
+            Simpan
+          </button>
+        </div>
       </div>
     </div>
   );

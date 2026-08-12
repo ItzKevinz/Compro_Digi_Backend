@@ -1,8 +1,5 @@
 import prisma from "../config/prisma.js";
 
-// ====================================
-// GET ALL
-// ====================================
 
 export const getKontakMasuk = async (req, res) => {
   try {
@@ -26,9 +23,6 @@ export const getKontakMasuk = async (req, res) => {
   }
 };
 
-// ====================================
-// GET BY ID
-// ====================================
 
 export const getKontakMasukById = async (req, res) => {
   try {
@@ -58,9 +52,6 @@ export const getKontakMasukById = async (req, res) => {
   }
 };
 
-// ====================================
-// DELETE
-// ====================================
 
 export const deleteKontakMasuk = async (req, res) => {
   try {

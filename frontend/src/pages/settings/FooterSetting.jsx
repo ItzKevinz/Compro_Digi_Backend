@@ -15,12 +15,14 @@ function FooterSetting() {
   const [formData, setFormData] = useState({
     nama: "",
     isi: "",
+    isi_en: "",
     gambar: null,
   });
 
   const [editData, setEditData] = useState({
     nama: "",
     isi: "",
+    isi_en: "",
     gambar: null,
   });
 
@@ -44,6 +46,7 @@ function FooterSetting() {
 
       form.append("nama", formData.nama);
       form.append("isi", formData.isi);
+      form.append("isi_en", formData.isi_en);
 
       if (formData.gambar) {
         form.append("gambar", formData.gambar);
@@ -60,6 +63,7 @@ function FooterSetting() {
       setFormData({
         nama: "",
         isi: "",
+        isi_en: "",
         gambar: null,
       });
 
@@ -77,6 +81,7 @@ function FooterSetting() {
 
       form.append("nama", editData.nama);
       form.append("isi", editData.isi);
+      form.append("isi_en", editData.isi_en);
 
       if (editData.gambar) {
         form.append("gambar", editData.gambar);
@@ -184,6 +189,7 @@ function FooterSetting() {
                                 setEditData({
                                   nama: item.nama,
                                   isi: item.isi,
+                                  isi_en: item.isi_en || "",
                                   gambar: null,
                                 });
 
@@ -273,6 +279,22 @@ function FooterSetting() {
               </div>
 
               <div className="form-group">
+                <label>Isi Pengaturan (English)</label>
+
+                <textarea
+                  rows="5"
+                  placeholder="Masukkan Isi Pengaturan dalam Bahasa Inggris"
+                  value={formData.isi_en}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      isi_en: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="form-group">
                 <label>
                   Upload Gambar
                   <span
@@ -310,6 +332,7 @@ function FooterSetting() {
                     setFormData({
                       nama: "",
                       isi: "",
+                      isi_en: "",
                       gambar: null,
                     });
                   }}
@@ -361,6 +384,22 @@ function FooterSetting() {
                     setEditData({
                       ...editData,
                       isi: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Isi Pengaturan (English)</label>
+
+                <textarea
+                  rows="5"
+                  placeholder="Masukkan Isi Pengaturan dalam Bahasa Inggris"
+                  value={editData.isi_en}
+                  onChange={(e) =>
+                    setEditData({
+                      ...editData,
+                      isi_en: e.target.value,
                     })
                   }
                 />

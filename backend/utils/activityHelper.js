@@ -1,8 +1,5 @@
 import prisma from "../config/prisma.js";
 
-// ====================================
-// GET PLATFORM
-// ====================================
 
 export const getPlatform = (userAgent = "") => {
 
@@ -39,9 +36,6 @@ export const getPlatform = (userAgent = "") => {
   return "Lainnya";
 };
 
-// ====================================
-// LOG ACTIVITY
-// ====================================
 
 export const logActivity = async ({
   userId,
@@ -54,9 +48,6 @@ export const logActivity = async ({
 
   try {
 
-    // ====================================
-    // SIMPAN ACTIVITY BARU
-    // ====================================
 
     await prisma.aktivitas.create({
       data: {
@@ -69,16 +60,9 @@ export const logActivity = async ({
       },
     });
 
-    // ====================================
-    // CEK JUMLAH ACTIVITY
-    // ====================================
 
     const totalActivity = await prisma.aktivitas.count();
 
-    // ====================================
-    // HAPUS ACTIVITY LAMA
-    // JIKA LEBIH DARI 100 DATA
-    // ====================================
 
     if (totalActivity > 100) {
 

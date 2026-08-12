@@ -20,9 +20,21 @@ function HomeTentangDigiSetting() {
           </div>
 
           <div className="form-group">
+            <label>Nama Perusahaan (English)</label>
+
+            <input type="text" placeholder="Enter Company Name" />
+          </div>
+
+          <div className="form-group">
             <label>Deskripsi Perusahaan</label>
 
             <textarea rows="6" placeholder="Masukkan Deskripsi Perusahaan" />
+          </div>
+
+          <div className="form-group">
+            <label>Deskripsi Perusahaan (English)</label>
+
+            <textarea rows="6" placeholder="Enter Company Description" />
           </div>
 
           <button className="btn-save">Simpan</button>

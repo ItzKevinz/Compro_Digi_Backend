@@ -502,9 +502,6 @@ function HomeMitraSetting() {
         </div>
       )}
 
-      {/* ============================
-    DETAIL MODAL
-============================ */}
 
       {mode === "detail" && selectedMitra && (
         <div className="mitra-page">
@@ -572,9 +569,6 @@ function HomeMitraSetting() {
         </div>
       )}
 
-      {/* ============================
-    DELETE MODAL
-============================ */}
 
      {showDelete && (
   <div

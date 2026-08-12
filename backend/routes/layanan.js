@@ -6,9 +6,6 @@ import { logActivity } from "../utils/activityHelper.js";
 
 const router = express.Router();
 
-// ====================================
-// MULTER
-// ====================================
 
 const storage = multer.diskStorage({
 
@@ -31,9 +28,6 @@ const upload = multer({
   storage,
 });
 
-// ====================================
-// GET ALL LAYANAN
-// ====================================
 
 router.get("/", async (req, res) => {
 
@@ -74,9 +68,6 @@ if (tipe) {
 
 });
 
-// ====================================
-// GET LAYANAN BY ID
-// ====================================
 
 router.get("/:id", async (req, res) => {
 
@@ -112,9 +103,6 @@ router.get("/:id", async (req, res) => {
 
 });
 
-// ====================================
-// CREATE LAYANAN
-// ====================================
 
 router.post(
   "/",
@@ -127,8 +115,10 @@ router.post(
         userId,
         namaUser,
         judul,
+        judul_en,
         slug,
         deskripsi,
+        deskripsi_en,
         tipe,
         dibuat_oleh,
       } = req.body;
@@ -137,9 +127,6 @@ router.post(
         ? req.file.filename
         : "";
 
-      // ====================================
-      // KONVERSI TIPE UNTUK PRISMA ENUM
-      // ====================================
 
       const tipePrisma =
         tipe === "Layanan Produk"
@@ -151,8 +138,10 @@ router.post(
         data: {
 
           judul,
+          judul_en,
           slug,
           deskripsi,
+          deskripsi_en,
           gambar,
           tipe: tipePrisma,
           dibuat_oleh,
@@ -197,9 +186,6 @@ router.post(
   }
 );
 
-// ====================================
-// UPDATE LAYANAN
-// ====================================
 
 router.put(
   "/:id",
@@ -214,8 +200,10 @@ router.put(
         userId,
         namaUser,
         judul,
+        judul_en,
         slug,
         deskripsi,
+        deskripsi_en,
         tipe,
       } = req.body;
 
@@ -256,8 +244,10 @@ router.put(
         data: {
 
           judul,
+          judul_en,
           slug,
           deskripsi,
+          deskripsi_en,
           gambar,
           tipe,
 
@@ -301,9 +291,6 @@ router.put(
   }
 );
 
-// ====================================
-// DELETE LAYANAN
-// ====================================
 
 router.delete("/:id", async (req, res) => {
 

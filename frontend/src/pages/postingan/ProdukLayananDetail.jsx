@@ -21,7 +21,6 @@ function ProdukLayananDetail({ id, setCurrentPage }) {
 
   if (!detail) return <h3>Loading...</h3>;
 
-
   return (
     <div className="footer-create-page">
       <div className="page-title">
@@ -34,9 +33,6 @@ function ProdukLayananDetail({ id, setCurrentPage }) {
         </div>
 
         <div className="create-body">
-          {/* =========================
-            DETAIL PRODUK
-        ========================== */}
 
           <div className="detail-section">
             <div className="detail-row">
@@ -48,12 +44,30 @@ function ProdukLayananDetail({ id, setCurrentPage }) {
             </div>
 
             <div className="detail-row">
+              <div className="detail-label">Nama Produk Layanan (English)</div>
+
+              <div className="detail-separator">:</div>
+
+              <div className="detail-value">{detail.nama_produk_en}</div>
+            </div>
+
+            <div className="detail-row">
               <div className="detail-label">Deskripsi Produk</div>
 
               <div className="detail-separator">:</div>
 
               <div className="detail-value">{detail.deskripsi}</div>
             </div>
+
+            <div className="detail-row">
+  <div className="detail-label">Nama Produk Layanan (English)</div>
+
+  <div className="detail-separator">:</div>
+
+  <div className="detail-value">
+    {detail.nama_produk_en}
+  </div>
+</div>
 
             <div className="detail-row">
               <div className="detail-label">Layanan</div>
@@ -75,6 +89,16 @@ function ProdukLayananDetail({ id, setCurrentPage }) {
 
                 <div className="detail-value">{tool.nama_tools}</div>
               </div>
+
+              <div className="detail-row">
+  <div className="detail-label">Nama Tools / Kegiatan (English)</div>
+
+  <div className="detail-separator">:</div>
+
+  <div className="detail-value">
+    {tool.nama_tools_en}
+  </div>
+</div>
 
               <div className="detail-row">
                 <div className="detail-label">Lokasi</div>
@@ -126,35 +150,22 @@ function ProdukLayananDetail({ id, setCurrentPage }) {
       </div>
 
       {previewImage && (
+        <div className="image-modal" onClick={() => setPreviewImage(null)}>
+          <div
+            className="image-modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="close-preview"
+              onClick={() => setPreviewImage(null)}
+            >
+              ✕
+            </button>
 
-<div
-    className="image-modal"
-    onClick={() => setPreviewImage(null)}
->
-
-    <div
-        className="image-modal-content"
-        onClick={(e)=>e.stopPropagation()}
-    >
-
-        <button
-            className="close-preview"
-            onClick={()=>setPreviewImage(null)}
-        >
-            ✕
-        </button>
-
-        <img
-            src={previewImage}
-            alt=""
-            className="preview-image"
-        />
-
-    </div>
-
-</div>
-
-)}
+            <img src={previewImage} alt="" className="preview-image" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,18 +1,10 @@
 import prisma from "../config/prisma.js";
 
-// ====================================
-// GET ALL MENUS
-// ====================================
 
 export const getMenus = async (req, res) => {
   try {
     const menus = await prisma.menus.findMany({
       include: {
-        user: {
-          select: {
-            nama: true,
-          },
-        },
         submenus: {
           orderBy: {
             id: "asc",
@@ -24,19 +16,11 @@ export const getMenus = async (req, res) => {
       },
     });
 
-const result = menus.map((menu) => ({
-  id: menu.id,
-  nama_menu: menu.nama_menu,
-  url: menu.url,
-  status: menu.status,
-  created_by: menu.created_by,
-  created_at: menu.created_at,
-  updated_at: menu.updated_at,
-
-  dibuat_oleh: menu.user?.nama || null,
-
-  submenu: menu.submenus,
-}));
+    const result = menus.map((menu) => ({
+      ...menu,
+      dibuat_oleh: null,
+      submenu: menu.submenus,
+    }));
 
     res.json(result);
   } catch (err) {
@@ -48,9 +32,6 @@ const result = menus.map((menu) => ({
   }
 };
 
-// ====================================
-// GET MENU BY ID
-// ====================================
 
 export const getMenuById = async (req, res) => {
   try {
@@ -59,11 +40,6 @@ export const getMenuById = async (req, res) => {
         id: Number(req.params.id),
       },
       include: {
-        user: {
-          select: {
-            nama: true,
-          },
-        },
         submenus: {
           orderBy: {
             id: "asc",
@@ -80,7 +56,7 @@ export const getMenuById = async (req, res) => {
 
     res.json({
       ...menu,
-      dibuat_oleh: menu.user?.nama || null,
+      dibuat_oleh: null,
       submenu: menu.submenus,
     });
   } catch (err) {
@@ -92,9 +68,6 @@ export const getMenuById = async (req, res) => {
   }
 };
 
-// ====================================
-// CREATE MENU
-// ====================================
 
 export const createMenu = async (req, res) => {
   try {
@@ -140,9 +113,6 @@ export const createMenu = async (req, res) => {
   }
 };
 
-// ====================================
-// DELETE MENU
-// ====================================
 
 export const deleteMenu = async (req, res) => {
   try {
@@ -176,9 +146,6 @@ export const deleteMenu = async (req, res) => {
   }
 };
 
-// ====================================
-// UPDATE MENU
-// ====================================
 
 export const updateMenu = async (req, res) => {
   try {

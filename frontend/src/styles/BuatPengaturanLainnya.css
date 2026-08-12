@@ -1,6 +1,3 @@
-/* ============================
-   PAGE
-============================ */
 
 .buat-setting-page{
     width:100%;
@@ -8,9 +5,6 @@
     box-sizing:border-box;
 }
 
-/* ============================
-   HEADER
-============================ */
 
 .buat-setting-page .page-header{
     background:#fff;
@@ -27,9 +21,6 @@
     font-weight:600;
 }
 
-/* ============================
-   CARD
-============================ */
 
 .buat-setting-page .setting-form-card{
     width:100%;
@@ -54,9 +45,6 @@
     padding:30px;
 }
 
-/* ============================
-   FORM
-============================ */
 
 .buat-setting-page .form-group{
     margin-bottom:28px;
@@ -89,9 +77,6 @@
     box-sizing:border-box;
 }
 
-/* ============================
-   PREVIEW
-============================ */
 
 .buat-setting-page .preview-image{
     margin-bottom:30px;
@@ -103,9 +88,6 @@
     border-radius:6px;
 }
 
-/* ============================
-   BUTTON
-============================ */
 
 .buat-setting-page .button-area{
     margin-top:35px;

@@ -4,9 +4,6 @@ import { logActivity } from "../utils/activityHelper.js";
 
 const router = express.Router();
 
-// ====================================
-// GET ALL HALAMAN
-// ====================================
 
 router.get("/", async (req, res) => {
   try {
@@ -71,9 +68,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-// ====================================
-// GET HALAMAN BY ID
-// ====================================
 
 router.get("/:id", async (req, res) => {
   try {
@@ -122,9 +116,6 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// ====================================
-// CREATE HALAMAN
-// ====================================
 
 router.post("/", async (req, res) => {
   try {
@@ -180,9 +171,6 @@ router.post("/", async (req, res) => {
   }
 });
 
-// ====================================
-// UPDATE HALAMAN
-// ====================================
 
 router.put("/:id", async (req, res) => {
   try {
@@ -241,9 +229,6 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// ====================================
-// UPDATE STATUS
-// ====================================
 
 router.put("/status/:id", async (req, res) => {
   try {
@@ -278,9 +263,6 @@ router.put("/status/:id", async (req, res) => {
   }
 });
 
-// ====================================
-// DELETE HALAMAN
-// ====================================
 
 router.delete("/:id", async (req, res) => {
   try {

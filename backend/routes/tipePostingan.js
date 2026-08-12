@@ -3,9 +3,6 @@ import prisma from "../config/prisma.js";
 
 const router = express.Router();
 
-// ====================================
-// GET ALL
-// ====================================
 
 router.get("/", async (req, res) => {
 
@@ -34,9 +31,6 @@ router.get("/", async (req, res) => {
 
 });
 
-// ====================================
-// GET BY ID
-// ====================================
 
 router.get("/:id", async (req, res) => {
 
@@ -75,9 +69,6 @@ router.get("/:id", async (req, res) => {
 
 });
 
-// ====================================
-// CREATE
-// ====================================
 
 router.post("/", async (req, res) => {
 
@@ -125,9 +116,6 @@ router.post("/", async (req, res) => {
 
 });
 
-// ====================================
-// UPDATE
-// ====================================
 
 router.put("/:id", async (req, res) => {
 
@@ -181,9 +169,6 @@ router.put("/:id", async (req, res) => {
 
 });
 
-// ====================================
-// DELETE
-// ====================================
 
 router.delete("/:id", async (req, res) => {
 

@@ -1,8 +1,5 @@
 import prisma from "../config/prisma.js";
 
-// ====================================
-// GET ALL SOCIAL MEDIA
-// ====================================
 
 export const getSocialMedia = async (req, res) => {
   try {
@@ -34,9 +31,6 @@ include: {
   }
 };
 
-// ====================================
-// GET SOCIAL MEDIA BY ID
-// ====================================
 
 export const getSocialMediaById = async (req, res) => {
   try {
@@ -72,9 +66,6 @@ include: {
   }
 };
 
-// ====================================
-// CREATE SOCIAL MEDIA
-// ====================================
 
 export const createSocialMedia = async (req, res) => {
   try {
@@ -115,9 +106,6 @@ export const createSocialMedia = async (req, res) => {
   }
 };
 
-// ====================================
-// UPDATE SOCIAL MEDIA
-// ====================================
 
 export const updateSocialMedia = async (req, res) => {
   try {
@@ -156,9 +144,6 @@ export const updateSocialMedia = async (req, res) => {
   }
 };
 
-// ====================================
-// DELETE SOCIAL MEDIA
-// ====================================
 
 export const deleteSocialMedia = async (req, res) => {
   try {

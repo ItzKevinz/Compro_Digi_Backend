@@ -5,61 +5,61 @@ import { createProdukLayanan } from "../../services/produkLayananService";
 
 function ProdukLayananCreate({ setCurrentPage }) {
   const [namaProduk, setNamaProduk] = useState("");
+  const [namaProdukEn, setNamaProdukEn] = useState("");
   const [deskripsi, setDeskripsi] = useState("");
+  const [deskripsiEn, setDeskripsiEn] = useState("");
   const [layanan, setLayanan] = useState("");
   const [listLayanan, setListLayanan] = useState([]);
   const [tools, setTools] = useState([]);
 
   const handleSubmit = async () => {
-  try {
-    const user = JSON.parse(localStorage.getItem("user"));
+    try {
+      const user = JSON.parse(localStorage.getItem("user"));
 
-    const formData = new FormData();
+      const formData = new FormData();
 
-    formData.append("nama_produk", namaProduk);
-    formData.append(
-      "slug",
-      namaProduk.toLowerCase().replace(/\s+/g, "-")
-    );
-    formData.append("deskripsi", deskripsi);
-    formData.append("layanan_id", layanan);
-    formData.append("dibuat_oleh", user.nama);
+      formData.append("nama_produk", namaProduk);
+      formData.append("nama_produk_en", namaProdukEn);
+      formData.append("slug", namaProduk.toLowerCase().replace(/\s+/g, "-"));
+      formData.append("deskripsi", deskripsi);
+      formData.append("deskripsi_en", deskripsiEn);
+      formData.append("layanan_id", layanan);
+      formData.append("dibuat_oleh", user.nama);
 
+      formData.append(
+        "tools",
+        JSON.stringify(
+          tools.map((item) => ({
+            nama: item.nama,
+            nama_en: item.namaEn,
+            lokasi: item.lokasi,
+          })),
+        ),
+      );
 
-    formData.append(
-      "tools",
-      JSON.stringify(
-        tools.map((item) => ({
-          nama: item.nama,
-          lokasi: item.lokasi,
-        }))
-      )
-    );
-
-
-    tools.forEach((tool, toolIndex) => {
-      tool.gambar.forEach((file) => {
-        formData.append(`gambar_${toolIndex}`, file);
+      tools.forEach((tool, toolIndex) => {
+        tool.gambar.forEach((file) => {
+          formData.append(`gambar_${toolIndex}`, file);
+        });
       });
-    });
 
-    await createProdukLayanan(formData);
+      await createProdukLayanan(formData);
 
-    alert("Produk layanan berhasil ditambahkan.");
+      alert("Produk layanan berhasil ditambahkan.");
 
-    setCurrentPage("produkLayananPage");
-
-  } catch (err) {
-    console.log(err);
-    alert("Gagal menyimpan data.");
-  }
-};
+      setCurrentPage("produkLayananPage");
+    } catch (err) {
+      console.log(err);
+      alert("Gagal menyimpan data.");
+    }
+  };
 
   const tambahTools = () => {
     setTools([
       ...tools,
       {
         nama: "",
+        namaEn: "",
         lokasi: "",
         gambar: [],
         preview: [],
@@ -121,6 +121,17 @@ function ProdukLayananCreate({ setCurrentPage }) {
           </div>
 
           <div className="form-group">
+            <label>Nama Produk Layanan (English)</label>
+
+            <input
+              type="text"
+              placeholder="Enter Product Service Name"
+              value={namaProdukEn}
+              onChange={(e) => setNamaProdukEn(e.target.value)}
+            />
+          </div>
+
+          <div className="form-group">
             <label>Deskripsi Produk</label>
 
             <textarea
@@ -128,6 +139,17 @@ function ProdukLayananCreate({ setCurrentPage }) {
               placeholder="Masukkan Deskripsi Produk"
               value={deskripsi}
               onChange={(e) => setDeskripsi(e.target.value)}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Deskripsi Produk (English)</label>
+
+            <textarea
+              rows="6"
+              placeholder="Enter Product Description"
+              value={deskripsiEn}
+              onChange={(e) => setDeskripsiEn(e.target.value)}
             />
           </div>
 
@@ -179,6 +201,17 @@ function ProdukLayananCreate({ setCurrentPage }) {
                   placeholder="Masukkan Nama Tools / Kegiatan"
                   value={item.nama}
                   onChange={(e) => ubahTools(index, "nama", e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Nama Tools / Kegiatan (English)</label>
+
+                <input
+                  type="text"
+                  placeholder="Enter Tool / Activity Name"
+                  value={item.namaEn}
+                  onChange={(e) => ubahTools(index, "namaEn", e.target.value)}
                 />
               </div>
 

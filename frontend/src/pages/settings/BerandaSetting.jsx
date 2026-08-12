@@ -7,6 +7,10 @@ function BerandaSetting() {
     slogan: "",
     deskripsi: "",
     whatsNew: "",
+
+    sloganEn: "",
+    deskripsiEn: "",
+    whatsNewEn: "",
   });
 
   const handleChange = (e) => {
@@ -45,6 +49,16 @@ function BerandaSetting() {
             onChange={handleChange}
           />
 
+          <label>Slogan Perusahaan (English)</label>
+
+          <input
+            type="text"
+            name="sloganEn"
+            placeholder="Enter Company Slogan"
+            value={form.sloganEn}
+            onChange={handleChange}
+          />
+
           <label>Deskripsi Singkat Perusahaan</label>
 
           <textarea
@@ -55,6 +69,16 @@ function BerandaSetting() {
             onChange={handleChange}
           />
 
+          <label>Deskripsi Singkat Perusahaan (English)</label>
+
+          <textarea
+            rows="6"
+            name="deskripsiEn"
+            placeholder="Enter Short Company Description"
+            value={form.deskripsiEn}
+            onChange={handleChange}
+          />
+
           <label>What's New in Digi?</label>
 
           <textarea
@@ -62,6 +86,16 @@ function BerandaSetting() {
             name="whatsNew"
             placeholder="Masukkan Berita Terbaru Perusahaan"
             value={form.whatsNew}
+            onChange={handleChange}
+          />
+
+          <label>What's New in Digi? (English)</label>
+
+          <textarea
+            rows="6"
+            name="whatsNewEn"
+            placeholder="Enter Latest Company News"
+            value={form.whatsNewEn}
             onChange={handleChange}
           />
 

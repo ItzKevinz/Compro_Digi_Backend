@@ -5,7 +5,9 @@ function Karir() {
   const [jobs, setJobs] = useState([
     {
       posisi: "",
+      posisi_en: "",
       deskripsi: "",
+      deskripsi_en: "",
     },
   ]);
 
@@ -14,7 +16,9 @@ function Karir() {
       ...jobs,
       {
         posisi: "",
+        posisi_en: "",
         deskripsi: "",
+        deskripsi_en: "",
       },
     ]);
   };
@@ -50,6 +54,23 @@ function Karir() {
               </div>
 
               <div className="form-group">
+                <label>Posisi (English)</label>
+
+                <input
+                  type="text"
+                  placeholder="Enter Position"
+                  value={job.posisi_en}
+                  onChange={(e) => {
+                    const newJobs = [...jobs];
+
+                    newJobs[index].posisi_en = e.target.value;
+
+                    setJobs(newJobs);
+                  }}
+                />
+              </div>
+
+              <div className="form-group">
                 <label>Deskripsi Posisi</label>
 
                 <textarea
@@ -60,6 +81,22 @@ function Karir() {
                     const newJobs = [...jobs];
 
                     newJobs[index].deskripsi = e.target.value;
+
+                    setJobs(newJobs);
+                  }}
+                />
+              </div>
+              <div className="form-group">
+                <label>Deskripsi Posisi (English)</label>
+
+                <textarea
+                  rows="6"
+                  placeholder="Enter Position Description"
+                  value={job.deskripsi_en}
+                  onChange={(e) => {
+                    const newJobs = [...jobs];
+
+                    newJobs[index].deskripsi_en = e.target.value;
 
                     setJobs(newJobs);
                   }}

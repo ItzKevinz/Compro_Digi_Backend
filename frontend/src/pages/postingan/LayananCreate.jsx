@@ -4,54 +4,54 @@ import { createLayanan } from "../../services/layananService";
 
 function LayananCreate({ setCurrentPage }) {
   const [judul, setJudul] = useState("");
+  const [judulEn, setJudulEn] = useState("");
   const [deskripsi, setDeskripsi] = useState("");
+  const [deskripsiEn, setDeskripsiEn] = useState("");
   const [gambar, setGambar] = useState(null);
   const [tipe, setTipe] = useState("");
   const [preview, setPreview] = useState("");
 
-const handleSubmit = async () => {
-  try {
+  const handleSubmit = async () => {
+    try {
+      const user = JSON.parse(localStorage.getItem("user"));
+      const formData = new FormData();
 
-    const user = JSON.parse(localStorage.getItem("user"));
-    const formData = new FormData();
+      formData.append("judul", judul);
+      formData.append("judul_en", judulEn);
 
-    formData.append("judul", judul);
+      formData.append(
+        "slug",
+        judul
+          .toLowerCase()
+          .trim()
+          .replace(/\s+/g, "-")
+      );
 
-    formData.append(
-      "slug",
-      judul
-        .toLowerCase()
-        .trim()
-        .replace(/\s+/g, "-")
-    );
+      formData.append("deskripsi", deskripsi);
+      formData.append("deskripsi_en", deskripsiEn);
 
-    formData.append("deskripsi", deskripsi);
-    formData.append("tipe", tipe);
-formData.append(
-  "dibuat_oleh",
-  user.nama
-);
+      formData.append("tipe", tipe);
+      formData.append("dibuat_oleh", user.nama);
 
-    if (gambar) {
-      formData.append("gambar", gambar);
+      if (gambar) {
+        formData.append("gambar", gambar);
+      }
+
+      await createLayanan(formData);
+
+      alert("Layanan berhasil disimpan.");
+
+      setCurrentPage("");
+
+      setTimeout(() => {
+        setCurrentPage("layananPage");
+      }, 10);
+    } catch (err) {
+      console.log(err);
+
+      alert("Gagal menyimpan layanan.");
     }
-
-    await createLayanan(formData);
-
-    alert("Layanan berhasil disimpan.");
-
-    setCurrentPage("");
-
-    setTimeout(() => {
-      setCurrentPage("layananPage");
-    }, 10);
-
-  } catch (err) {
-    console.log(err);
-
-    alert("Gagal menyimpan layanan.");
-  }
-};
+  };
 
   return (
     <div className="footer-create-page">
@@ -66,8 +66,6 @@ formData.append(
 
         <div className="create-body">
 
-          {}
-
           <div className="form-group">
             <label>Judul Layanan</label>
 
@@ -79,7 +77,16 @@ formData.append(
             />
           </div>
 
-          {}
+          <div className="form-group">
+            <label>Judul Layanan (English)</label>
+
+            <input
+              type="text"
+              placeholder="Enter Service Title"
+              value={judulEn}
+              onChange={(e) => setJudulEn(e.target.value)}
+            />
+          </div>
 
           <div className="form-group">
             <label>Deskripsi Layanan</label>
@@ -92,42 +99,49 @@ formData.append(
             />
           </div>
 
-          {}
+          <div className="form-group">
+            <label>Deskripsi Layanan (English)</label>
+
+            <textarea
+              rows="8"
+              placeholder="Enter Service Description"
+              value={deskripsiEn}
+              onChange={(e) => setDeskripsiEn(e.target.value)}
+            />
+          </div>
 
           <div className="form-group">
             <label>Upload Gambar</label>
 
-<input
-  type="file"
-  accept="image/*"
-  onChange={(e) => {
-    const file = e.target.files[0];
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.target.files[0];
 
-    if (file) {
-      setGambar(file);
-      setPreview(URL.createObjectURL(file));
-    }
-  }}
-/>
+                if (file) {
+                  setGambar(file);
+                  setPreview(URL.createObjectURL(file));
+                }
+              }}
+            />
 
-{preview && (
-  <div style={{ marginTop: "15px" }}>
-    <img
-      src={preview}
-      alt="Preview"
-      style={{
-        width: "120px",
-        height: "120px",
-        objectFit: "cover",
-        borderRadius: "8px",
-        border: "1px solid #ddd",
-      }}
-    />
-  </div>
-)}
+            {preview && (
+              <div style={{ marginTop: "15px" }}>
+                <img
+                  src={preview}
+                  alt="Preview"
+                  style={{
+                    width: "120px",
+                    height: "120px",
+                    objectFit: "cover",
+                    borderRadius: "8px",
+                    border: "1px solid #ddd",
+                  }}
+                />
+              </div>
+            )}
           </div>
-
-          {}
 
           <div className="form-group">
             <label>Tipe Layanan</label>
