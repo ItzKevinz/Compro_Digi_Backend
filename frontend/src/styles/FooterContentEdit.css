@@ -1,0 +1,267 @@
+/* ===================================
+   PAGE
+=================================== */
+
+.footer-content-edit-page {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+
+/* ===================================
+   TITLE
+=================================== */
+
+.footer-content-edit-page .page-title-box {
+    background: #fff;
+
+    padding: 28px;
+
+    border-radius: 8px;
+
+    margin-bottom: 25px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+
+.footer-content-edit-page .page-title-box h2 {
+    margin: 0;
+
+    color: #555;
+
+    font-size: 18px;
+
+    font-weight: 600;
+}
+
+
+/* ===================================
+   CARD
+=================================== */
+
+.footer-content-edit-page .edit-card {
+    width: 100%;
+
+    background: #fff;
+
+    border-radius: 8px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+
+
+/* ===================================
+   HEADER
+=================================== */
+
+.footer-content-edit-page .card-header {
+    padding: 22px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.footer-content-edit-page .card-header h3 {
+    margin: 0;
+
+    color: #555;
+
+    font-size: 16px;
+
+    font-weight: 600;
+}
+
+
+/* ===================================
+   BODY
+=================================== */
+
+.footer-content-edit-page .card-body {
+    padding: 28px;
+}
+
+
+/* ===================================
+   FORM
+=================================== */
+
+.footer-content-edit-page .form-group {
+    margin-bottom: 22px;
+}
+
+.footer-content-edit-page .form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #555;
+
+    font-size: 15px;
+
+    font-weight: 600;
+}
+
+
+/* ===================================
+   INPUT
+=================================== */
+
+.footer-content-edit-page .form-group input[type="text"],
+.footer-content-edit-page .form-group textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d9d9d9;
+
+    border-radius: 6px;
+
+    padding: 12px 14px;
+
+    outline: none;
+
+    font-family: "Nunito Sans", sans-serif;
+
+    font-size: 14px;
+
+    color: #555;
+
+    background: #fff;
+
+    transition: .2s;
+}
+
+.footer-content-edit-page .form-group input[type="text"] {
+    height: 44px;
+}
+
+.footer-content-edit-page .form-group textarea {
+    resize: vertical;
+
+    min-height: 120px;
+}
+
+.footer-content-edit-page .form-group input[type="text"]:focus,
+.footer-content-edit-page .form-group textarea:focus {
+    border-color: #5B9BD5;
+
+    box-shadow: 0 0 0 4px rgba(91,155,213,.15);
+}
+
+
+/* ===================================
+   FILE
+=================================== */
+
+.footer-content-edit-page .form-group input[type="file"] {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 10px;
+
+    border: 1px solid #d9d9d9;
+
+    border-radius: 6px;
+
+    background: #fff;
+}
+
+.footer-content-edit-page .form-group small {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #888;
+
+    font-size: 12px;
+}
+
+
+/* ===================================
+   CURRENT IMAGE
+=================================== */
+
+.footer-content-edit-page .current-image {
+    margin-bottom: 12px;
+}
+
+.footer-content-edit-page .current-image p {
+    margin: 0 0 8px;
+
+    color: #666;
+
+    font-size: 13px;
+}
+
+.footer-content-edit-page .current-image img {
+    width: 120px;
+
+    height: 90px;
+
+    object-fit: contain;
+
+    border: 1px solid #ddd;
+
+    border-radius: 6px;
+
+    background: #f5f7fa;
+
+    padding: 6px;
+}
+
+
+/* ===================================
+   BUTTON
+=================================== */
+
+.footer-content-edit-page .form-button {
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+.footer-content-edit-page .btn-save,
+.footer-content-edit-page .btn-back-form {
+    min-width: 145px;
+
+    height: 42px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    color: #fff;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.footer-content-edit-page .btn-save {
+    background: #3298DB;
+}
+
+.footer-content-edit-page .btn-save:hover {
+    background: #2788C7;
+}
+
+.footer-content-edit-page .btn-back-form {
+    background: #999;
+}
+
+.footer-content-edit-page .btn-back-form:hover {
+    background: #888;
+}
+
+.footer-content-edit-page button:disabled {
+    opacity: .6;
+
+    cursor: not-allowed;
+}

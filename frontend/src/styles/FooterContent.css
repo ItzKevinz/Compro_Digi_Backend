@@ -1,0 +1,207 @@
+/* ===================================
+FOOTER CONTENT PAGE
+=================================== */
+
+.footer-content-page {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* ===================================
+PAGE TITLE
+=================================== */
+
+.footer-content-page .page-title {
+    background: #fff;
+    padding: 28px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+
+.footer-content-page .page-title h2 {
+    margin: 0;
+    color: #555;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ===================================
+MAIN CARD
+=================================== */
+
+.footer-content-page .content-card {
+    width: 100%;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    padding-bottom: 22px;
+}
+
+/* ===================================
+HEADER
+=================================== */
+
+.footer-content-page .content-header {
+    padding: 22px;
+    border-bottom: 1px solid #ddd;
+}
+
+.footer-content-page .content-header h3 {
+    margin: 0;
+    color: #555;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ===================================
+TOP ACTION
+=================================== */
+
+.footer-content-page .content-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+/* ===================================
+ADD BUTTON
+=================================== */
+
+.footer-content-page .btn-add {
+    min-width: 180px;
+    height: 42px;
+
+    background: #85A8C1;
+    color: #fff;
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+
+.footer-content-page .btn-add:hover {
+    background: #7398B4;
+}
+
+.footer-content-page .btn-add:active {
+    transform: scale(.98);
+}
+
+/* ===================================
+COLUMN INFO
+=================================== */
+
+.footer-content-page .column-info {
+    padding: 22px;
+}
+
+.footer-content-page .column-info label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.footer-content-page .column-info input {
+    width: 320px;
+    height: 42px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+
+    background: #f8f8f8;
+    color: #555;
+
+    outline: none;
+}
+
+/* ===================================
+EMPTY
+=================================== */
+
+.footer-content-page .empty-content {
+    padding: 35px 22px;
+
+    text-align: center;
+
+    color: #777;
+}
+
+/* ===================================
+IMAGE
+=================================== */
+
+.footer-content-page .content-image {
+    width: 70px;
+    height: 70px;
+
+    object-fit: contain;
+
+    border-radius: 6px;
+
+    border: 1px solid #ddd;
+    background: #f5f7fa;
+}
+
+/* ===================================
+CONTENT TEXT
+=================================== */
+
+.footer-content-page .content-text {
+    max-width: 100%;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    text-align: center;
+}
+
+/* ===================================
+BACK BUTTON
+=================================== */
+
+.footer-content-page .back-area {
+    padding: 0 22px;
+    margin-top: 20px;
+}
+
+.footer-content-page .btn-back {
+    min-width: 90px;
+    height: 38px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #999;
+    color: #fff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.footer-content-page .btn-back:hover {
+    background: #888;
+}

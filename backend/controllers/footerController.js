@@ -26,6 +26,7 @@ export const createFooter = async (req, res) => {
       nama,
       isi,
       isi_en,
+      footer_column,
     } = req.body;
 
     let gambar = null;
@@ -39,6 +40,7 @@ export const createFooter = async (req, res) => {
         nama,
         isi,
         isi_en,
+        footer_column,
         gambar,
       },
     });
@@ -64,6 +66,7 @@ export const updateFooter = async (req, res) => {
       nama,
       isi,
       isi_en,
+      footer_column,
     } = req.body;
 
     if (req.file) {
@@ -75,6 +78,7 @@ export const updateFooter = async (req, res) => {
           nama,
           isi,
           isi_en,
+          footer_column,
           gambar: req.file.filename,
         },
       });
@@ -87,6 +91,8 @@ export const updateFooter = async (req, res) => {
           nama,
           isi,
           isi_en,
+          footer_column,
+          
         },
       });
     }

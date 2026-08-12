@@ -70,24 +70,16 @@ function FooterColumnEdit({
 
   return (
     <div className="footer-edit-page">
-
       <div className="page-title-box">
         <h2>Edit Footer Column</h2>
       </div>
-
       <div className="edit-card">
-
         <div className="card-header">
           <h3>Edit</h3>
         </div>
-
         <div className="card-body">
-
-
           <div className="form-group">
-
             <label>Nama Footer Column</label>
-
             <input
               type="text"
               value={nama}
@@ -95,16 +87,11 @@ function FooterColumnEdit({
                 setNama(e.target.value)
               }
             />
-
           </div>
-
-
           <div className="form-group">
-
             <label>
               Nama Footer Column (English)
             </label>
-
             <input
               type="text"
               placeholder="Enter Footer Column Name"
@@ -113,21 +100,15 @@ function FooterColumnEdit({
                 setNamaEn(e.target.value)
               }
             />
-
           </div>
-
-
           <div className="form-group">
-
             <label>Column</label>
-
             <select
               value={column}
               onChange={(e) =>
                 setColumn(e.target.value)
               }
             >
-
               <option value="">
                 Pilih Column
               </option>
@@ -140,13 +121,9 @@ function FooterColumnEdit({
                   {item.nama}
                 </option>
               ))}
-
             </select>
-
           </div>
-
           <div className="form-button">
-
             <button
               className="btn-save"
               onClick={handleUpdate}
@@ -162,9 +139,7 @@ function FooterColumnEdit({
             >
               Kembali
             </button>
-
           </div>
-
         </div>
       </div>
     </div>

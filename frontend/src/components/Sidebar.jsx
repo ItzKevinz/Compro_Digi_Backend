@@ -32,6 +32,7 @@ export default function Sidebar({
   const [sidebarPages, setSidebarPages] = useState([]);
   const [postinganMenu, setPostinganMenu] = useState([]);
   const [logoSidebar, setLogoSidebar] = useState("");
+  const [footerColumns, setFooterColumns] = useState([]);
 
   const settingPages = sidebarPages.filter(
     (item) => item.menu_group === "Pengaturan_Umum",
@@ -49,6 +50,7 @@ useEffect(() => {
     loadSidebar();
     loadPostinganMenu();
     loadSidebarLogo();
+    loadFooterColumns();
 }, [sidebarVersion]);
 
 const loadSidebarLogo = async () => {
@@ -84,6 +86,18 @@ const loadSidebarLogo = async () => {
       console.log(err);
     }
   };
+
+  const loadFooterColumns = async () => {
+    try {
+        const res = await axios.get(
+            "http://localhost:5000/api/footer-columns"
+        );
+
+        setFooterColumns(res.data);
+    } catch (err) {
+        console.log(err);
+    }
+};
   return (
     <aside className={collapsed ? "sidebar collapsed" : "sidebar"}>
       <div className="sidebar-logo">
@@ -188,6 +202,22 @@ const loadSidebarLogo = async () => {
               >
                 Footer Column
               </button>
+
+              {footerColumns.map((item) => (
+    <button
+        key={item.id}
+        className={`submenu-item ${
+            currentPage === `footerContent_${item.id}`
+                ? "active-submenu"
+                : ""
+        }`}
+        onClick={() => {
+            setCurrentPage(`footerContent_${item.id}`);
+        }}
+    >
+        {item.nama}
+    </button>
+))}
 
               <button
                 className={`submenu-item ${

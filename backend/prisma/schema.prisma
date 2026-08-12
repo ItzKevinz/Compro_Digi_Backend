@@ -49,14 +49,15 @@ model faq {
 }
 
 model footer {
-  id         Int      @id @default(autoincrement())
-  nama       String   @db.VarChar(255)
-  isi        String   @db.Text
-  isi_en     String?  @db.Text
-  gambar     String?  @db.VarChar(255)
-  created_by String?  @default("Admin") @db.VarChar(100)
-  created_at DateTime @default(now()) @db.Timestamp(0)
-  updated_at DateTime @default(now()) @db.Timestamp(0)
+  id            Int      @id @default(autoincrement())
+  nama          String   @db.VarChar(255)
+  isi           String   @db.Text
+  isi_en        String?  @db.Text
+  gambar        String?  @db.VarChar(255)
+  footer_column String?  @db.VarChar(255)
+  created_by    String?  @default("Admin") @db.VarChar(100)
+  created_at    DateTime @default(now()) @db.Timestamp(0)
+  updated_at    DateTime @default(now()) @db.Timestamp(0)
 }
 
 model footer_columns {

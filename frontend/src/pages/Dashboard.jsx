@@ -26,6 +26,9 @@ import UserDetail from "../pages/users/UserDetail";
 import FooterColumnPage from "../pages/footer/FooterColumnPage";
 import FooterColumnCreate from "../pages/footer/FooterColumnCreate";
 import FooterColumnEdit from "../pages/footer/FooterColumnEdit";
+import FooterContent from "../pages/master/FooterContent";
+import FooterContentCreate from "../pages/master/FooterContentCreate";
+import FooterContentEdit from "../pages/master/FooterContentEdit";
 import MenuPage from "./menu/MenuPage";
 import MenuCreate from "./menu/MenuCreate";
 import MenuEdit from "./menu/MenuEdit";
@@ -96,6 +99,7 @@ const [selectedPostingan, setSelectedPostingan] = useState(null);
 const [selectedTipeId, setSelectedTipeId] = useState(null);
 const [selectedSetting, setSelectedSetting] = useState(null);
 const [sidebarVersion, setSidebarVersion] = useState(0);
+const [selectedFooter, setSelectedFooter] = useState(null);
 
 const refreshSidebar = () => {
     setSidebarVersion(prev => prev + 1);
@@ -233,6 +237,23 @@ detailPengaturanLainnya: (
         selectedFooterColumn={selectedFooterColumn}
       />
     ),
+
+    footerContent: (
+  <FooterContent
+    footerColumnId={selectedFooterColumn?.id}
+    setCurrentPage={setCurrentPage}
+  selectedFooter={selectedFooter}
+  setSelectedFooter={setSelectedFooter}
+/>
+),
+
+footerContentEdit: (
+  <FooterContentEdit
+    footerColumnId={selectedFooterColumn?.id}
+    selectedFooter={selectedFooter}
+    setCurrentPage={setCurrentPage}
+  />
+),
 
     menuPage: (
       <MenuPage
@@ -482,6 +503,53 @@ activityPage: (
     ),
   };
 
+  let dynamicPage = pages[currentPage];
+
+if (currentPage.startsWith("footerContent_")) {
+  const footerColumnId = currentPage.replace(
+    "footerContent_",
+    ""
+  );
+
+  dynamicPage = (
+    <FooterContent
+      footerColumnId={footerColumnId}
+      setCurrentPage={setCurrentPage}
+      selectedFooter={selectedFooter}
+      setSelectedFooter={setSelectedFooter}
+    />
+  );
+}
+
+if (currentPage.startsWith("footerContentCreate_")) {
+  const footerColumnId = currentPage.replace(
+    "footerContentCreate_",
+    ""
+  );
+
+  dynamicPage = (
+    <FooterContentCreate
+      footerColumnId={footerColumnId}
+      setCurrentPage={setCurrentPage}
+    />
+  );
+}
+
+if (currentPage.startsWith("footerContentEdit_")) {
+  const footerColumnId = currentPage.replace(
+    "footerContentEdit_",
+    ""
+  );
+
+  dynamicPage = (
+    <FooterContentEdit
+      footerColumnId={footerColumnId}
+      selectedFooter={selectedFooter}
+      setCurrentPage={setCurrentPage}
+    />
+  );
+}
+
   return (
     <div className="dashboard">
 <Sidebar
@@ -496,7 +564,7 @@ activityPage: (
             collapsed={collapsed}
     setCollapsed={setCollapsed}/>
 
-        <div className="content">{pages[currentPage]}</div>
+        <div className="content">{dynamicPage}</div>
 
         <Footer />
       </div>

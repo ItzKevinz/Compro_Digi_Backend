@@ -62,24 +62,16 @@ function FooterColumnCreate({ setCurrentPage }) {
 
   return (
     <div className="mitra-page">
-
       <div className="mitra-header">
         <h1>Tambah Footer Column</h1>
       </div>
-
       <div className="mitra-card">
-
         <div className="mitra-card-title">
           Form Tambah Footer Column
         </div>
-
         <div className="mitra-card-body">
-
-
           <div className="mitra-form-group">
-
             <label>Nama Footer Column</label>
-
             <input
               className="mitra-input"
               type="text"
@@ -89,10 +81,7 @@ function FooterColumnCreate({ setCurrentPage }) {
                 setNama(e.target.value)
               }
             />
-
           </div>
-
-
           <div className="mitra-form-group">
 
             <label>
@@ -108,14 +97,9 @@ function FooterColumnCreate({ setCurrentPage }) {
                 setNamaEn(e.target.value)
               }
             />
-
           </div>
-
-
           <div className="mitra-form-group">
-
             <label>Column</label>
-
             <select
               className="mitra-input"
               value={footerColumn}
@@ -136,9 +120,7 @@ function FooterColumnCreate({ setCurrentPage }) {
                   {item.nama}
                 </option>
               ))}
-
             </select>
-
           </div>
 
 
@@ -159,9 +141,7 @@ function FooterColumnCreate({ setCurrentPage }) {
             >
               Kembali
             </button>
-
           </div>
-
         </div>
       </div>
     </div>
