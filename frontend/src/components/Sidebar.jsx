@@ -17,10 +17,10 @@ import { useState, useEffect } from "react";
 import "../styles/Sidebar.css";
 import axios from "axios";
 export default function Sidebar({
-    currentPage,
-    setCurrentPage,
-    collapsed,
-    sidebarVersion,
+  currentPage,
+  setCurrentPage,
+  collapsed,
+  sidebarVersion,
 }) {
   const [openMenus, setOpenMenus] = useState({
     pengaturanUmum: false,
@@ -46,26 +46,24 @@ export default function Sidebar({
     }));
   };
 
-useEffect(() => {
+  useEffect(() => {
     loadSidebar();
     loadPostinganMenu();
     loadSidebarLogo();
     loadFooterColumns();
-}, [sidebarVersion]);
+  }, [sidebarVersion]);
 
-const loadSidebarLogo = async () => {
+  const loadSidebarLogo = async () => {
     try {
+      const res = await axios.get(
+        "http://localhost:5000/api/settings/sidebar-logo",
+      );
 
-        const res = await axios.get(
-            "http://localhost:5000/api/settings/sidebar-logo"
-        );
-
-        setLogoSidebar(res.data.isi_setting);
-
+      setLogoSidebar(res.data.isi_setting);
     } catch (err) {
-        console.log(err);
+      console.log(err);
     }
-};
+  };
 
   const loadSidebar = async () => {
     try {
@@ -79,7 +77,9 @@ const loadSidebarLogo = async () => {
 
   const loadPostinganMenu = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/postingan-menu/sidebar");
+      const res = await axios.get(
+        "http://localhost:5000/api/postingan-menu/sidebar",
+      );
 
       setPostinganMenu(res.data);
     } catch (err) {
@@ -89,26 +89,24 @@ const loadSidebarLogo = async () => {
 
   const loadFooterColumns = async () => {
     try {
-        const res = await axios.get(
-            "http://localhost:5000/api/footer-columns"
-        );
+      const res = await axios.get("http://localhost:5000/api/footer-columns");
 
-        setFooterColumns(res.data);
+      setFooterColumns(res.data);
     } catch (err) {
-        console.log(err);
+      console.log(err);
     }
-};
+  };
   return (
     <aside className={collapsed ? "sidebar collapsed" : "sidebar"}>
       <div className="sidebar-logo">
         <img
-    src={
-        logoSidebar
-            ? `http://localhost:5000/uploads/settings/${logoSidebar}`
-            : "/logo_digi.png"
-    }
-    alt="Logo Sidebar"
-/>
+          src={
+            logoSidebar
+              ? `http://localhost:5000/uploads/settings/${logoSidebar}`
+              : "/logo_digi.png"
+          }
+          alt="Logo Sidebar"
+        />
       </div>
 
       <hr />
@@ -204,20 +202,20 @@ const loadSidebarLogo = async () => {
               </button>
 
               {footerColumns.map((item) => (
-    <button
-        key={item.id}
-        className={`submenu-item ${
-            currentPage === `footerContent_${item.id}`
-                ? "active-submenu"
-                : ""
-        }`}
-        onClick={() => {
-            setCurrentPage(`footerContent_${item.id}`);
-        }}
-    >
-        {item.nama}
-    </button>
-))}
+                <button
+                  key={item.id}
+                  className={`submenu-item ${
+                    currentPage === `footerContent_${item.id}`
+                      ? "active-submenu"
+                      : ""
+                  }`}
+                  onClick={() => {
+                    setCurrentPage(`footerContent_${item.id}`);
+                  }}
+                >
+                  {item.nama}
+                </button>
+              ))}
 
               <button
                 className={`submenu-item ${

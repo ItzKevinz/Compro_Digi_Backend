@@ -14,9 +14,6 @@ function FooterContentCreate({
 
   const [loading, setLoading] = useState(true);
 
-  // ==========================
-  // LOAD FOOTER COLUMN
-  // ==========================
 
   const loadFooterColumn = async () => {
     try {
@@ -38,9 +35,6 @@ function FooterContentCreate({
     }
   }, [footerColumnId]);
 
-  // ==========================
-  // SUBMIT
-  // ==========================
 
   const handleSubmit = async () => {
     if (!nama || !isi) {
@@ -93,9 +87,6 @@ function FooterContentCreate({
     }
   };
 
-  // ==========================
-  // LOADING
-  // ==========================
 
   if (loading) {
     return <h3>Loading...</h3>;
@@ -105,9 +96,6 @@ function FooterContentCreate({
     return <h3>Footer Column tidak ditemukan.</h3>;
   }
 
-  // ==========================
-  // UI
-  // ==========================
 
   return (
     <div className="footer-content-page">

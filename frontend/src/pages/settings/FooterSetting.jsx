@@ -28,7 +28,9 @@ function FooterSetting() {
 
   const loadFooter = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/footer");
+      const res = await axios.get(
+  "http://localhost:5000/api/footer?type=settings"
+);
 
       setFooterData(res.data);
     } catch (err) {

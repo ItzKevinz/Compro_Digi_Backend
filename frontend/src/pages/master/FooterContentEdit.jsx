@@ -2,24 +2,37 @@ import "../../styles/FooterContentEdit.css";
 import { useState } from "react";
 import axios from "axios";
 
-function FooterContentEdit({ setCurrentPage, selectedFooter, footerColumnId }) {
-  const [nama, setNama] = useState(selectedFooter?.nama || "");
+function FooterContentEdit({
+  setCurrentPage,
+  selectedFooter,
+  footerColumnId,
+}) {
+  const [nama, setNama] = useState(
+    selectedFooter?.nama || ""
+  );
 
-  const [isi, setIsi] = useState(selectedFooter?.isi || "");
+  const [isi, setIsi] = useState(
+    selectedFooter?.isi || ""
+  );
 
-  const [isiEn, setIsiEn] = useState(selectedFooter?.isi_en || "");
+  const [isiEn, setIsiEn] = useState(
+    selectedFooter?.isi_en || ""
+  );
 
   const [gambar, setGambar] = useState(null);
 
   const [loading, setLoading] = useState(false);
 
-  // ====================================
-  // UPDATE
-  // ====================================
 
   const handleUpdate = async () => {
     if (!nama || !isi) {
       alert("Nama dan isi konten wajib diisi.");
+      return;
+    }
+
+    // Pastikan data footer column masih ada
+    if (!selectedFooter?.footer_column) {
+      alert("Footer Column tidak ditemukan.");
       return;
     }
 
@@ -28,14 +41,22 @@ function FooterContentEdit({ setCurrentPage, selectedFooter, footerColumnId }) {
 
       const formData = new FormData();
 
+
       formData.append("nama", nama);
       formData.append("isi", isi);
       formData.append("isi_en", isiEn);
 
-      // Gambar hanya dikirim kalau user memilih gambar baru
+
+      formData.append(
+        "footer_column",
+        selectedFooter.footer_column
+      );
+
+
       if (gambar) {
         formData.append("gambar", gambar);
       }
+
 
       await axios.put(
         `http://localhost:5000/api/footer/${selectedFooter.id}`,
@@ -44,28 +65,33 @@ function FooterContentEdit({ setCurrentPage, selectedFooter, footerColumnId }) {
           headers: {
             "Content-Type": "multipart/form-data",
           },
-        },
+        }
       );
 
       alert("Konten Footer berhasil diupdate.");
 
-      setCurrentPage(`footerContent_${footerColumnId}`);
+      // Kembali ke halaman content column
+      setCurrentPage(
+        `footerContent_${footerColumnId}`
+      );
+
     } catch (err) {
       console.log(err);
       console.log(err.response?.data);
 
-      alert(err.response?.data?.message || "Gagal mengupdate konten footer.");
+      alert(
+        err.response?.data?.message ||
+          "Gagal mengupdate konten footer."
+      );
     } finally {
       setLoading(false);
     }
   };
 
-  // ====================================
-  // PAGE
-  // ====================================
 
   return (
     <div className="footer-content-edit-page">
+
       {/* ====================================
           PAGE TITLE
       ==================================== */}
@@ -79,11 +105,15 @@ function FooterContentEdit({ setCurrentPage, selectedFooter, footerColumnId }) {
       ==================================== */}
 
       <div className="edit-card">
+
         <div className="card-header">
-          <h3>Edit Konten {selectedFooter?.nama || ""}</h3>
+          <h3>
+            Edit Konten {selectedFooter?.nama || ""}
+          </h3>
         </div>
 
         <div className="card-body">
+
           {/* ====================================
               NAMA
           ==================================== */}
@@ -94,7 +124,9 @@ function FooterContentEdit({ setCurrentPage, selectedFooter, footerColumnId }) {
             <input
               type="text"
               value={nama}
-              onChange={(e) => setNama(e.target.value)}
+              onChange={(e) =>
+                setNama(e.target.value)
+              }
               placeholder="Masukkan nama konten"
             />
           </div>
@@ -108,7 +140,9 @@ function FooterContentEdit({ setCurrentPage, selectedFooter, footerColumnId }) {
 
             <textarea
               value={isi}
-              onChange={(e) => setIsi(e.target.value)}
+              onChange={(e) =>
+                setIsi(e.target.value)
+              }
               placeholder="Masukkan isi konten"
               rows="6"
             />
@@ -123,7 +157,9 @@ function FooterContentEdit({ setCurrentPage, selectedFooter, footerColumnId }) {
 
             <textarea
               value={isiEn}
-              onChange={(e) => setIsiEn(e.target.value)}
+              onChange={(e) =>
+                setIsiEn(e.target.value)
+              }
               placeholder="Enter content"
               rows="6"
             />
@@ -150,10 +186,30 @@ function FooterContentEdit({ setCurrentPage, selectedFooter, footerColumnId }) {
             <input
               type="file"
               accept="image/*"
-              onChange={(e) => setGambar(e.target.files[0])}
+              onChange={(e) =>
+                setGambar(e.target.files[0])
+              }
             />
 
-            <small>Kosongkan jika tidak ingin mengganti gambar.</small>
+            <small>
+              Kosongkan jika tidak ingin mengganti gambar.
+            </small>
+          </div>
+
+          {/* ====================================
+              COLUMN
+          ==================================== */}
+
+          <div className="form-group">
+            <label>Column</label>
+
+            <input
+              type="text"
+              value={
+                selectedFooter?.footer_column || ""
+              }
+              readOnly
+            />
           </div>
 
           {/* ====================================
@@ -161,21 +217,30 @@ function FooterContentEdit({ setCurrentPage, selectedFooter, footerColumnId }) {
           ==================================== */}
 
           <div className="form-button">
+
             <button
               className="btn-save"
               onClick={handleUpdate}
               disabled={loading}
             >
-              {loading ? "Menyimpan..." : "Simpan"}
+              {loading
+                ? "Menyimpan..."
+                : "Simpan"}
             </button>
 
             <button
               className="btn-back-form"
-              onClick={() => setCurrentPage(`footerContent_${footerColumnId}`)}
+              onClick={() =>
+                setCurrentPage(
+                  `footerContent_${footerColumnId}`
+                )
+              }
             >
               Kembali
             </button>
+
           </div>
+
         </div>
       </div>
     </div>
